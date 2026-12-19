@@ -1,0 +1,64 @@
+// Curated authentic photography, wireframe technical models, and AF monogram supplied by Adem Filali.
+// Redundant, casual selfie, and watermarked files have been strictly excluded.
+// Paths resolve relative to Vite BASE_URL ('./') for universal static and GitHub Pages compatibility.
+
+const base = typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : './';
+
+export function assetPath(relativePath: string): string {
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanRel = relativePath.replace(/^\/+/, '');
+  return `${normalizedBase}${cleanRel}`;
+}
+
+export const BRAND_ASSETS = {
+  afLogo: assetPath('assets/aistudio/Logo_Adem_262b7dd6.png'),
+};
+
+export const FIELD_PHOTOS = {
+  // Primary luminous open-sided dairy facility with ventilation fans & multi-breed herd
+  heroBarnAlley: assetPath('assets/aistudio/IMG-20250214-WA0018_12c91d37.jpg'),
+  // Secondary symmetrical cathedral-roof dairy barn alley
+  dairyBarnCorridor: assetPath('assets/aistudio/IMG-20250818-WA0012_a41e6f43.jpg'),
+  // 3D wireframe cattle geometry for biological modeling & farm intelligence
+  digitalTwinStanding: assetPath('assets/aistudio/ad8fac17-f277-4386-bc36-5d580359e3d7_iwqQT-iPyo_67d8fc82.jpeg'),
+  digitalTwinResting: assetPath('assets/aistudio/995c1463-2fe2-4203-9d6a-5016e89e1865_YgvOvJcVR_2d33e6b3.jpeg'),
+  // Founder portraits — dignified engineering & institutional context
+  founderCorporate: assetPath('assets/aistudio/IMG_20251201_131253_0e713c9a.jpg'),
+  founderBarnLabCoat: assetPath('assets/aistudio/IMG-20250818-WA0013_c0e4283a.jpg'),
+  founderFreestallInspection: assetPath('assets/aistudio/IMG_20250728_230038_aa616b47.jpg'),
+  // Livestock management, pasture, veterinary & traceability precision
+  livestockPasture: assetPath('assets/aistudio/IMG_20251123_170441_d1bcc2e4.jpg'),
+  ultrasoundScan: assetPath('assets/aistudio/IMG-20250718-WA0072_1dd036e6.jpg'),
+  calfTraceability: assetPath('assets/aistudio/1797520527772_31afa7b7.jpg'),
+  calfHeadlock: assetPath('assets/aistudio/1797520527472_ac7db092.jpg'),
+  calfHousingFacility: assetPath('assets/aistudio/IMG_20260303_142117_eff1561d.jpg'),
+  // Species diversity & raw feedstuffs
+  beefGenetics: assetPath('assets/aistudio/Screenshot_20240506_000755_ca5ffe5a.jpg'),
+  equinesPaddock: assetPath('assets/aistudio/1797520527964_d5088192.jpg'),
+  dairyForageFeeding: assetPath('assets/aistudio/Screenshot_20250806_215504_8ef5ed86.jpg'),
+  cottonseedFeed: assetPath('assets/aistudio/IMG-20250214-WA0010_44927bec.jpg'),
+  silageMacro: assetPath('assets/aistudio/IMG_20260226_105134_f7c5e2a8.jpg'),
+  // Agronomy, forage plains, brassica break crops & precision plantation
+  tractorTillage: assetPath('assets/aistudio/1797520527297_b1284e9e.jpg'),
+  mechanizedBaling: assetPath('assets/aistudio/FB_IMG_1724285257811_4dce2bd5.jpg'),
+  northAfricanPlains: assetPath('assets/aistudio/FB_IMG_1740055447338_67eece29.jpg'),
+  forageRidgeLandscape: assetPath('assets/aistudio/FB_IMG_1740055449385_2a465367.jpg'),
+  rapeseedField: assetPath('assets/aistudio/FB_IMG_1742576933250_9b26b5fc.jpg'),
+  silvopastoralMeadow: assetPath('assets/aistudio/IMG_20240303_212619_681_d2a5f1c9.jpg'),
+  aerialPlantation: assetPath('assets/aistudio/FB_IMG_1694992093501_cc6c09e7.jpg'),
+};
+
+export const FIELD_VIDEOS = {
+  fatteningBulls: assetPath('assets/aistudio/VID_20261218_083630_c2d27506.mp4'),
+};
+
+export const VERIFIED_CONTACT = {
+  founderName: 'Adem Filali',
+  email: 'filali.adem@ihec.ucar.tn',
+  whatsappDisplay: '+216 24 853 788',
+  whatsappUrl: 'https://wa.me/21624853788',
+  wechatId: '+21624853788',
+  linkedinUrl: 'https://www.linkedin.com/in/adem-filali-ing',
+  portfolioEnUrl: 'https://ademfilali.github.io/en/',
+  portfolioZhUrl: 'https://ademfilali.github.io/zh-hans/',
+};

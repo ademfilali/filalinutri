@@ -1,0 +1,6 @@
+{
+  "name": "FILALINUTRI",
+  "description": "International Agricultural Technology & Intelligent Farm Management — Engineering Intelligence for Sustainable Agriculture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

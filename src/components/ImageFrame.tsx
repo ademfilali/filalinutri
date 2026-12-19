@@ -1,0 +1,54 @@
+import React, { useState } from 'react';
+import { ImageOff } from 'lucide-react';
+
+interface ImageFrameProps {
+  src: string;
+  alt: string;
+  caption?: string;
+  className?: string;
+  imgClassName?: string;
+  aspectClass?: string;
+  priority?: boolean;
+}
+
+export const ImageFrame: React.FC<ImageFrameProps> = ({
+  src,
+  alt,
+  caption,
+  className = '',
+  imgClassName = 'object-cover',
+  aspectClass = 'aspect-[16/10]',
+  priority = false,
+}) => {
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <figure className={`group ${className}`}>
+      <div
+        className={`relative w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 ${aspectClass}`}
+      >
+        {!hasError ? (
+          <img
+            src={src}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setHasError(true)}
+            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] ${imgClassName}`}
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 p-6 text-center text-slate-500">
+            <ImageOff className="mb-2 h-6 w-6 text-slate-400" aria-hidden="true" />
+            <span className="text-xs font-medium text-slate-600">{alt}</span>
+          </div>
+        )}
+      </div>
+      {caption && (
+        <figcaption className="mt-2.5 text-xs leading-relaxed text-slate-500">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+};

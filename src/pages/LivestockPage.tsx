@@ -1,0 +1,159 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { ImageFrame } from '../components/ImageFrame';
+import { FIELD_PHOTOS, FIELD_VIDEOS } from '../data/assets';
+import { TranslationBundle } from '../i18n';
+import { PageId } from '../types';
+
+interface LivestockPageProps {
+  t: TranslationBundle;
+  onNavigate: (page: PageId) => void;
+}
+
+export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) => {
+  return (
+    <div>
+      <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="font-mono-data text-xs tracking-wider text-[#9A6B2F] uppercase">
+              {t.livestockPage.kicker}
+            </p>
+            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#0F172A] sm:text-5xl">
+              {t.livestockPage.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              {t.livestockPage.lead}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-[#FAFAF8] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-3">
+            {t.livestockPage.workflows.map((wf) => (
+              <div key={wf.number} className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+                <div>
+                  <span className="font-mono-data text-xs font-semibold text-[#9A6B2F]">
+                    {wf.number}.
+                  </span>
+                  <h2 className="mt-2 font-display text-xl font-bold text-[#0F172A]">
+                    {wf.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {wf.description}
+                  </p>
+                </div>
+                <ul className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+                  {wf.indicators.map((ind) => (
+                    <li key={ind} className="flex items-center gap-2.5">
+                      <span className="h-px w-2.5 shrink-0 bg-[#0A2558]" aria-hidden="true" />
+                      <span>{ind}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Fattening Bulls Field Video */}
+      <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="font-mono-data text-xs tracking-wider text-[#9A6B2F] uppercase">
+                {t.livestockPage.kicker}
+              </p>
+              <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl">
+                {t.livestockPage.videoTitle}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {t.livestockPage.videoSubtitle}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-[#061430]">
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster={FIELD_PHOTOS.livestockPasture}
+                  className="aspect-video w-full bg-[#061430] object-contain"
+                >
+                  <source src={FIELD_VIDEOS.fatteningBulls} type="video/mp4" />
+                </video>
+                <figcaption className="border-t border-slate-800 bg-[#061430] px-4 py-3 text-xs leading-relaxed text-slate-300">
+                  {t.livestockPage.videoCaption}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pasture & Clinical Observation Gallery */}
+      <section className="bg-[#FAFAF8] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl">
+              {t.livestockPage.clinicalTitle}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              {t.livestockPage.clinicalBody}
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <ImageFrame
+              src={FIELD_PHOTOS.livestockPasture}
+              alt={t.livestockPage.pastureCaption}
+              caption={t.livestockPage.pastureCaption}
+              aspectClass="aspect-[16/10]"
+            />
+            <ImageFrame
+              src={FIELD_PHOTOS.ultrasoundScan}
+              alt={t.livestockPage.ultrasoundCaption}
+              caption={t.livestockPage.ultrasoundCaption}
+              aspectClass="aspect-[16/10]"
+            />
+            <ImageFrame
+              src={FIELD_PHOTOS.calfTraceability}
+              alt={t.livestockPage.calfCaption}
+              caption={t.livestockPage.calfCaption}
+              aspectClass="aspect-[16/10]"
+            />
+            <ImageFrame
+              src={FIELD_PHOTOS.calfHousingFacility}
+              alt={t.livestockPage.housingCaption}
+              caption={t.livestockPage.housingCaption}
+              aspectClass="aspect-[16/10]"
+            />
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('nutrition')}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#133475]"
+            >
+              <span>{t.nav.nutrition}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:border-[#0A2558]"
+            >
+              {t.common.requestDemo}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

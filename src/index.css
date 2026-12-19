@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-editorial: "Cormorant Garamond", "Noto Sans Arabic", "Noto Sans SC", Georgia, serif;
+    --font-display: "Plus Jakarta Sans", "Noto Sans Arabic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Plus Jakarta Sans", "Noto Sans Arabic", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --navy-950: #061430;
+    --navy-900: #0A2558;
+    --navy-800: #133475;
+    --bronze-600: #9A6B2F;
+    --gold-400: #D4A359;
+    --ivory-50: #FAFAF8;
+    --slate-surface: #F1F4F8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: #0F172A;
+    background-color: #FAFAF8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="rtl"] {
+    font-family: "Noto Sans Arabic", "Plus Jakarta Sans", sans-serif;
+  }
+
+  html[lang="zh-Hans"] {
+    font-family: "Noto Sans SC", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] .font-editorial {
+    font-family: "Noto Sans Arabic", sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="zh-Hans"] .font-editorial {
+    font-family: "Noto Sans SC", sans-serif;
+    letter-spacing: 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1.font-editorial,
+  h2.font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  html[dir="rtl"] h1.font-editorial,
+  html[dir="rtl"] h2.font-editorial {
+    font-family: "Noto Sans Arabic", sans-serif;
+  }
+
+  html[lang="zh-Hans"] h1.font-editorial,
+  html[lang="zh-Hans"] h2.font-editorial {
+    font-family: "Noto Sans SC", sans-serif;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0A2558;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

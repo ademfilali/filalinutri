@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FILALINUTRI Sitemap Template
+  Do NOT publish with a placeholder domain.
+  When your final .com domain is connected:
+    1) Set the GitHub repository variable (or build env var) VITE_SITE_URL=https://your-final-domain.com
+    2) The Vite build automatically generates dist/sitemap.xml and updates dist/robots.txt.
+  Alternatively, copy this file to public/sitemap.xml after replacing REPLACE_WITH_YOUR_FINAL_DOMAIN.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/about</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/platform</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/livestock</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/nutrition</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/crops-forage</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/science-technology</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/international</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/founder</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_FINAL_DOMAIN/en/contact</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>
