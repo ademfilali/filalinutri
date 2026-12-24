@@ -1,8 +1,10 @@
 import { LanguageCode, PageId } from '../types';
 import { ar } from './ar';
+import { de } from './de';
 import { en } from './en';
 import { es } from './es';
 import { fr } from './fr';
+import { it } from './it';
 import { LANGUAGES, TranslationBundle } from './types';
 import { zh } from './zh';
 
@@ -15,9 +17,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   es,
   ar,
   zh,
+  de,
+  it,
 };
 
-export const VALID_LANGUAGES: LanguageCode[] = ['en', 'fr', 'es', 'ar', 'zh'];
+export const VALID_LANGUAGES: LanguageCode[] = ['en', 'fr', 'es', 'ar', 'zh', 'de', 'it'];
 
 export const VALID_PAGES: PageId[] = [
   'home',

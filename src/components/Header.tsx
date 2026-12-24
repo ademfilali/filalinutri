@@ -8,6 +8,7 @@ interface HeaderProps {
   lang: LanguageCode;
   currentPage: PageId;
   t: TranslationBundle;
+  overHero?: boolean;
   onNavigate: (page: PageId) => void;
   onChangeLanguage: (lang: LanguageCode) => void;
 }
@@ -16,12 +17,27 @@ export const Header: React.FC<HeaderProps> = ({
   lang,
   currentPage,
   t,
+  overHero = false,
   onNavigate,
   onChangeLanguage,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<'platform' | 'company' | 'lang' | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!overHero) {
+      setIsScrolled(false);
+      return;
+    }
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 48);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [overHero]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -51,11 +67,16 @@ export const Header: React.FC<HeaderProps> = ({
 
   const isPlatformActive = ['platform', 'livestock', 'nutrition', 'crops-forage'].includes(currentPage);
   const isCompanyActive = ['about', 'founder', 'contact'].includes(currentPage);
+  const isTransparent = overHero && !isScrolled && !mobileOpen && openDropdown === null;
 
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-md"
+      className={`${overHero ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-50 border-b transition-colors duration-200 ${
+        isTransparent
+          ? 'border-white/15 bg-transparent text-white'
+          : 'border-slate-200/90 bg-white/95 text-[#0F172A] backdrop-blur-md'
+      }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Brand Wordmark + AF Logo */}
@@ -65,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center focus-visible:rounded-md"
           aria-label="FILALINUTRI Home"
         >
-          <BrandMark variant="light" />
+          <BrandMark variant={isTransparent ? 'dark' : 'light'} />
         </button>
 
         {/* Zone 2: Concise Single-Line Desktop Navigation */}
@@ -74,9 +95,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => handleLinkClick('home')}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
-              currentPage === 'home'
-                ? 'border-[#0A2558] text-[#0A2558]'
-                : 'border-transparent text-slate-600 hover:text-[#0A2558]'
+              isTransparent
+                ? currentPage === 'home'
+                  ? 'border-[#D4A359] text-white'
+                  : 'border-transparent text-white/85 hover:text-white'
+                : currentPage === 'home'
+                  ? 'border-[#0A2558] text-[#0A2558]'
+                  : 'border-transparent text-slate-600 hover:text-[#0A2558]'
             }`}
           >
             {t.nav.home}
@@ -89,9 +114,13 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setOpenDropdown(openDropdown === 'platform' ? null : 'platform')}
               aria-expanded={openDropdown === 'platform'}
               className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
-                isPlatformActive
-                  ? 'border-[#0A2558] text-[#0A2558]'
-                  : 'border-transparent text-slate-600 hover:text-[#0A2558]'
+                isTransparent
+                  ? isPlatformActive
+                    ? 'border-[#D4A359] text-white'
+                    : 'border-transparent text-white/85 hover:text-white'
+                  : isPlatformActive
+                    ? 'border-[#0A2558] text-[#0A2558]'
+                    : 'border-transparent text-slate-600 hover:text-[#0A2558]'
               }`}
             >
               <span>{t.nav.platformGroup}</span>
@@ -133,9 +162,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => handleLinkClick('science-technology')}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
-              currentPage === 'science-technology'
-                ? 'border-[#0A2558] text-[#0A2558]'
-                : 'border-transparent text-slate-600 hover:text-[#0A2558]'
+              isTransparent
+                ? currentPage === 'science-technology'
+                  ? 'border-[#D4A359] text-white'
+                  : 'border-transparent text-white/85 hover:text-white'
+                : currentPage === 'science-technology'
+                  ? 'border-[#0A2558] text-[#0A2558]'
+                  : 'border-transparent text-slate-600 hover:text-[#0A2558]'
             }`}
           >
             {t.nav.science}
@@ -145,9 +178,13 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => handleLinkClick('international')}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
-              currentPage === 'international'
-                ? 'border-[#0A2558] text-[#0A2558]'
-                : 'border-transparent text-slate-600 hover:text-[#0A2558]'
+              isTransparent
+                ? currentPage === 'international'
+                  ? 'border-[#D4A359] text-white'
+                  : 'border-transparent text-white/85 hover:text-white'
+                : currentPage === 'international'
+                  ? 'border-[#0A2558] text-[#0A2558]'
+                  : 'border-transparent text-slate-600 hover:text-[#0A2558]'
             }`}
           >
             {t.nav.international}
@@ -160,9 +197,13 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setOpenDropdown(openDropdown === 'company' ? null : 'company')}
               aria-expanded={openDropdown === 'company'}
               className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
-                isCompanyActive
-                  ? 'border-[#0A2558] text-[#0A2558]'
-                  : 'border-transparent text-slate-600 hover:text-[#0A2558]'
+                isTransparent
+                  ? isCompanyActive
+                    ? 'border-[#D4A359] text-white'
+                    : 'border-transparent text-white/85 hover:text-white'
+                  : isCompanyActive
+                    ? 'border-[#0A2558] text-[#0A2558]'
+                    : 'border-transparent text-slate-600 hover:text-[#0A2558]'
               }`}
             >
               <span>{t.nav.companyGroup}</span>
@@ -208,11 +249,15 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setOpenDropdown(openDropdown === 'lang' ? null : 'lang')}
               aria-label={t.nav.languageLabel}
               aria-expanded={openDropdown === 'lang'}
-              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:text-[#0A2558] whitespace-nowrap shrink-0"
+              className={`inline-flex h-10 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                isTransparent
+                  ? 'border-white/25 bg-white/10 text-white backdrop-blur-sm hover:border-white/45 hover:bg-white/20'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0A2558]'
+              }`}
             >
-              <Globe className="h-3.5 w-3.5 text-[#0A2558]" aria-hidden="true" />
+              <Globe className={`h-3.5 w-3.5 ${isTransparent ? 'text-[#D4A359]' : 'text-[#0A2558]'}`} aria-hidden="true" />
               <span>{LANGUAGES[lang].nativeName}</span>
-              <ChevronDown className="h-3 w-3 text-slate-400" aria-hidden="true" />
+              <ChevronDown className={`h-3 w-3 ${isTransparent ? 'text-white/70' : 'text-slate-400'}`} aria-hidden="true" />
             </button>
             {openDropdown === 'lang' && (
               <div className="absolute end-0 top-full mt-2 w-44 rounded-lg border border-slate-200 bg-white py-1.5 shadow-lg">
@@ -241,7 +286,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex h-10 items-center justify-center rounded-md bg-[#0A2558] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#133475] whitespace-nowrap shrink-0"
+            className={`hidden sm:inline-flex h-10 items-center justify-center rounded-md px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              isTransparent
+                ? 'bg-white text-[#0A2558] hover:bg-slate-100'
+                : 'bg-[#0A2558] text-white hover:bg-[#133475]'
+            }`}
           >
             {t.nav.requestDemo}
           </button>
@@ -251,7 +300,11 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-slate-700 hover:bg-slate-50 lg:hidden"
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors lg:hidden ${
+              isTransparent
+                ? 'border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20'
+                : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

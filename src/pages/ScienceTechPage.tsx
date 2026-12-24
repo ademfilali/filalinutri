@@ -1,6 +1,6 @@
 import React from 'react';
 import { Cloud, Cpu, Database } from 'lucide-react';
-import { FIELD_PHOTOS } from '../data/assets';
+import { FIELD_PHOTOS, toWebpUrl } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import { PageId } from '../types';
 
@@ -28,13 +28,16 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, onNavigate 
             </div>
             <div className="lg:col-span-5">
               <figure className="overflow-hidden rounded-xl border border-slate-700/80 bg-[#030914]">
-                <img
-                  src={FIELD_PHOTOS.digitalTwinResting}
-                  alt={t.sciencePage.modelingCaption}
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  className="aspect-[16/10] w-full object-cover"
-                />
+                <picture className="block w-full">
+                  <source srcSet={toWebpUrl(FIELD_PHOTOS.digitalTwinResting) ?? undefined} type="image/webp" />
+                  <img
+                    src={FIELD_PHOTOS.digitalTwinResting}
+                    alt={t.sciencePage.modelingCaption}
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </picture>
                 <figcaption className="border-t border-slate-800 px-4 py-3 text-xs text-slate-300">
                   {t.sciencePage.modelingCaption}
                 </figcaption>

@@ -14,6 +14,7 @@ import {
   parseHashRoute,
   saveLanguage,
 } from './i18n';
+import { PHASE5_COPY } from './i18n/phase5';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CropsForagePage } from './pages/CropsForagePage';
@@ -32,6 +33,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => initialRoute?.page ?? 'home');
 
   const t = TRANSLATIONS[lang];
+  const phase5 = PHASE5_COPY[lang];
   const langMeta = LANGUAGES[lang];
 
   // Sync HTML lang, RTL/LTR direction, and SEO metadata per page and language
@@ -122,7 +124,7 @@ export default function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HomePage t={t} onNavigate={navigate} />;
+        return <HomePage t={t} phase5={phase5} onNavigate={navigate} />;
       case 'about':
         return <AboutPage t={t} onNavigate={navigate} />;
       case 'platform':
@@ -136,13 +138,13 @@ export default function App() {
       case 'science-technology':
         return <ScienceTechPage t={t} onNavigate={navigate} />;
       case 'international':
-        return <InternationalPage t={t} onNavigate={navigate} />;
+        return <InternationalPage t={t} phase5={phase5} onNavigate={navigate} />;
       case 'founder':
         return <FounderPage t={t} onNavigate={navigate} />;
       case 'contact':
         return <ContactPage t={t} />;
       default:
-        return <HomePage t={t} onNavigate={navigate} />;
+        return <HomePage t={t} phase5={phase5} onNavigate={navigate} />;
     }
   };
 
@@ -152,6 +154,7 @@ export default function App() {
         lang={lang}
         currentPage={currentPage}
         t={t}
+        overHero={currentPage === 'home'}
         onNavigate={navigate}
         onChangeLanguage={changeLanguage}
       />

@@ -1,48 +1,71 @@
-name: Deploy FILALINUTRI Website to GitHub Pages
+name: FILALINUTRI CI
 
 on:
   push:
     branches: ["main"]
-  workflow_dispatch:
+  pull_request:
+    branches: ["main"]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "ci-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Setup Node.js
+
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
+
       - name: Install dependencies
         run: npm ci
-      - name: Build static site
+
+      - name: Type-check with TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build production bundle
         env:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
         run: npm run build
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Verify dist excludes forbidden files and directories
+        run: |
+          set -euo pipefail
+          if [ -d "dist/archive" ]; then
+            echo "ERROR: Forbidden directory 'dist/archive' found in build output." >&2
+            exit 1
+          fi
+          if [ -d "dist/docs" ]; then
+            echo "ERROR: Forbidden directory 'dist/docs' found in build output." >&2
+            exit 1
+          fi
+          forbidden_files="$(find dist \( -iname "*.md" -o -name ".env*" -o -name "sitemap.template.xml" \) -print)"
+          if [ -n "$forbidden_files" ]; then
+            echo "ERROR: Forbidden files found in dist/:" >&2
+            echo "$forbidden_files" >&2
+            exit 1
+          fi
+          echo "OK: dist/ contains no archive/, docs/, *.md, .env*, or sitemap.template.xml."
+
+      - name: Verify optimized media count in dist/assets/aistudio
+        run: |
+          set -euo pipefail
+          if [ ! -d "dist/assets/aistudio" ]; then
+            echo "ERROR: Directory 'dist/assets/aistudio' is missing from build output." >&2
+            exit 1
+          fi
+          media_count="$(find dist/assets/aistudio -maxdepth 1 -type f | wc -l | tr -d ' ')"
+          if [ "$media_count" -ne 48 ]; then
+            echo "ERROR: Expected 48 optimized media files in dist/assets/aistudio, found $media_count." >&2
+            exit 1
+          fi
+          echo "OK: Found exactly 48 optimized media files in dist/assets/aistudio."

@@ -6,6 +6,8 @@ export const LANGUAGES: Record<LanguageCode, LanguageMeta> = {
   es: { code: 'es', name: 'Spanish', nativeName: 'Español', dir: 'ltr', htmlLang: 'es' },
   ar: { code: 'ar', name: 'Arabic', nativeName: 'العربية', dir: 'rtl', htmlLang: 'ar' },
   zh: { code: 'zh', name: 'Chinese (Simplified)', nativeName: '简体中文', dir: 'ltr', htmlLang: 'zh-Hans' },
+  de: { code: 'de', name: 'German', nativeName: 'Deutsch', dir: 'ltr', htmlLang: 'de' },
+  it: { code: 'it', name: 'Italian', nativeName: 'Italiano', dir: 'ltr', htmlLang: 'it' },
 };
 
 export interface NavLabels {
@@ -91,6 +93,8 @@ export interface TranslationBundle {
       secondaryCta: string;
       tertiaryCta: string;
       captionPhoto: string;
+      pillarsLine: string;
+      scrollHint: string;
     };
     approach: {
       kicker: string;
@@ -100,6 +104,27 @@ export interface TranslationBundle {
       coreLabel: string;
       inputsLabel: string;
       outputsLabel: string;
+      screeningRoom: {
+        roomNote: string;
+        tablistLabel: string;
+        connectedLabel: string;
+        photoTag: string;
+        videoTag: string;
+        playVideo: string;
+        pauseVideo: string;
+        videoCaption: string;
+        captions: {
+          heroBarnAlley: string;
+          dairyBarnCorridor: string;
+          calfHousingFacility: string;
+          ultrasoundScan: string;
+          calfTraceability: string;
+          cottonseedFeed: string;
+          founderBarnLabCoat: string;
+          founderFreestallInspection: string;
+          beefGenetics: string;
+        };
+      };
       nodes: ApproachNode[];
     };
     platformSection: {
@@ -152,6 +177,53 @@ export interface TranslationBundle {
       subtitle: string;
       regions: { name: string; focus: string }[];
       note: string;
+      agroclimaticMap: {
+        headerTitle: string;
+        headerMeta: string;
+        ariaLabel: string;
+        layerAll: string;
+        layerPriority: string;
+        layerClimate: string;
+        priorityLegendLabel: string;
+        applicabilityLegendLabel: string;
+        characteristicsLabel: string;
+        applicationsLabel: string;
+        regionsLabel: string;
+        priorityBadge: string;
+        applicabilityBadge: string;
+        corridorHeading: string;
+        regionLabels: {
+          northAfrica: string;
+          sahel: string;
+          subSaharan: string;
+          gcc: string;
+          qatar: string;
+          europe: string;
+          southAsia: string;
+          eastAsia: string;
+          latinAmerica: string;
+          oceania: string;
+          northAmerica: string;
+        };
+        zones: Record<
+          | 'arid'
+          | 'semi_arid'
+          | 'mediterranean'
+          | 'tropical_savanna'
+          | 'humid_tropical'
+          | 'temperate'
+          | 'subtropical'
+          | 'highland',
+          {
+            name: string;
+            koppen: string;
+            characteristics: string;
+            applications: string;
+            regions: string;
+            isPriorityCore: boolean;
+          }
+        >;
+      };
     };
     founderSection: {
       kicker: string;

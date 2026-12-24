@@ -1,4 +1,4 @@
-export type LanguageCode = 'en' | 'fr' | 'es' | 'ar' | 'zh';
+export type LanguageCode = 'en' | 'fr' | 'es' | 'ar' | 'zh' | 'de' | 'it';
 
 export type PageId =
   | 'home'

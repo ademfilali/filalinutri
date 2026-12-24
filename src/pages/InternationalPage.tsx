@@ -3,14 +3,16 @@ import { ImageFrame } from '../components/ImageFrame';
 import { WorldOutlookMap } from '../components/WorldOutlookMap';
 import { FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
+import type { Phase5Bundle } from '../i18n/phase5';
 import { PageId } from '../types';
 
 interface InternationalPageProps {
   t: TranslationBundle;
+  phase5: Phase5Bundle;
   onNavigate: (page: PageId) => void;
 }
 
-export const InternationalPage: React.FC<InternationalPageProps> = ({ t, onNavigate }) => {
+export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5, onNavigate }) => {
   return (
     <div>
       <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
@@ -34,6 +36,8 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, onNavig
           <WorldOutlookMap
             regions={t.home.internationalSection.regions}
             note={t.home.internationalSection.note}
+            mapCopy={t.home.internationalSection.agroclimaticMap}
+            atlasCopy={phase5.atlas}
           />
         </div>
       </section>

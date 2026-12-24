@@ -1,8 +1,8 @@
 // Curated authentic photography, wireframe technical models, and AF monogram supplied by Adem Filali.
 // Redundant, casual selfie, and watermarked files have been strictly excluded.
-// Paths resolve relative to Vite BASE_URL ('./') for universal static and GitHub Pages compatibility.
+// Paths resolve relative to Vite BASE_URL ('/') for root-domain production deployments.
 
-const base = typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : './';
+const base = typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : '/';
 
 export function assetPath(relativePath: string): string {
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
@@ -10,8 +10,50 @@ export function assetPath(relativePath: string): string {
   return `${normalizedBase}${cleanRel}`;
 }
 
+export function toWebpUrl(src: string): string | null {
+  if (!/\.(jpe?g)$/i.test(src)) return null;
+  return src.replace(/\.(jpe?g)$/i, '.webp');
+}
+
 export const BRAND_ASSETS = {
   afLogo: assetPath('assets/aistudio/Logo_Adem_262b7dd6.png'),
+};
+
+export const HERO_MEDIA = {
+  desktopWebp: assetPath('assets/hero/hero-sovereign-horizon-desktop.webp'),
+  mobileWebp: assetPath('assets/hero/hero-sovereign-horizon-mobile.webp'),
+  fallbackJpg: assetPath('assets/hero/hero-sovereign-horizon.jpg'),
+};
+
+export const CLIMATE_DATA = {
+  koppenRasterPng: assetPath('assets/climate/koppen-1991-2020-0p25.png'),
+};
+
+export const SPECIES_MEDIA = {
+  sheep: {
+    webp: assetPath('assets/species/sheep.webp'),
+    jpg: assetPath('assets/species/sheep.jpg'),
+  },
+  goats: {
+    webp: assetPath('assets/species/goats.webp'),
+    jpg: assetPath('assets/species/goats.jpg'),
+  },
+  rabbits: {
+    webp: assetPath('assets/species/rabbits.webp'),
+    jpg: assetPath('assets/species/rabbits.jpg'),
+  },
+  broilers: {
+    webp: assetPath('assets/species/broilers.webp'),
+    jpg: assetPath('assets/species/broilers.jpg'),
+  },
+  layingHens: {
+    webp: assetPath('assets/species/laying-hens.webp'),
+    jpg: assetPath('assets/species/laying-hens.jpg'),
+  },
+  camelids: {
+    webp: assetPath('assets/species/camelids.webp'),
+    jpg: assetPath('assets/species/camelids.jpg'),
+  },
 };
 
 export const FIELD_PHOTOS = {
@@ -30,7 +72,6 @@ export const FIELD_PHOTOS = {
   livestockPasture: assetPath('assets/aistudio/IMG_20251123_170441_d1bcc2e4.jpg'),
   ultrasoundScan: assetPath('assets/aistudio/IMG-20250718-WA0072_1dd036e6.jpg'),
   calfTraceability: assetPath('assets/aistudio/1797520527772_31afa7b7.jpg'),
-  calfHeadlock: assetPath('assets/aistudio/1797520527472_ac7db092.jpg'),
   calfHousingFacility: assetPath('assets/aistudio/IMG_20260303_142117_eff1561d.jpg'),
   // Species diversity & raw feedstuffs
   beefGenetics: assetPath('assets/aistudio/Screenshot_20240506_000755_ca5ffe5a.jpg'),
