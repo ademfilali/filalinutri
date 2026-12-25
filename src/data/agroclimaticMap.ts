@@ -118,7 +118,7 @@ export function canonicalCountryId(id: string | number | undefined): string | un
   return padded === '732' ? '504' : padded;
 }
 
-// Tier 1: Core Geographic Target Markets (North Africa & Maghreb, Sub-Saharan Africa, Middle East & GCC incl. Qatar)
+// Tier 1: Core Geographic Target Markets (North Africa & Maghreb, Sub-Saharan Africa, Middle East & MENA incl. GCC)
 export const CORE_MARKET_IDS = new Set<string>([
   // North Africa & Maghreb (Morocco continuous area represented as canonical ISO 504)
   '012', // Algeria
@@ -134,7 +134,9 @@ export const CORE_MARKET_IDS = new Set<string>([
   '800', '834', '854', '894',
   // Middle East & Levant
   '275', '364', '368', '376', '400', '422', '760', '887',
-  // Arabian Peninsula & GCC
+  // Gulf Cooperation Council (GCC) within MENA — collective regional representation
+  // Note: Bahrain ('048') is below Natural Earth 1:110m polygon resolution, retained for schema completeness
+  '048', // Bahrain
   '414', // Kuwait
   '512', // Oman
   '634', // Qatar
@@ -144,7 +146,7 @@ export const CORE_MARKET_IDS = new Set<string>([
 
 export const CORE_NAME_FALLBACKS = new Set<string>(['Somaliland']);
 
-// Tier 2: Additional Target Countries & Markets (Europe, North America, China)
+// Tier 2: Additional Target Countries & Markets (Europe, North America, China, Australia)
 export const ADDITIONAL_MARKET_IDS = new Set<string>([
   '250', // France
   '276', // Germany
@@ -154,6 +156,7 @@ export const ADDITIONAL_MARKET_IDS = new Set<string>([
   '840', // United States
   '124', // Canada
   '156', // China
+  '036', // Australia
 ]);
 
 export function getMarketTier(id: string | number | undefined, name?: string): MarketTier {
@@ -174,7 +177,6 @@ export interface MapAnnotation {
     | 'sahel'
     | 'subSaharan'
     | 'gcc'
-    | 'qatar'
     | 'europe'
     | 'southAsia'
     | 'eastAsia'
@@ -194,12 +196,11 @@ export const MAP_ANNOTATIONS: MapAnnotation[] = [
   { key: 'northAfrica', lon: 6, lat: 28, tier: 'core' },
   { key: 'sahel', lon: 13, lat: 14.5, tier: 'core' },
   { key: 'subSaharan', lon: 22, lat: -8, tier: 'core' },
-  { key: 'gcc', lon: 46, lat: 21, tier: 'core' },
-  { key: 'qatar', lon: 51.2, lat: 25.3, tier: 'core', dx: 24, dy: -6, anchor: 'start', dot: true },
+  { key: 'gcc', lon: 46, lat: 22, tier: 'core' },
   { key: 'europe', lon: 6, lat: 48, tier: 'additional' },
   { key: 'northAmerica', lon: -100, lat: 48, tier: 'additional' },
   { key: 'eastAsia', lon: 105, lat: 36, tier: 'additional' },
+  { key: 'oceania', lon: 134, lat: -25, tier: 'additional' },
   { key: 'southAsia', lon: 78, lat: 21, tier: 'global' },
   { key: 'latinAmerica', lon: -60, lat: -15, tier: 'global' },
-  { key: 'oceania', lon: 134, lat: -25, tier: 'global' },
 ];

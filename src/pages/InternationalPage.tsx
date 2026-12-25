@@ -1,5 +1,6 @@
 import React from 'react';
 import { ImageFrame } from '../components/ImageFrame';
+import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { WorldOutlookMap } from '../components/WorldOutlookMap';
 import { FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
@@ -15,23 +16,25 @@ interface InternationalPageProps {
 export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5, onNavigate }) => {
   return (
     <div>
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Dark Institutional Header */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061430] py-16 text-white sm:py-24">
+        <PageHeroBackdrop src={FIELD_PHOTOS.aerialPlantation} positionClass="object-center" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-wider text-[#9A6B2F] uppercase">
+            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
               {t.internationalPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#0F172A] sm:text-5xl">
+            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
               {t.internationalPage.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 text-lg leading-relaxed text-slate-300">
               {t.internationalPage.lead}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-slate-800 bg-[#061430] py-16 text-white">
+      <section className="border-b border-slate-800 bg-[#061430] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <WorldOutlookMap
             regions={t.home.internationalSection.regions}
@@ -42,18 +45,23 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#FAFAF8] py-16">
+      <section className="border-b border-slate-200 bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {t.internationalPage.corridors.map((cor) => (
-              <article key={cor.region} className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="font-display text-xl font-bold text-[#0A2558]">
-                  {cor.region}
-                </h2>
-                <p className="mt-3 text-xs font-medium leading-relaxed text-slate-500">
-                  {cor.climateContext}
-                </p>
-                <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-relaxed text-slate-700">
+          <div className="grid gap-px border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-3">
+            {t.internationalPage.corridors.map((cor, idx) => (
+              <article key={cor.region} className="flex flex-col justify-between bg-white p-6 sm:p-7">
+                <div>
+                  <span className="font-mono-data text-[11px] text-[#9A6B2F] tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0A2558]">
+                    {cor.region}
+                  </h2>
+                  <p className="mt-3 text-xs font-medium leading-relaxed text-slate-500">
+                    {cor.climateContext}
+                  </p>
+                </div>
+                <p className="mt-4 border-t border-slate-200 pt-3 text-sm leading-relaxed text-slate-700">
                   {cor.strategicNeed}
                 </p>
               </article>
@@ -64,34 +72,37 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
-              <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl">
-                {t.internationalPage.positioningTitle}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                {t.internationalPage.positioningBody}
-              </p>
-              <p className="mt-5 rounded-lg border border-slate-200 bg-[#FAFAF8] p-4 text-xs leading-relaxed text-slate-600">
-                {t.internationalPage.integrityStatement}
-              </p>
-              <div className="mt-7">
+          <div className="grid border border-slate-200 bg-[#FAFAF8] lg:grid-cols-12">
+            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+              <div>
+                <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+                  {t.internationalPage.positioningTitle}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  {t.internationalPage.positioningBody}
+                </p>
+                <p className="mt-6 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600">
+                  {t.internationalPage.integrityStatement}
+                </p>
+              </div>
+              <div className="mt-8">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#133475]"
+                  className="inline-flex min-h-[44px] items-center border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
                 >
                   {t.common.contactUs}
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 border-t border-slate-200 lg:border-t-0 lg:border-s">
               <ImageFrame
-                src={FIELD_PHOTOS.aerialPlantation}
-                alt={t.internationalPage.landscapeCaption}
-                caption={t.internationalPage.landscapeCaption}
-                aspectClass="aspect-[16/10]"
+                src={FIELD_PHOTOS.forageRidgeLandscape}
+                alt={t.cropsPage.ridgeCaption}
+                caption={t.cropsPage.ridgeCaption}
+                aspectClass="aspect-[16/10] lg:h-full"
+                className="h-full"
               />
             </div>
           </div>

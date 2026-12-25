@@ -43,9 +43,9 @@ export const en: TranslationBundle = {
           'Institutional overview of nutritional calculation frameworks, climatic stress modeling, offline-first architecture, and future IoT possibilities.',
       },
       international: {
-        title: 'International Vision — Africa, Qatar, GCC & MENA | FILALINUTRI',
+        title: 'International Vision — Africa, MENA & GCC, Europe, Americas, China & Australia | FILALINUTRI',
         description:
-          'Advancing science-based agricultural decision support across North Africa, Sub-Saharan Africa, Qatar, GCC, and the wider WANA region.',
+          'Advancing science-based agricultural decision support across North Africa, Sub-Saharan Africa, MENA (incl. GCC), and additional target countries including Europe, North America, China, and Australia.',
       },
       founder: {
         title: 'Adem Filali — Agricultural Engineer & Founder | FILALINUTRI',
@@ -350,7 +350,7 @@ export const en: TranslationBundle = {
         'Designed for agricultural enterprises, cooperatives, and institutions operating across diverse agro-climatic corridors—where feed efficiency, water stewardship, and climate resilience are strategic priorities.',
       regions: [
         {
-          name: 'North Africa',
+          name: 'North Africa & Maghreb',
           focus: 'Cereal-forage integration, dairy intensification, and semi-arid flock management.',
         },
         {
@@ -358,16 +358,16 @@ export const en: TranslationBundle = {
           focus: 'Practical offline-first farm records, pastoral-to-feedlot nutrition, and herd health tracking.',
         },
         {
-          name: 'Qatar',
-          focus: 'High-efficiency controlled-environment dairy and livestock management under extreme heat.',
+          name: 'MENA & GCC',
+          focus: 'Collective Gulf & MENA systems (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman): imported forage precision, camelids & heat mitigation.',
         },
         {
-          name: 'GCC',
-          focus: 'Imported feed optimization, camel & small-ruminant nutrition, and food-security analytics.',
+          name: 'Europe & North America',
+          focus: 'INRAE & NASEM precision dairy, beef, and poultry workflows across FR, DE, ES, NL, BE, US & CA.',
         },
         {
-          name: 'Wider MENA / WANA',
-          focus: 'One Health biosurveillance, local agro-byproduct valorization, and climate-resilient livestock.',
+          name: 'China & Australia',
+          focus: 'Diverse agroclimatic reach spanning intensive multi-species barns and extensive dryland pastoral systems.',
         },
       ],
       note: 'Regional scope reflects FilaliNutri’s technical design priorities and market vision; no unverified local offices or institutional partnerships are implied.',
@@ -391,12 +391,11 @@ export const en: TranslationBundle = {
           sahel: 'Sahel',
           subSaharan: 'Sub-Saharan Africa',
           gcc: 'GCC',
-          qatar: 'Qatar',
           europe: 'Europe',
           southAsia: 'South Asia',
-          eastAsia: 'East Asia',
+          eastAsia: 'China',
           latinAmerica: 'Latin America',
-          oceania: 'Oceania',
+          oceania: 'Australia',
           northAmerica: 'N. America',
         },
         zones: {
@@ -405,7 +404,7 @@ export const en: TranslationBundle = {
             koppen: 'BWh / BWk',
             characteristics: 'Extreme heat load, scarce precipitation, high evaporation, and heavy reliance on irrigated forages or imported feedstuffs.',
             applications: 'Heat-stress THI intake calibration, camel and small-ruminant efficiency, controlled-environment dairy cooling, and imported ration ROI tracking.',
-            regions: 'Sahara, Arabian Peninsula, Qatar, UAE, Saudi Arabia, Kuwait, Oman, Iraq, Jordan, interior Australia',
+            regions: 'Sahara, Arabian Peninsula & GCC (SA, AE, QA, KW, BH, OM), Iraq, Jordan, interior Australia',
             isPriorityCore: true,
           },
           semi_arid: {
@@ -939,12 +938,12 @@ export const en: TranslationBundle = {
   },
   internationalPage: {
     kicker: 'International Vision',
-    title: 'Advancing Science-Based Agriculture Across Africa, Qatar, GCC & MENA.',
+    title: 'Advancing Science-Based Agriculture Across Africa, MENA & GCC, and Global Target Markets.',
     lead:
-      'Agricultural enterprises from North Africa to the Arabian Gulf face shared structural imperatives: optimizing feed imports, protecting scarce water resources, and sustaining livestock productivity under rising climatic stress.',
+      'Agricultural enterprises from North Africa and the Gulf Cooperation Council to Europe, North America, China, and Australia share core imperatives: feed efficiency, water stewardship, and climate-resilient livestock production.',
     corridors: [
       {
-        region: 'North Africa',
+        region: 'North Africa & Maghreb',
         climateContext: 'Mediterranean to semi-arid rain-fed cereal and irrigated forage basins.',
         strategicNeed:
           'Improving dairy and small-ruminant feed autonomy through scientific forage-to-concentrate balancing and agricultural by-product valorization.',
@@ -956,22 +955,22 @@ export const en: TranslationBundle = {
           'Accessible offline-first herd management, One Health biosurveillance, and structured nutrition support for emerging commercial farms and cooperatives.',
       },
       {
-        region: 'Qatar',
-        climateContext: 'Hyper-arid environment with high-investment controlled livestock facilities and strategic food-security goals.',
+        region: 'MENA & GCC',
+        climateContext: 'Collective Gulf Cooperation Council (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain & Oman) and wider MENA arid-to-Mediterranean ecologies.',
         strategicNeed:
-          'High-precision ration optimization, heat-stress intake calibration, and rigorous data analytics suited to technology hubs such as QSTP.',
+          'High-precision ration balancing, heat-stress intake calibration, imported forage control, camelid and small-ruminant efficiency, and food-security analytics.',
       },
       {
-        region: 'GCC',
-        climateContext: 'Capital-intensive dairy, camel, and small-ruminant enterprises relying heavily on imported feedstuffs.',
+        region: 'Europe & North America',
+        climateContext: 'Intensive temperate oceanic, continental, and Mediterranean livestock belts across FR, DE, ES, NL, BE, US & CA.',
         strategicNeed:
-          'Maximizing nutritional return per ton of imported forage and concentrate while tracking unit production margins closely.',
+          'Complementary INRAE and NASEM decision support prioritizing nitrogen efficiency, forage protein autonomy, and auditable ration economics.',
       },
       {
-        region: 'Wider MENA / WANA',
-        climateContext: 'Diverse arid and Mediterranean agro-ecologies sharing water scarcity and climatic volatility.',
+        region: 'China & Australia',
+        climateContext: 'High-contrast continental environments from intensive modernizing barns to arid interior and temperate coastal pastoral systems.',
         strategicNeed:
-          'Multilingual (Arabic, French, English) decision-support infrastructure linking field engineers, veterinarians, and agribusiness leadership.',
+          'Climate-aware forage variability management, dry-season supplementation planning, and species-specific nutritional tracking at scale.',
       },
     ],
     positioningTitle: 'Prepared for International Institutions & Research Ecosystems',
@@ -1044,7 +1043,7 @@ export const en: TranslationBundle = {
       fullName: 'e.g., Dr. Karim Mansour',
       organization: 'e.g., Agricultural Investment Group / Research Center',
       email: 'name@organization.com',
-      country: 'e.g., Tunisia, Qatar, Morocco, Senegal',
+      country: 'e.g., Tunisia, Morocco, France, Australia',
       subject: 'Platform Demonstration / Institutional Inquiry',
       message: 'Share your species focus, herd or farm scale, and objectives...',
     },

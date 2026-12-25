@@ -43,9 +43,9 @@ export const it: TranslationBundle = {
           'Panoramica istituzionale su modelli di valutazione nutrizionale, stress climatico, architettura offline-first e future integrazioni IoT.',
       },
       international: {
-        title: 'Visione Internazionale — Africa, Qatar, GCC & MENA | FILALINUTRI',
+        title: 'Visione Internazionale — Africa, MENA & GCC, Europa, Americhe, Cina & Australia | FILALINUTRI',
         description:
-          'Supporto decisionale basato sulla scienza per Nord Africa, Africa subsahariana, Qatar, GCC e l’intera regione WANA.',
+          'Supporto decisionale basato sulla scienza per Nord Africa, Africa subsahariana, MENA (incl. GCC) e ulteriori paesi target in Europa, Nord America, Cina e Australia.',
       },
       founder: {
         title: 'Adem Filali — Ingegnere Agronomo & Fondatore | FILALINUTRI',
@@ -350,7 +350,7 @@ export const it: TranslationBundle = {
         'Progettata per imprese agricole, cooperative e istituzioni attive lungo corridoi agroclimatici eterogenei, dove efficienza alimentare, gestione idrica e resilienza climatica sono priorità strategiche.',
       regions: [
         {
-          name: 'Nord Africa',
+          name: 'Nord Africa & Maghreb',
           focus: 'Integrazione cereali-foraggi, intensificazione lattiera e gestione di greggi semi-aride.',
         },
         {
@@ -358,16 +358,16 @@ export const it: TranslationBundle = {
           focus: 'Registri offline-first pratici, transizione pascolo-ingrasso e monitoraggio sanitario.',
         },
         {
-          name: 'Qatar',
-          focus: 'Allevamento da latte e zootecnia ad alta efficienza in ambiente climatizzato sotto calore estremo.',
+          name: 'MENA & GCC',
+          focus: 'Sistemi collettivi Golfo & MENA (Arabia Saudita, EAU, Qatar, Kuwait, Bahrein, Oman): precisione foraggi importati, camelidi e mitigazione termica.',
         },
         {
-          name: 'GCC',
-          focus: 'Ottimizzazione dei foraggi importati, nutrizione di camelidi e piccoli ruminanti e analisi dei costi.',
+          name: 'Europa & Nord America',
+          focus: 'Flussi INRAE e NASEM di precisione per bovini da latte, carne e avicoli in FR, DE, ES, NL, BE, US & CA.',
         },
         {
-          name: 'Area MENA / WANA',
-          focus: 'Biosorveglianza One Health, valorizzazione sottoprodotti locali e zootecnia resiliente al clima.',
+          name: 'Cina & Australia',
+          focus: 'Copertura agroclimatica diversificata tra stalle intensive multispecie e sistemi pastorali estensivi aridi.',
         },
       ],
       note: 'L’ambito regionale riflette le priorità tecniche e la visione di mercato di FilaliNutri; non sono implicati uffici locali o partnership istituzionali non verificati.',
@@ -391,12 +391,11 @@ export const it: TranslationBundle = {
           sahel: 'Sahel',
           subSaharan: 'Africa subsah.',
           gcc: 'GCC',
-          qatar: 'Qatar',
           europe: 'Europa',
           southAsia: 'Asia merid.',
-          eastAsia: 'Asia orientale',
+          eastAsia: 'Cina',
           latinAmerica: 'America Latina',
-          oceania: 'Oceania',
+          oceania: 'Australia',
           northAmerica: 'Nord America',
         },
         zones: {
@@ -405,7 +404,7 @@ export const it: TranslationBundle = {
             koppen: 'BWh / BWk',
             characteristics: 'Carico termico estremo, scarse precipitazioni, forte evaporazione ed elevata dipendenza da foraggi irrigati o importati.',
             applications: 'Calibrazione ingestione sotto stress termico (THI), efficienza di camelidi e piccoli ruminanti, stalle da latte climatizzate e ROI delle razioni importate.',
-            regions: 'Sahara, penisola Arabica, Qatar, EAU, Arabia Saudita, Kuwait, Oman, Iraq, Giordania, interno australiano',
+            regions: 'Sahara, penisola Arabica, GCC (Arabia Saudita, EAU, Qatar, Kuwait, Bahrein, Oman), Iraq, Giordania, interno australiano',
             isPriorityCore: true,
           },
           semi_arid: {
@@ -939,12 +938,12 @@ export const it: TranslationBundle = {
   },
   internationalPage: {
     kicker: 'Visione Internazionale',
-    title: 'Promuovere l’agricoltura basata sulla scienza in Africa, Qatar, GCC & MENA.',
+    title: 'Promuovere l’agricoltura basata sulla scienza in Africa, MENA & GCC e nei mercati target globali.',
     lead:
-      'Le imprese agricole dal Nord Africa al Golfo Arabico affrontano sfide comuni: ottimizzare i foraggi importati, tutelare risorse idriche scarse e sostenere la produttività sotto stress climatico crescente.',
+      'Le imprese agricole dal Nord Africa e dal Consiglio di Cooperazione del Golfo fino a Europa, Nord America, Cina e Australia condividono priorità essenziali: efficienza alimentare, tutela idrica e zootecnia resiliente al clima.',
     corridors: [
       {
-        region: 'Nord Africa',
+        region: 'Nord Africa & Maghreb',
         climateContext: 'Bacini mediterranei e semi-aridi di cereali pluviali e foraggi irrigui.',
         strategicNeed:
           'Rafforzare l’autonomia alimentare di bovini da latte e piccoli ruminanti tramite bilanciamento foraggio-concentrato e valorizzazione dei sottoprodotti.',
@@ -956,22 +955,22 @@ export const it: TranslationBundle = {
           'Gestione mandria offline-first accessibile, biosorveglianza One Health e supporto nutrizionale strutturato per aziende e cooperative emergenti.',
       },
       {
-        region: 'Qatar',
-        climateContext: 'Ambiente iperarido con impianti zootecnici climatizzati ad alto investimento e obiettivi di sicurezza alimentare.',
+        region: 'MENA & GCC',
+        climateContext: 'Consiglio di Cooperazione del Golfo collettivo (Arabia Saudita, EAU, Qatar, Kuwait, Bahrein & Oman) e agroecologie aride-mediterranee dell’area MENA.',
         strategicNeed:
-          'Ottimizzazione di precisione delle razioni, calibrazione dell’ingestione sotto stress termico e analisi dati rigorose per ecosistemi come QSTP.',
+          'Ottimizzazione di precisione delle razioni, calibrazione dell’ingestione sotto stress termico, controllo dei foraggi importati, efficienza di camelidi e piccoli ruminanti e analisi di sicurezza alimentare.',
       },
       {
-        region: 'GCC',
-        climateContext: 'Aziende intensive da latte, camelidi e piccoli ruminanti fortemente dipendenti da foraggi importati.',
+        region: 'Europa & Nord America',
+        climateContext: 'Aree zootecniche intensive temperate oceaniche, continentali e mediterranee in FR, DE, ES, NL, BE, US & CA.',
         strategicNeed:
-          'Massimizzare il ritorno nutrizionale per tonnellata importata monitorando con precisione i margini unitari.',
+          'Supporto decisionale complementare INRAE e NASEM orientato a efficienza dell’azoto, autonomia proteica foraggera ed economia delle razioni verificabile.',
       },
       {
-        region: 'Area MENA / WANA',
-        climateContext: 'Agroecologie aride e mediterranee accomunate da scarsità idrica e volatilità climatica.',
+        region: 'Cina & Australia',
+        climateContext: 'Ambienti continentali ad alto contrasto, dagli allevamenti moderni intensivi ai sistemi pastorali aridi interni e costieri temperati.',
         strategicNeed:
-          'Infrastruttura decisionale multilingue che collega ingegneri sul campo, veterinari e direzione agroindustriale.',
+          'Gestione climatica della variabilità foraggera, pianificazione delle integrazioni stagionali e monitoraggio nutrizionale multispecie su scala.',
       },
     ],
     positioningTitle: 'Pronta per istituzioni internazionali ed ecosistemi di ricerca',
@@ -1044,7 +1043,7 @@ export const it: TranslationBundle = {
       fullName: 'es. Dott. Karim Mansour',
       organization: 'es. Gruppo Agroindustriale / Centro di Ricerca',
       email: 'nome@organizzazione.it',
-      country: 'es. Tunisia, Qatar, Italia, Marocco',
+      country: 'es. Tunisia, Marocco, Italia, Australia',
       subject: 'Dimostrazione piattaforma / Richiesta istituzionale',
       message: 'Indica specie allevate, dimensione aziendale e obiettivi…',
     },

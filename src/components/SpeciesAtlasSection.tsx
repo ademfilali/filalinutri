@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FIELD_PHOTOS, SPECIES_MEDIA, toWebpUrl } from '../data/assets';
+import { BEEF_MEDIA, FIELD_PHOTOS, SPECIES_MEDIA, toWebpUrl } from '../data/assets';
 import type { Phase5Bundle, SpeciesAtlasId } from '../i18n/phase5';
 
 interface SpeciesAtlasSectionProps {
@@ -22,9 +22,18 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
   const getMediaForSpecies = (id: SpeciesAtlasId): MediaSpec => {
     switch (id) {
       case 'cattle': {
-        const src =
-          cattleView === 'dairy' ? FIELD_PHOTOS.heroBarnAlley : FIELD_PHOTOS.beefGenetics;
-        return { webp: toWebpUrl(src), jpg: src, isAuthentic: true };
+        if (cattleView === 'dairy') {
+          return {
+            webp: toWebpUrl(FIELD_PHOTOS.heroBarnAlley),
+            jpg: FIELD_PHOTOS.heroBarnAlley,
+            isAuthentic: true,
+          };
+        }
+        return {
+          webp: BEEF_MEDIA.line.webp,
+          jpg: BEEF_MEDIA.line.png,
+          isAuthentic: true,
+        };
       }
       case 'equids':
         return {
@@ -82,6 +91,7 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
                   src={activeMedia.jpg}
                   alt={`${active.name} (${active.latin}) — ${active.orientation}`}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center transition-opacity duration-300"
                 />
@@ -122,7 +132,7 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
                           type="button"
                           aria-pressed={isCurrent}
                           onClick={() => setCattleView(view)}
-                          className={`px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                          className={`px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A359] ${
                             isCurrent
                               ? 'bg-[#D4A359] text-[#061430] font-semibold'
                               : 'text-slate-200 hover:text-white'

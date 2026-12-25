@@ -140,7 +140,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
       }),
     ) ?? '';
 
-    // Outer perimeter mesh for Tier 2 Additional Target Countries (FR, DE, ES, NL, BE, US, CA, CN)
+    // Outer perimeter mesh for Tier 2 Additional Target Countries (FR, DE, ES, NL, BE, US, CA, CN, AU)
     const additionalBorderMesh = pathGen(
       mesh(topology, topology.objects.countries, (a, b) => {
         const aName = (a.properties as CountryProperties | undefined)?.name;
@@ -494,7 +494,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                   pointerEvents="none"
                 />
 
-                {/* Tier 2 Additional Target Countries Perimeter (FR, DE, ES, NL, BE, US, CA, CN) */}
+                {/* Tier 2 Additional Target Countries Perimeter (FR, DE, ES, NL, BE, US, CA, CN, AU) */}
                 {layerMode !== 'climate' && (
                   <path
                     d={cartography.additionalBorderMesh}
@@ -568,7 +568,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                           stroke="#040D20"
                           strokeWidth={isCore ? '2.8' : '2.3'}
                           paintOrder="stroke"
-                          fontSize={ann.key === 'qatar' ? '8.5' : isCore ? '9.2' : '8'}
+                          fontSize={isCore ? '9.2' : '8.2'}
                           fontWeight={isCore ? '700' : isAdd ? '600' : '500'}
                           letterSpacing={isCore ? '0.08em' : '0.06em'}
                           className="font-mono-data uppercase"

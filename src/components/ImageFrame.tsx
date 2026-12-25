@@ -4,6 +4,7 @@ import { toWebpUrl } from '../data/assets';
 
 interface ImageFrameProps {
   src: string;
+  webpSrc?: string | null;
   alt: string;
   caption?: string;
   className?: string;
@@ -14,6 +15,7 @@ interface ImageFrameProps {
 
 export const ImageFrame: React.FC<ImageFrameProps> = ({
   src,
+  webpSrc: explicitWebpSrc,
   alt,
   caption,
   className = '',
@@ -22,12 +24,12 @@ export const ImageFrame: React.FC<ImageFrameProps> = ({
   priority = false,
 }) => {
   const [hasError, setHasError] = useState(false);
-  const webpSrc = toWebpUrl(src);
+  const webpSrc = explicitWebpSrc !== undefined ? explicitWebpSrc : toWebpUrl(src);
 
   return (
     <figure className={`group ${className}`}>
       <div
-        className={`relative w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 ${aspectClass}`}
+        className={`relative w-full overflow-hidden bg-slate-100 ${aspectClass}`}
       >
         {!hasError ? (
           <picture className="block h-full w-full">
@@ -50,7 +52,7 @@ export const ImageFrame: React.FC<ImageFrameProps> = ({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2.5 text-xs leading-relaxed text-slate-500">
+        <figcaption className="border-t border-slate-200 px-4 py-3 text-xs leading-relaxed text-slate-500">
           {caption}
         </figcaption>
       )}

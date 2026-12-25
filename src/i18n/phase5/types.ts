@@ -14,7 +14,8 @@ export type RegionalScenarioId =
   | 'mena_gcc'
   | 'europe'
   | 'north_america'
-  | 'china';
+  | 'china'
+  | 'australia';
 
 export interface SpeciesAtlasEntry {
   id: SpeciesAtlasId;
@@ -36,9 +37,14 @@ export interface SpeciesAtlasEntry {
 
 export interface IntegratedChainStage {
   index: string;
+  layerTag: string;
   title: string;
   summary: string;
   detail: string;
+  inputs: string;
+  outputs: string;
+  subItems: string[];
+  feedbackNote?: string;
 }
 
 export interface RegionalScenario {
@@ -120,21 +126,15 @@ export interface Phase5Bundle {
     hendersonKicker: string;
     hendersonTitle: string;
     hendersonIntro: string;
-    hendersonModelLabel: string;
-    hendersonMmeLabel: string;
-    hendersonTerms: {
-      symbol: string;
-      meaning: string;
+    hendersonPrinciplesHeading: string;
+    hendersonPrinciples: {
+      index: string;
+      title: string;
+      detail: string;
     }[];
     hendersonHonestyNote: string;
     dimensionsHeading: string;
     dimensions: { title: string; detail: string }[];
-    referencesHeading: string;
-    references: {
-      citation: string;
-      scope: string;
-      doi: string;
-    }[];
     disclaimer: string;
   };
   integratedSystem: {
@@ -143,6 +143,20 @@ export interface Phase5Bundle {
     subtitle: string;
     chainHeading: string;
     chainTablistLabel: string;
+    topologyCaption: string;
+    forwardFlowLegend: string;
+    feedbackFlowLegend: string;
+    envConstraintLegend: string;
+    subComponentsLabel: string;
+    inputsLabel: string;
+    outputsLabel: string;
+    feedbackLoopsHeading: string;
+    feedbackLoops: {
+      code: string;
+      from: string;
+      to: string;
+      label: string;
+    }[];
     stages: IntegratedChainStage[];
     scenarioHeading: string;
     scenarioSubtitle: string;

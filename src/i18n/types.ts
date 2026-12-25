@@ -197,7 +197,6 @@ export interface TranslationBundle {
           sahel: string;
           subSaharan: string;
           gcc: string;
-          qatar: string;
           europe: string;
           southAsia: string;
           eastAsia: string;

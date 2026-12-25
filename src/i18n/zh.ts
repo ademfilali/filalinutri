@@ -43,9 +43,9 @@ export const zh: TranslationBundle = {
           '深入介绍营养计算方法论、气候热应激参数、离线优先软件架构及未来物联网扩展方向。',
       },
       international: {
-        title: '国际视野 — 非洲、卡塔尔、海合会及中东北非 | FILALINUTRI',
+        title: '国际视野 — 非洲、中东北非与海合会、欧洲、美洲、中国及澳大利亚 | FILALINUTRI',
         description:
-          '为北非、撒哈拉以南非洲、卡塔尔、海湾国家及更广泛 WANA 区域提供科学化农业决策支持。',
+          '面向北非、撒哈拉以南非洲、中东北非（含海合会）及欧洲、北美、中国与澳大利亚等重点目标市场，提供科学化农业决策支持。',
       },
       founder: {
         title: 'Adem Filali — 农业工程师与创始人 | FILALINUTRI',
@@ -341,7 +341,7 @@ export const zh: TranslationBundle = {
       subtitle: '专为注重饲料效率、水资源保护与高温气候韧性的国际农业企业、合作社及科研机构而设计。',
       regions: [
         {
-          name: '北非地区',
+          name: '北非与马格里布',
           focus: '粮草轮作协同、奶业集约化提升及半干旱区羊群科学管理。',
         },
         {
@@ -349,16 +349,16 @@ export const zh: TranslationBundle = {
           focus: '实用型离线优先农场档案、放牧-育肥营养衔接与畜群健康追踪。',
         },
         {
-          name: '卡塔尔',
-          focus: '极端高温受控环境下的高效率乳牛与畜牧精细化管理及食品安全分析。',
+          name: '中东北非与海合会 (MENA / GCC)',
+          focus: '海合会整体协作生态（沙特、阿联酋、卡塔尔、科威特、巴林、阿曼）：进口饲草精准管理、单峰驼养殖与热应激缓解。',
         },
         {
-          name: '海湾合作委员会 (GCC)',
-          focus: '进口粗精饲料优化配置、单峰驼与小反刍营养及单位成本管控。',
+          name: '欧洲与北美洲',
+          focus: '覆盖法、德、西、荷、比、美、加的 INRAE 与 NASEM 精准乳牛、肉牛及家禽业务流。',
         },
         {
-          name: '更广泛中东北非 (MENA / WANA)',
-          focus: '同一健康生物监测、本地农业副产物高值化利用及气候适应性畜牧业。',
+          name: '中国与澳大利亚',
+          focus: '跨越集约化多物种现代化养殖场与广袤干旱草原放牧系统的多元农业气候布局。',
         },
       ],
       note: '以上区域范围体现 FilaliNutri 的技术适配重点与国际发展愿景，不代表已设立未公开的海外分支机构或官方合作协议。',
@@ -382,12 +382,11 @@ export const zh: TranslationBundle = {
           sahel: '萨赫勒',
           subSaharan: '撒哈拉以南非洲',
           gcc: '海合会',
-          qatar: '卡塔尔',
           europe: '欧洲',
           southAsia: '南亚',
-          eastAsia: '东亚',
+          eastAsia: '中国',
           latinAmerica: '拉丁美洲',
-          oceania: '大洋洲',
+          oceania: '澳大利亚',
           northAmerica: '北美洲',
         },
         zones: {
@@ -396,7 +395,7 @@ export const zh: TranslationBundle = {
             koppen: 'BWh / BWk',
             characteristics: '高温热负荷显著、降水稀少、蒸发强烈，高度依赖灌溉饲草与进口饲料原料。',
             applications: '温湿指数 (THI) 采食量校准、单峰驼与小反刍效率优化、温控奶牛场及进口日粮成本效益分析。',
-            regions: '撒哈拉、阿拉伯半岛、卡塔尔、阿联酋、沙特、科威特、阿曼、伊拉克、约旦、澳大利亚内陆',
+            regions: '撒哈拉、阿拉伯半岛、海合会（沙特、阿联酋、卡塔尔、科威特、巴林、阿曼）、伊拉克、约旦、澳大利亚内陆',
             isPriorityCore: true,
           },
           semi_arid: {
@@ -910,11 +909,11 @@ export const zh: TranslationBundle = {
   },
   internationalPage: {
     kicker: '国际视野',
-    title: '推动非洲、卡塔尔、海合会及中东北非科学农业发展。',
-    lead: '从北非到阿拉伯海湾，农业企业共同面临关键课题：提高进口饲料利用率、保护稀缺水资源，并在高温气候压力下保持养殖生产力。',
+    title: '推动非洲、中东北非与海合会及全球重点目标市场的科学农业发展。',
+    lead: '从北非与海湾合作委员会到欧洲、北美、中国与澳大利亚，现代农业企业共同面对核心命题：饲料转化效率、水资源保护与气候韧性畜牧生产。',
     corridors: [
       {
-        region: '北非',
+        region: '北非与马格里布',
         climateContext: '地中海至半干旱气候，融合雨养谷物与灌溉饲草产区。',
         strategicNeed: '通过科学精粗搭配与本地副产物利用，提升乳业与小反刍养殖饲料自给率。',
       },
@@ -924,19 +923,19 @@ export const zh: TranslationBundle = {
         strategicNeed: '高可用离线优先畜群管理、同一健康生物监测及面向商业农场与合作社的营养支持。',
       },
       {
-        region: '卡塔尔',
-        climateContext: '极端干旱环境下的高投入受控畜牧设施与国家粮食安全战略需求。',
-        strategicNeed: '高精度日粮优化、热应激采食校准以及契合 QSTP 等科创生态的严谨数据分析。',
+        region: '中东北非与海合会 (MENA / GCC)',
+        climateContext: '海湾合作委员会整体区域（沙特、阿联酋、卡塔尔、科威特、巴林、阿曼）及更广泛中东北非干旱至地中海生态区。',
+        strategicNeed: '高精度日粮优化、热应激采食校准、进口饲草管控、单峰驼与小反刍效率提升及粮食安全分析。',
       },
       {
-        region: '海湾合作委员会 (GCC)',
-        climateContext: '高度依赖进口草料与精料的规模化乳业、驼业及羊业企业。',
-        strategicNeed: '最大化每吨进口饲草的营养产出回报并精细跟踪单位生产利润。',
+        region: '欧洲与北美洲',
+        climateContext: '覆盖法、德、西、荷、比、美、加的集约化温带海洋性、大陆性与地中海畜牧带。',
+        strategicNeed: '互补运用 INRAE 与 NASEM 决策支持，突出氮效率、粗蛋白自给率与可审计日粮经济性。',
       },
       {
-        region: 'WANA / MENA 区域',
-        climateContext: '面临水资源约束与气候波动的干旱及地中海农业生态区。',
-        strategicNeed: '以阿拉伯语、法语、英语等多语种基础设施连接农艺师、兽医与企业管理者。',
+        region: '中国与澳大利亚',
+        climateContext: '高反差大陆性农业生态，涵盖集约化现代畜舍与干旱内陆及温带沿海放牧系统。',
+        strategicNeed: '气候感知型饲草波动管理、旱季补饲规划与规模化分物种营养追踪。',
       },
     ],
     positioningTitle: '面向国际机构、科研体系与产业投资方',
@@ -1008,7 +1007,7 @@ export const zh: TranslationBundle = {
       fullName: '例如：张明博士 / Dr. Karim Mansour',
       organization: '例如：现代农业投资集团 / 农科院研究所',
       email: 'name@organization.com',
-      country: '例如：中国、卡塔尔、突尼斯、摩洛哥',
+      country: '例如：中国、突尼斯、法国、澳大利亚',
       subject: '平台演示预约 / 机构合作咨询',
       message: '请简述养殖物种、农场规模及您的核心需求...',
     },

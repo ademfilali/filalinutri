@@ -43,9 +43,9 @@ export const es: TranslationBundle = {
           'Descripción institucional de metodologías nutricionales, parámetros climáticos, arquitectura offline-first y posibilidades futuras de IoT.',
       },
       international: {
-        title: 'Visión Internacional — África, Catar, CCG y MENA | FILALINUTRI',
+        title: 'Visión Internacional — África, MENA y CCG, Europa, América, China y Australia | FILALINUTRI',
         description:
-          'Impulsando la toma de decisiones agrícolas basada en ciencia en África del Norte, África Subsahariana, Catar, CCG y la región WANA.',
+          'Impulsando la toma de decisiones agrícolas basada en ciencia en África del Norte, África Subsahariana, MENA (incl. CCG), Europa, Norteamérica, China y Australia.',
       },
       founder: {
         title: 'Adem Filali — Ingeniero Agrónomo y Fundador | FILALINUTRI',
@@ -350,7 +350,7 @@ export const es: TranslationBundle = {
         'Diseñada para empresas agropecuarias, cooperativas e instituciones que operan en corredores agroclimáticos donde la eficiencia alimentaria, el agua y la resiliencia térmica son estratégicas.',
       regions: [
         {
-          name: 'África del Norte',
+          name: 'África del Norte y Magreb',
           focus: 'Integración cereal-forraje, intensificación lechera y manejo de rebaños semiáridos.',
         },
         {
@@ -358,16 +358,16 @@ export const es: TranslationBundle = {
           focus: 'Registros offline-first accesibles, nutrición pastoral y control sanitario ganadero.',
         },
         {
-          name: 'Catar',
-          focus: 'Gestión lechera y ganadera de alta eficiencia en ambiente controlado bajo calor extremo.',
+          name: 'MENA y CCG',
+          focus: 'Enfoque colectivo Golfo y MENA (Arabia Saudita, EAU, Catar, Kuwait, Baréin y Omán): forrajes importados, camélidos y gestión térmica.',
         },
         {
-          name: 'CCG (Golfo)',
-          focus: 'Optimización de forrajes y concentrados importados, nutrición camélida y seguridad alimentaria.',
+          name: 'Europa y Norteamérica',
+          focus: 'Precisión INRAE y NASEM para vacuno y avicultura (FR, DE, ES, NL, BE, US y CA).',
         },
         {
-          name: 'Región MENA / WANA',
-          focus: 'Biovigilancia One Health, valorización de subproductos locales y ganadería resiliente.',
+          name: 'China y Australia',
+          focus: 'Diversidad agroclimática desde naves intensivas modernas hasta sistemas pastoriles extensivos.',
         },
       ],
       note: 'El alcance regional refleja la visión técnica y de mercado de FilaliNutri; no implica oficinas locales ni alianzas institucionales no verificadas.',
@@ -391,12 +391,11 @@ export const es: TranslationBundle = {
           sahel: 'Sahel',
           subSaharan: 'África subsah.',
           gcc: 'CCG',
-          qatar: 'Catar',
           europe: 'Europa',
           southAsia: 'Asia Merid.',
-          eastAsia: 'Asia Oriental',
+          eastAsia: 'China',
           latinAmerica: 'América Latina',
-          oceania: 'Oceanía',
+          oceania: 'Australia',
           northAmerica: 'Norteamérica',
         },
         zones: {
@@ -405,7 +404,7 @@ export const es: TranslationBundle = {
             koppen: 'BWh / BWk',
             characteristics: 'Carga térmica extrema, lluvias escasas, alta evaporación y fuerte dependencia de forrajes irrigados o importados.',
             applications: 'Calibración de consumo por estrés térmico (THI), eficiencia en camélidos y pequeños rumiantes, lechería climatizada y control de raciones importadas.',
-            regions: 'Sáhara, península Arábiga, Catar, EAU, Arabia Saudita, Kuwait, Omán, Irak, Jordania, interior de Australia',
+            regions: 'Sáhara, península Arábiga, CCG (Arabia Saudita, EAU, Catar, Kuwait, Baréin, Omán), Irak, Jordania, interior de Australia',
             isPriorityCore: true,
           },
           semi_arid: {
@@ -939,12 +938,12 @@ export const es: TranslationBundle = {
   },
   internationalPage: {
     kicker: 'Visión Internacional',
-    title: 'Impulsando la Agricultura Basada en Ciencia en África, Catar, CCG y MENA.',
+    title: 'Impulsando la Agricultura Basada en Ciencia en África, MENA y CCG, y Mercados Objetivo.',
     lead:
-      'Las empresas agrícolas desde el norte de África hasta el Golfo enfrentan prioridades compartidas: optimizar alimentos importados, proteger el agua y sostener la producción ante el calor.',
+      'Desde África del Norte y el CCG hasta Europa, Norteamérica, China y Australia, las empresas agrícolas comparten prioridades: eficiencia alimentaria, agua y resiliencia climática.',
     corridors: [
       {
-        region: 'África del Norte',
+        region: 'África del Norte y Magreb',
         climateContext: 'Cuencas mediterráneas y semiáridas de cereales de secano y forrajes de riego.',
         strategicNeed: 'Mejorar la autonomía lechera y ovina mediante racionamiento científico y subproductos locales.',
       },
@@ -954,19 +953,19 @@ export const es: TranslationBundle = {
         strategicNeed: 'Gestión ganadera offline-first accesible, biovigilancia One Health y soporte nutricional.',
       },
       {
-        region: 'Catar',
-        climateContext: 'Entorno hiperárido con instalaciones ganaderas controladas y metas estratégicas de seguridad alimentaria.',
-        strategicNeed: 'Optimización de raciones de alta precisión, calibración térmica y analítica apta para ecosistemas como QSTP.',
+        region: 'MENA y CCG',
+        climateContext: 'Consejo de Cooperación del Golfo (Arabia Saudita, EAU, Catar, Kuwait, Baréin y Omán) y ecologías áridas y mediterráneas de MENA.',
+        strategicNeed: 'Optimización de raciones de precisión, calibración térmica, control de forrajes importados y seguridad alimentaria.',
       },
       {
-        region: 'CCG (Golfo)',
-        climateContext: 'Empresas lecheras, camélidas y ovinas dependientes de forrajes importados.',
-        strategicNeed: 'Maximizar el retorno nutricional por tonelada importada y controlar márgenes unitarios.',
+        region: 'Europa y Norteamérica',
+        climateContext: 'Cuencas templadas oceánicas, continentales y mediterráneas (FR, DE, ES, NL, BE, US y CA).',
+        strategicNeed: 'Soporte INRAE y NASEM centrado en eficiencia nitrogenada, autonomía proteica y economía trazable.',
       },
       {
-        region: 'Región MENA / WANA',
-        climateContext: 'Ecologías áridas y mediterráneas con escasez hídrica y volatilidad climática.',
-        strategicNeed: 'Infraestructura multilingüe que conecte ingenieros, veterinarios y dirección agroindustrial.',
+        region: 'China y Australia',
+        climateContext: 'Contrastes continentales entre granjas intensivas modernas y pastoreo extensivo en zonas áridas y costeras.',
+        strategicNeed: 'Gestión climática de la variabilidad forrajera, suplementación en sequía y control nutricional multiespecie.',
       },
     ],
     positioningTitle: 'Preparada para Instituciones Internacionales y Ecosistemas de Investigación',
@@ -1039,7 +1038,7 @@ export const es: TranslationBundle = {
       fullName: 'ej. Dr. Karim Mansour',
       organization: 'ej. Grupo Agroindustrial / Centro de Investigación',
       email: 'nombre@organizacion.com',
-      country: 'ej. Túnez, Catar, Marruecos, Senegal',
+      country: 'ej. Túnez, Marruecos, España, Australia',
       subject: 'Demostración de Plataforma / Consulta Institucional',
       message: 'Indique especies, escala de granja y objetivos...',
     },

@@ -15,6 +15,7 @@ import {
   saveLanguage,
 } from './i18n';
 import { PHASE5_COPY } from './i18n/phase5';
+import { PHASE7_COPY } from './i18n/phase7';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CropsForagePage } from './pages/CropsForagePage';
@@ -34,6 +35,7 @@ export default function App() {
 
   const t = TRANSLATIONS[lang];
   const phase5 = PHASE5_COPY[lang];
+  const phase7 = PHASE7_COPY[lang];
   const langMeta = LANGUAGES[lang];
 
   // Sync HTML lang, RTL/LTR direction, and SEO metadata per page and language
@@ -124,7 +126,7 @@ export default function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HomePage t={t} phase5={phase5} onNavigate={navigate} />;
+        return <HomePage t={t} phase5={phase5} phase7={phase7} onNavigate={navigate} />;
       case 'about':
         return <AboutPage t={t} onNavigate={navigate} />;
       case 'platform':
@@ -132,19 +134,19 @@ export default function App() {
       case 'livestock':
         return <LivestockPage t={t} onNavigate={navigate} />;
       case 'nutrition':
-        return <NutritionPage t={t} onNavigate={navigate} />;
+        return <NutritionPage t={t} phase7={phase7} onNavigate={navigate} />;
       case 'crops-forage':
         return <CropsForagePage t={t} onNavigate={navigate} />;
       case 'science-technology':
-        return <ScienceTechPage t={t} onNavigate={navigate} />;
+        return <ScienceTechPage t={t} phase7={phase7} onNavigate={navigate} />;
       case 'international':
         return <InternationalPage t={t} phase5={phase5} onNavigate={navigate} />;
       case 'founder':
-        return <FounderPage t={t} onNavigate={navigate} />;
+        return <FounderPage t={t} phase7={phase7} onNavigate={navigate} />;
       case 'contact':
         return <ContactPage t={t} />;
       default:
-        return <HomePage t={t} phase5={phase5} onNavigate={navigate} />;
+        return <HomePage t={t} phase5={phase5} phase7={phase7} onNavigate={navigate} />;
     }
   };
 

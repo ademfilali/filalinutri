@@ -1,12 +1,21 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import type { Phase5Bundle } from '../i18n/phase5';
+import type { Phase7Bundle } from '../i18n/phase7/types';
+import type { PageId } from '../types';
 
 interface ScientificFoundationSectionProps {
   copy: Phase5Bundle['scienceFoundation'];
+  ipNotice?: Phase7Bundle['ipNotice'];
+  scienceCta?: Phase7Bundle['scienceCta'];
+  onNavigate?: (page: PageId) => void;
 }
 
 export const ScientificFoundationSection: React.FC<ScientificFoundationSectionProps> = ({
   copy,
+  ipNotice,
+  scienceCta,
+  onNavigate,
 }) => {
   return (
     <section className="border-b border-slate-200 bg-white py-16 sm:py-24">
@@ -112,7 +121,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
           </div>
         </div>
 
-        {/* Henderson Statistical Methodology Plate (Dark Scientific Research Surface) */}
+        {/* Henderson Conceptual Statistical Philosophy Plate (Dark Scientific Research Surface) */}
         <div className="mt-12 border border-[#0A2558]/20 bg-[#061430] p-6 text-white sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
@@ -125,97 +134,35 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 {copy.hendersonIntro}
               </p>
-              <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-400">
+              <p className="mt-5 border-t border-white/15 pt-4 text-xs leading-relaxed text-slate-300">
                 {copy.hendersonHonestyNote}
               </p>
             </div>
 
-            <div className="space-y-5 lg:col-span-7">
-              {/* Strictly LTR mathematical notation plates */}
-              <div dir="ltr" className="border border-white/15 bg-[#040D20] p-5">
-                <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase">
-                  {copy.hendersonModelLabel}
-                </p>
-                <p className="mt-3 text-center font-editorial text-2xl tracking-wide text-[#FAFAF8] sm:text-3xl">
-                  <strong className="font-semibold italic">y</strong>
-                  <span className="mx-2 text-slate-400">=</span>
-                  <strong className="font-semibold">X</strong>
-                  <span className="italic">β</span>
-                  <span className="mx-2 text-slate-400">+</span>
-                  <strong className="font-semibold">Z</strong>
-                  <strong className="font-semibold italic">u</strong>
-                  <span className="mx-2 text-slate-400">+</span>
-                  <strong className="font-semibold italic">e</strong>
-                </p>
-              </div>
-
-              <div dir="ltr" className="overflow-x-auto border border-white/15 bg-[#040D20] p-5">
-                <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase">
-                  {copy.hendersonMmeLabel}
-                </p>
-                <div className="mt-4 flex min-w-[380px] items-center justify-center gap-3 font-editorial text-base text-[#FAFAF8] sm:text-lg">
-                  {/* Coefficient Matrix */}
-                  <div className="grid grid-cols-2 gap-x-5 gap-y-2 border-x border-slate-400 px-3 py-2 text-center">
-                    <span>
-                      <strong>X</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>X</strong>
-                    </span>
-                    <span>
-                      <strong>X</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>Z</strong>
-                    </span>
-                    <span>
-                      <strong>Z</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>X</strong>
-                    </span>
-                    <span>
-                      <strong>Z</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>Z</strong> + <strong>G</strong>
-                      <sup className="text-[11px]">−1</sup>
-                    </span>
-                  </div>
-                  {/* Unknowns Vector */}
-                  <div className="grid grid-rows-2 gap-y-2 border-x border-slate-400 px-3 py-2 text-center italic">
-                    <span>β̂</span>
-                    <span>
-                      <strong className="not-italic">û</strong>
-                    </span>
-                  </div>
-                  <span className="text-slate-400">=</span>
-                  {/* RHS Vector */}
-                  <div className="grid grid-rows-2 gap-y-2 border-x border-slate-400 px-3 py-2 text-center">
-                    <span>
-                      <strong>X</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>y</strong>
-                    </span>
-                    <span>
-                      <strong>Z</strong>&prime;<strong>R</strong>
-                      <sup className="text-[11px]">−1</sup>
-                      <strong>y</strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Mathematical Term Definitions */}
-              <dl className="grid gap-x-6 gap-y-2.5 pt-1 sm:grid-cols-2">
-                {copy.hendersonTerms.map((term) => (
-                  <div key={term.symbol} className="flex items-baseline gap-2.5 text-xs">
-                    <dt
-                      dir="ltr"
-                      className="font-mono-data w-10 shrink-0 font-semibold text-[#D4A359]"
-                    >
-                      {term.symbol}
-                    </dt>
-                    <dd className="leading-relaxed text-slate-300">{term.meaning}</dd>
-                  </div>
+            <div className="lg:col-span-7">
+              <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+                {copy.hendersonPrinciplesHeading}
+              </p>
+              <div className="mt-4 grid gap-px border border-white/15 bg-white/10 sm:grid-cols-2">
+                {copy.hendersonPrinciples.map((principle) => (
+                  <article
+                    key={principle.index}
+                    className="flex flex-col justify-between bg-[#040D20] p-5"
+                  >
+                    <div>
+                      <span className="font-mono-data text-[11px] text-[#D4A359] tabular-nums">
+                        {principle.index}
+                      </span>
+                      <h4 className="mt-1.5 font-display text-sm font-semibold text-[#FAFAF8]">
+                        {principle.title}
+                      </h4>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                        {principle.detail}
+                      </p>
+                    </div>
+                  </article>
                 ))}
-              </dl>
+              </div>
             </div>
           </div>
         </div>
@@ -225,9 +172,9 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
           <h3 className="font-mono-data text-xs tracking-[0.12em] text-slate-500 uppercase rtl:tracking-normal">
             {copy.dimensionsHeading}
           </h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
             {copy.dimensions.map((dim) => (
-              <div key={dim.title} className="border-t border-slate-300 pt-4">
+              <div key={dim.title} className="bg-[#FAFAF8] p-5">
                 <h4 className="font-display text-sm font-semibold text-[#0F172A]">
                   {dim.title}
                 </h4>
@@ -239,35 +186,39 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
           </div>
         </div>
 
-        {/* Verified Academic References */}
-        <div className="mt-12 border-t border-slate-200 pt-8">
-          <h3 className="font-mono-data text-xs tracking-[0.12em] text-slate-500 uppercase rtl:tracking-normal">
-            {copy.referencesHeading}
-          </h3>
-          <ol className="mt-4 divide-y divide-slate-200 border border-slate-200 bg-[#FAFAF8]">
-            {copy.references.map((ref, idx) => (
-              <li key={ref.doi} className="grid gap-2 px-5 py-3.5 text-xs sm:grid-cols-12 sm:items-baseline">
-                <span className="font-mono-data text-[#9A6B2F] tabular-nums sm:col-span-1">
-                  [{idx + 1}]
-                </span>
-                <div className="sm:col-span-8">
-                  <p className="leading-relaxed text-[#0F172A]">{ref.citation}</p>
-                  <p className="mt-0.5 text-slate-500">{ref.scope}</p>
-                </div>
-                <a
-                  href={`https://doi.org/${ref.doi}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-data text-[11px] text-[#0A2558] hover:underline sm:col-span-3 sm:text-end"
-                >
-                  doi:{ref.doi}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-xs leading-relaxed text-slate-500">
-            {copy.disclaimer}
-          </p>
+        {/* Confidentiality & Attribution Footnote + Workbench CTA */}
+        <div className="mt-10 border-t border-slate-200 pt-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-3xl space-y-1.5">
+            {ipNotice && (
+              <p className="font-mono-data text-[10px] tracking-[0.1em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                {ipNotice.heading}
+              </p>
+            )}
+            <p className="text-xs leading-relaxed text-slate-600">
+              {ipNotice ? ipNotice.body : copy.disclaimer}
+            </p>
+            {ipNotice && (
+              <p className="text-[11px] leading-relaxed text-slate-500">
+                {copy.disclaimer}
+              </p>
+            )}
+          </div>
+
+          {scienceCta && onNavigate && (
+            <div className="shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('science-technology')}
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
+              >
+                <span>{scienceCta.label}</span>
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </button>
+              <p className="mt-1.5 max-w-xs text-[11px] leading-snug text-slate-500">
+                {scienceCta.hint}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

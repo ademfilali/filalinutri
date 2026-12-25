@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ImageFrame } from '../components/ImageFrame';
+import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { FIELD_PHOTOS, FIELD_VIDEOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import { PageId } from '../types';
@@ -13,39 +14,41 @@ interface LivestockPageProps {
 export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) => {
   return (
     <div>
-      <section className="border-b border-slate-200 bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Dark Institutional Header */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#061430] py-16 text-white sm:py-24">
+        <PageHeroBackdrop src={FIELD_PHOTOS.dairyBarnCorridor} positionClass="object-center" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-wider text-[#9A6B2F] uppercase">
+            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
               {t.livestockPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#0F172A] sm:text-5xl">
+            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
               {t.livestockPage.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 text-lg leading-relaxed text-slate-300">
               {t.livestockPage.lead}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-[#FAFAF8] py-16">
+      <section className="border-b border-slate-200 bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-3">
             {t.livestockPage.workflows.map((wf) => (
-              <div key={wf.number} className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+              <div key={wf.number} className="bg-white p-6 sm:p-7 flex flex-col justify-between">
                 <div>
-                  <span className="font-mono-data text-xs font-semibold text-[#9A6B2F]">
-                    {wf.number}.
+                  <span className="font-mono-data text-xs font-semibold text-[#9A6B2F] tabular-nums">
+                    {wf.number}
                   </span>
-                  <h2 className="mt-2 font-display text-xl font-bold text-[#0F172A]">
+                  <h2 className="mt-2 font-editorial text-2xl font-semibold text-[#0F172A]">
                     {wf.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {wf.description}
                   </p>
                 </div>
-                <ul className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+                <ul className="mt-6 space-y-2 border-t border-slate-200 pt-4 text-xs text-slate-700">
                   {wf.indicators.map((ind) => (
                     <li key={ind} className="flex items-center gap-2.5">
                       <span className="h-px w-2.5 shrink-0 bg-[#0A2558]" aria-hidden="true" />
@@ -64,10 +67,10 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <p className="font-mono-data text-xs tracking-wider text-[#9A6B2F] uppercase">
+              <p className="font-mono-data text-xs tracking-[0.12em] text-[#9A6B2F] uppercase rtl:tracking-normal">
                 {t.livestockPage.kicker}
               </p>
-              <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl">
+              <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
                 {t.livestockPage.videoTitle}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -76,7 +79,7 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
             </div>
 
             <div className="lg:col-span-7">
-              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-[#061430]">
+              <figure className="overflow-hidden border border-slate-300 bg-[#061430]">
                 <video
                   controls
                   muted
@@ -87,7 +90,7 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
                 >
                   <source src={FIELD_VIDEOS.fatteningBulls} type="video/mp4" />
                 </video>
-                <figcaption className="border-t border-slate-800 bg-[#061430] px-4 py-3 text-xs leading-relaxed text-slate-300">
+                <figcaption className="border-t border-white/10 bg-[#040D20] px-4 py-3 text-xs leading-relaxed text-slate-300">
                   {t.livestockPage.videoCaption}
                 </figcaption>
               </figure>
@@ -100,7 +103,7 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
       <section className="bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl">
+            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.livestockPage.clinicalTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -108,38 +111,46 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            <ImageFrame
-              src={FIELD_PHOTOS.livestockPasture}
-              alt={t.livestockPage.pastureCaption}
-              caption={t.livestockPage.pastureCaption}
-              aspectClass="aspect-[16/10]"
-            />
-            <ImageFrame
-              src={FIELD_PHOTOS.ultrasoundScan}
-              alt={t.livestockPage.ultrasoundCaption}
-              caption={t.livestockPage.ultrasoundCaption}
-              aspectClass="aspect-[16/10]"
-            />
-            <ImageFrame
-              src={FIELD_PHOTOS.calfTraceability}
-              alt={t.livestockPage.calfCaption}
-              caption={t.livestockPage.calfCaption}
-              aspectClass="aspect-[16/10]"
-            />
-            <ImageFrame
-              src={FIELD_PHOTOS.calfHousingFacility}
-              alt={t.livestockPage.housingCaption}
-              caption={t.livestockPage.housingCaption}
-              aspectClass="aspect-[16/10]"
-            />
+          <div className="mt-10 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2">
+            <div className="bg-white">
+              <ImageFrame
+                src={FIELD_PHOTOS.livestockPasture}
+                alt={t.livestockPage.pastureCaption}
+                caption={t.livestockPage.pastureCaption}
+                aspectClass="aspect-[16/10]"
+              />
+            </div>
+            <div className="bg-white">
+              <ImageFrame
+                src={FIELD_PHOTOS.ultrasoundScan}
+                alt={t.livestockPage.ultrasoundCaption}
+                caption={t.livestockPage.ultrasoundCaption}
+                aspectClass="aspect-[16/10]"
+              />
+            </div>
+            <div className="bg-white">
+              <ImageFrame
+                src={FIELD_PHOTOS.calfTraceability}
+                alt={t.livestockPage.calfCaption}
+                caption={t.livestockPage.calfCaption}
+                aspectClass="aspect-[16/10]"
+              />
+            </div>
+            <div className="bg-white">
+              <ImageFrame
+                src={FIELD_PHOTOS.calfHousingFacility}
+                alt={t.livestockPage.housingCaption}
+                caption={t.livestockPage.housingCaption}
+                aspectClass="aspect-[16/10]"
+              />
+            </div>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <button
               type="button"
               onClick={() => onNavigate('nutrition')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#133475]"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
             >
               <span>{t.nav.nutrition}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -147,7 +158,7 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:border-[#0A2558]"
+              className="inline-flex min-h-[44px] items-center border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0A2558] hover:text-[#0A2558]"
             >
               {t.common.requestDemo}
             </button>

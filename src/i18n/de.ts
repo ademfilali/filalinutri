@@ -43,9 +43,9 @@ export const de: TranslationBundle = {
           'Institutioneller Überblick über Bewertungsrahmen der Tierernährung, Hitzestress-Modellierung, Offline-first-Architektur und zukünftige IoT-Integrationen.',
       },
       international: {
-        title: 'Internationale Ausrichtung — Afrika, Katar, GCC & MENA | FILALINUTRI',
+        title: 'Internationale Ausrichtung — Afrika, MENA & GCC, Europa, Amerika, China & Australien | FILALINUTRI',
         description:
-          'Wissenschaftsbasierte landwirtschaftliche Entscheidungsunterstützung für Nordafrika, Subsahara-Afrika, Katar, den GCC und die gesamte WANA-Region.',
+          'Wissenschaftsbasierte landwirtschaftliche Entscheidungsunterstützung für Nordafrika, Subsahara-Afrika, MENA (inkl. GCC) sowie zusätzliche Zielmärkte in Europa, Nordamerika, China und Australien.',
       },
       founder: {
         title: 'Adem Filali — Agraringenieur & Gründer | FILALINUTRI',
@@ -350,7 +350,7 @@ export const de: TranslationBundle = {
         'Konzipiert für Agrarunternehmen, Genossenschaften und Institutionen entlang vielfältiger agroklimatischer Korridore – überall dort, wo Futtereffizienz, Wassermanagement und Klimaresilienz strategische Priorität haben.',
       regions: [
         {
-          name: 'Nordafrika',
+          name: 'Nordafrika & Maghreb',
           focus: 'Getreide-Futterbau-Integration, Intensivierung der Milchviehhaltung und semi-arides Herdenmanagement.',
         },
         {
@@ -358,16 +358,16 @@ export const de: TranslationBundle = {
           focus: 'Praxistaugliche Offline-first-Bestandsregister, Weide-zu-Mast-Übergang und Herdengesundheit.',
         },
         {
-          name: 'Katar',
-          focus: 'Hocheffiziente Milch- und Nutztierhaltung in klimatisierten Anlagen unter extremer Hitze.',
+          name: 'MENA & GCC',
+          focus: 'Gemeinsame Golf- & MENA-Systeme (Saudi-Arabien, VAE, Katar, Kuwait, Bahrain, Oman): Präzision bei Importfutter, Kameliden & Hitzeschutz.',
         },
         {
-          name: 'GCC',
-          focus: 'Optimierung importierter Futtermittel, Kamel- & Kleinwiederkäuer-Ernährung sowie Ernährungssicherheitsanalytik.',
+          name: 'Europa & Nordamerika',
+          focus: 'INRAE- und NASEM-Arbeitsabläufe für Milchvieh, Mastrinder und Geflügel in FR, DE, ES, NL, BE, US & CA.',
         },
         {
-          name: 'Erweiterte MENA / WANA-Region',
-          focus: 'One-Health-Biosurveillance, Verwertung lokaler Nebenprodukte und klimaresiliente Tierhaltung.',
+          name: 'China & Australien',
+          focus: 'Breites agroklimatisches Spektrum von intensiven Mehrartenställen bis zu extensiven Trockengebiets-Weidesystemen.',
         },
       ],
       note: 'Der dargestellte geografische Rahmen spiegelt die technischen Prioritäten und die internationale Marktvision von FilaliNutri wider; es werden keine unbestätigten Niederlassungen oder formellen Partnerschaften impliziert.',
@@ -391,12 +391,11 @@ export const de: TranslationBundle = {
           sahel: 'Sahel',
           subSaharan: 'Subsahara-Afrika',
           gcc: 'GCC',
-          qatar: 'Katar',
           europe: 'Europa',
           southAsia: 'Südasien',
-          eastAsia: 'Ostasien',
+          eastAsia: 'China',
           latinAmerica: 'Lateinamerika',
-          oceania: 'Ozeanien',
+          oceania: 'Australien',
           northAmerica: 'Nordamerika',
         },
         zones: {
@@ -405,7 +404,7 @@ export const de: TranslationBundle = {
             koppen: 'BWh / BWk',
             characteristics: 'Extreme Hitzebelastung, geringe Niederschläge, hohe Verdunstung sowie starke Abhängigkeit von bewässertem Grundfutter oder Futterimporten.',
             applications: 'THI-Kalibrierung der Futteraufnahme, Effizienz bei Kamelen und Kleinwiederkäuern, gekühlte Milchviehanlagen und Wirtschaftlichkeitsanalyse importierter Rationen.',
-            regions: 'Sahara, Arabische Halbinsel, Katar, VAE, Saudi-Arabien, Kuwait, Oman, Irak, Jordanien, australisches Landesinnere',
+            regions: 'Sahara, Arabische Halbinsel, GCC (Saudi-Arabien, VAE, Katar, Kuwait, Bahrain, Oman), Irak, Jordanien, australisches Landesinnere',
             isPriorityCore: true,
           },
           semi_arid: {
@@ -939,12 +938,12 @@ export const de: TranslationBundle = {
   },
   internationalPage: {
     kicker: 'Internationale Vision',
-    title: 'Wissenschaftsbasierte Landwirtschaft in Afrika, Katar, GCC & MENA voranbringen.',
+    title: 'Wissenschaftsbasierte Landwirtschaft in Afrika, MENA & GCC sowie globalen Zielmärkten voranbringen.',
     lead:
-      'Agrarunternehmen von Nordafrika bis zum Arabischen Golf teilen zentrale strukturelle Herausforderungen: Futterimporte effizient nutzen, knappe Wasserressourcen schützen und die Produktivität unter wachsendem Klimastress sichern.',
+      'Agrarunternehmen von Nordafrika und dem Golf-Kooperationsrat bis nach Europa, Nordamerika, China und Australien teilen zentrale Anforderungen: Futtereffizienz, Wasserschutz und klimaresiliente Tierproduktion.',
     corridors: [
       {
-        region: 'Nordafrika',
+        region: 'Nordafrika & Maghreb',
         climateContext: 'Mediterrane bis semiaride Regenfeldbau-Getreide- und bewässerte Futterbaubecken.',
         strategicNeed:
           'Steigerung der Futterautonomie bei Milchvieh und Kleinwiederkäuern durch präzisen Grundfutter-Kraftfutter-Ausgleich und Nutzung regionaler Nebenprodukte.',
@@ -956,22 +955,22 @@ export const de: TranslationBundle = {
           'Zugängliches Offline-first-Herdenmanagement, One-Health-Biosurveillance und strukturierte Ernährungsunterstützung für wachsende Betriebe und Genossenschaften.',
       },
       {
-        region: 'Katar',
-        climateContext: 'Hyperaride Umgebung mit kapitalintensiven, klimatisierten Tierhaltungsanlagen und Ernährungssicherheitszielen.',
+        region: 'MENA & GCC',
+        climateContext: 'Gemeinsamer Golf-Kooperationsrat (Saudi-Arabien, VAE, Katar, Kuwait, Bahrain & Oman) sowie aride bis mediterrane MENA-Agrarökosysteme.',
         strategicNeed:
-          'Hochpräzise Rationsoptimierung, Hitzestress-Kalibrierung der Futteraufnahme und belastbare Datenanalytik für Technologiezentren wie QSTP.',
+          'Hochpräzise Rationsoptimierung, Hitzestress-Kalibrierung der Futteraufnahme, Kontrolle importierter Futtermittel, Effizienz bei Kamelen und Kleinwiederkäuern sowie Ernährungssicherheitsanalytik.',
       },
       {
-        region: 'GCC',
-        climateContext: 'Kapitalintensive Milch-, Kamel- und Kleinwiederkäuerbetriebe mit hoher Importabhängigkeit bei Futtermitteln.',
+        region: 'Europa & Nordamerika',
+        climateContext: 'Intensive gemäßigte ozeanische, kontinentale und mediterrane Viehhaltungsregionen in FR, DE, ES, NL, BE, US & CA.',
         strategicNeed:
-          'Maximierung des Nährstoffertrags je Tonne importiertem Grund- und Kraftfutter bei genauer Überwachung der Stückmargen.',
+          'Komplementäre INRAE- und NASEM-Entscheidungsunterstützung mit Fokus auf Stickstoffeffizienz, betriebliche Proteinautonomie und nachvollziehbare Rationsökonomie.',
       },
       {
-        region: 'Erweiterte MENA / WANA-Region',
-        climateContext: 'Vielfältige aride und mediterrane Agrarökosysteme mit gemeinsamer Wasserknappheit und Klimavolatilität.',
+        region: 'China & Australien',
+        climateContext: 'Kontrastreiche kontinentale Räume von intensiven modernen Stallanlagen bis zu ariden Inlands- und gemäßigten Küstenweidesystemen.',
         strategicNeed:
-          'Mehrsprachige Entscheidungsunterstützung für Feldingenieure, Tierärzte und Unternehmensleitungen.',
+          'Klimabewusstes Management von Futtervariabilität, Trockenzeit-Ergänzungsplanung und artgerechte Nährstoffsteuerung im großen Maßstab.',
       },
     ],
     positioningTitle: 'Vorbereitet für internationale Institutionen & Forschungsökosysteme',
@@ -1044,7 +1043,7 @@ export const de: TranslationBundle = {
       fullName: 'z. B. Dr. Karim Mansour',
       organization: 'z. B. Agrar-Investmentgruppe / Forschungszentrum',
       email: 'name@organisation.de',
-      country: 'z. B. Tunesien, Katar, Deutschland, Marokko',
+      country: 'z. B. Tunesien, Marokko, Deutschland, Australien',
       subject: 'Plattform-Demonstration / Institutionelle Anfrage',
       message: 'Beschreiben Sie Tierart, Betriebsgröße und Ziele…',
     },

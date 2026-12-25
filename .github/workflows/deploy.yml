@@ -56,16 +56,53 @@ jobs:
           fi
           echo "OK: dist/ contains no archive/, docs/, *.md, .env*, or sitemap.template.xml."
 
-      - name: Verify optimized media count in dist/assets/aistudio
+      - name: Verify required media assets and WebP pairs in dist
         run: |
           set -euo pipefail
           if [ ! -d "dist/assets/aistudio" ]; then
             echo "ERROR: Directory 'dist/assets/aistudio' is missing from build output." >&2
             exit 1
           fi
-          media_count="$(find dist/assets/aistudio -maxdepth 1 -type f | wc -l | tr -d ' ')"
-          if [ "$media_count" -ne 48 ]; then
-            echo "ERROR: Expected 48 optimized media files in dist/assets/aistudio, found $media_count." >&2
+
+          required_assets=(
+            "dist/assets/aistudio/Cattle_Feeding_in_a_Modern_Barn_e45678e7.png"
+            "dist/assets/aistudio/Cattle_Feeding_in_a_Modern_Barn_e45678e7.webp"
+            "dist/assets/aistudio/Cattle_Feeding_in_a_Modern_Barn__1__1e5824ee.png"
+            "dist/assets/aistudio/Cattle_Feeding_in_a_Modern_Barn__1__1e5824ee.webp"
+            "dist/assets/aistudio/Logo_FilaliNutri_5bf52024.png"
+            "dist/assets/aistudio/Logo_de_SCB_1a56dd71.png"
+            "dist/assets/aistudio/Logo_Adem_262b7dd6.png"
+            "dist/assets/aistudio/VID_20261218_083630_c2d27506.mp4"
+            "dist/assets/brand/filalinutri-mark-light.png"
+            "dist/assets/brand/filalinutri-mark-dark.png"
+          )
+
+          for asset in "${required_assets[@]}"; do
+            if [ ! -s "$asset" ]; then
+              echo "ERROR: Required asset missing or empty: $asset" >&2
+              exit 1
+            fi
+          done
+
+          missing_webp=0
+          paired_count=0
+          shopt -s nullglob
+          for img in dist/assets/aistudio/*.jpg dist/assets/aistudio/*.jpeg dist/assets/aistudio/*.png; do
+            base="$(basename "$img")"
+            case "$base" in
+              Logo_*) continue ;;
+            esac
+            webp="${img%.*}.webp"
+            if [ ! -s "$webp" ]; then
+              echo "ERROR: Missing or empty WebP derivative for $img (expected $webp)" >&2
+              missing_webp=1
+            else
+              paired_count=$((paired_count + 1))
+            fi
+          done
+          if [ "$missing_webp" -ne 0 ]; then
             exit 1
           fi
-          echo "OK: Found exactly 48 optimized media files in dist/assets/aistudio."
+
+          media_count="$(find dist/assets/aistudio -maxdepth 1 -type f | wc -l | tr -d ' ')"
+          echo "OK: Verified ${#required_assets[@]} critical assets, ${paired_count} WebP photo pairs, and ${media_count} files in dist/assets/aistudio."

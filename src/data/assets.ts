@@ -16,7 +16,14 @@ export function toWebpUrl(src: string): string | null {
 }
 
 export const BRAND_ASSETS = {
+  filaliLogo: assetPath('assets/aistudio/Logo_FilaliNutri_5bf52024.png'),
+  filaliMarkLight: assetPath('assets/brand/filalinutri-mark-light.png'),
+  filaliMarkDark: assetPath('assets/brand/filalinutri-mark-dark.png'),
   afLogo: assetPath('assets/aistudio/Logo_Adem_262b7dd6.png'),
+};
+
+export const PARTNER_ASSETS = {
+  scbLogo: assetPath('assets/aistudio/Logo_de_SCB_1a56dd71.png'),
 };
 
 export const HERO_MEDIA = {
@@ -56,6 +63,17 @@ export const SPECIES_MEDIA = {
   },
 };
 
+export const BEEF_MEDIA = {
+  wide: {
+    webp: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn_e45678e7.webp'),
+    png: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn_e45678e7.png'),
+  },
+  line: {
+    webp: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn__1__1e5824ee.webp'),
+    png: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn__1__1e5824ee.png'),
+  },
+};
+
 export const FIELD_PHOTOS = {
   // Primary luminous open-sided dairy facility with ventilation fans & multi-breed herd
   heroBarnAlley: assetPath('assets/aistudio/IMG-20250214-WA0018_12c91d37.jpg'),
@@ -75,6 +93,8 @@ export const FIELD_PHOTOS = {
   calfHousingFacility: assetPath('assets/aistudio/IMG_20260303_142117_eff1561d.jpg'),
   // Species diversity & raw feedstuffs
   beefGenetics: assetPath('assets/aistudio/Screenshot_20240506_000755_ca5ffe5a.jpg'),
+  beefFeedingWide: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn_e45678e7.png'),
+  beefFeedingLine: assetPath('assets/aistudio/Cattle_Feeding_in_a_Modern_Barn__1__1e5824ee.png'),
   equinesPaddock: assetPath('assets/aistudio/1797520527964_d5088192.jpg'),
   dairyForageFeeding: assetPath('assets/aistudio/Screenshot_20250806_215504_8ef5ed86.jpg'),
   cottonseedFeed: assetPath('assets/aistudio/IMG-20250214-WA0010_44927bec.jpg'),
