@@ -226,13 +226,44 @@ export const phase7En: Phase7Bundle = {
     subtitle:
       'Clear separation between formal institutional partnerships, commercial collaborations, and agricultural operations using FilaliNutri.',
     catATitle: 'A. Technology & Institutional Partners',
-    catASub: 'Research agencies, incubators, and technology ecosystems with documented agreements.',
+    catASub: 'Research agencies, academic institutions, and technology ecosystems referenced or engaged with transparent status.',
     catAEmpty: 'No formal institutional partnerships are currently disclosed on this public page.',
     catBTitle: 'B. Agricultural Companies & Operational Partners',
-    catBSub: 'Commercial agricultural organizations engaged in formal bilateral partnerships.',
+    catBSub: 'Agricultural organizations and cooperatives where FilaliNutri is introduced or deployed operationally.',
     catBEmpty: 'Additional verified partner disclosures will be published here upon formal authorization.',
     catCTitle: 'C. Field Users & Software Deployments',
     catCSub: 'Agricultural enterprises that have used FilaliNutri in an operational context.',
+    websiteLabel: 'Website',
+    affiliationLabel: 'Affiliation',
+    locationLabel: 'Location',
+    esam: {
+      monogram: 'ESAM',
+      name: "École Supérieure d'Agriculture de Mateur (ESAM)",
+      affiliation: 'University of Carthage, Tunisia',
+      affiliationShort: 'University of Carthage · IRESA',
+      classification: 'Academic & Institutional Reference',
+      country: 'Tunisia',
+      description:
+        'Higher agricultural education institution under the supervision of IRESA and the University of Carthage, specializing in agronomy and animal production.',
+      scopeNote:
+        'Presented strictly as an academic and institutional reference affiliated with the University of Carthage. No formal bilateral agreement or institutional endorsement is claimed.',
+      websiteUrl: 'http://www.esamateur.agrinet.tn/',
+      websiteDisplay: 'esamateur.agrinet.tn',
+    },
+    coopakal: {
+      monogram: 'COOPAKAL',
+      name: 'COOPAKAL SARL',
+      fullName: 'Société Coopérative Agricole de Kalonge',
+      classification: 'Operational Field Implementation · In Progress',
+      country: 'DR Congo',
+      location: 'Kalonge, Kalehe, South Kivu, Democratic Republic of the Congo',
+      description:
+        'FilaliNutri is being introduced in a real agricultural cooperative context in the Democratic Republic of the Congo to support structured farm and livestock workflows.',
+      scopeNote:
+        'Reflects an ongoing operational field introduction. No signed strategic partnership, exclusive agreement, institutional endorsement, or completed deployment is claimed.',
+      websiteUrl: 'http://www.coopakal.com',
+      websiteDisplay: 'coopakal.com',
+    },
     scb: {
       name: 'Société de Cap Bon',
       classification: 'Field User · Operational Context',

@@ -116,6 +116,33 @@ export interface Phase7Bundle {
     catBEmpty: string;
     catCTitle: string;
     catCSub: string;
+    websiteLabel: string;
+    affiliationLabel: string;
+    locationLabel: string;
+    esam: {
+      monogram: string;
+      name: string;
+      affiliation: string;
+      affiliationShort: string;
+      classification: string;
+      country: string;
+      description: string;
+      scopeNote: string;
+      websiteUrl: string;
+      websiteDisplay: string;
+    };
+    coopakal: {
+      monogram: string;
+      name: string;
+      fullName: string;
+      classification: string;
+      country: string;
+      location: string;
+      description: string;
+      scopeNote: string;
+      websiteUrl: string;
+      websiteDisplay: string;
+    };
     scb: {
       name: string;
       classification: string;

@@ -226,13 +226,44 @@ export const phase7Es: Phase7Bundle = {
     subtitle:
       'Separación clara entre alianzas institucionales formales, colaboraciones comerciales y explotaciones usuarias de FilaliNutri.',
     catATitle: 'A. Socios tecnológicos e institucionales',
-    catASub: 'Agencias de investigación, incubadoras y ecosistemas tecnológicos con acuerdos documentados.',
+    catASub: 'Agencias de investigación, instituciones académicas y ecosistemas tecnológicos referenciados con estatus transparente.',
     catAEmpty: 'Actualmente no se divulgan alianzas institucionales formales en esta página pública.',
     catBTitle: 'B. Empresas agrícolas y socios operativos',
-    catBSub: 'Organizaciones agrícolas con acuerdos bilaterales formales.',
+    catBSub: 'Organizaciones agrícolas y cooperativas donde FilaliNutri se introduce o despliega en contexto operativo.',
     catBEmpty: 'Las futuras incorporaciones verificadas se publicarán tras autorización formal.',
     catCTitle: 'C. Usuarios de campo y despliegues de software',
     catCSub: 'Empresas agrícolas que han utilizado FilaliNutri en un contexto operativo.',
+    websiteLabel: 'Sitio web',
+    affiliationLabel: 'Afiliación',
+    locationLabel: 'Ubicación',
+    esam: {
+      monogram: 'ESAM',
+      name: "École Supérieure d'Agriculture de Mateur (ESAM)",
+      affiliation: 'Universidad de Cartago, Túnez',
+      affiliationShort: 'Universidad de Cartago · IRESA',
+      classification: 'Referencia académica e institucional',
+      country: 'Túnez',
+      description:
+        'Institución de educación superior agrícola bajo la tutela de IRESA y la Universidad de Cartago, especializada en agronomía y producción animal.',
+      scopeNote:
+        'Presentada estrictamente como referencia académica e institucional afiliada a la Universidad de Cartago. No se declara acuerdo bilateral formal ni respaldo institucional.',
+      websiteUrl: 'http://www.esamateur.agrinet.tn/',
+      websiteDisplay: 'esamateur.agrinet.tn',
+    },
+    coopakal: {
+      monogram: 'COOPAKAL',
+      name: 'COOPAKAL SARL',
+      fullName: 'Société Coopérative Agricole de Kalonge',
+      classification: 'Implementación operativa en campo · En curso',
+      country: 'RD Congo',
+      location: 'Kalonge, Kalehe, Kivu del Sur, República Democrática del Congo',
+      description:
+        'FilaliNutri se está introduciendo en el contexto real de una cooperativa agrícola en la República Democrática del Congo para apoyar la organización de flujos agrícolas y ganaderos.',
+      scopeNote:
+        'Refleja una introducción operativa en campo en curso. No se declara alianza estratégica firmada, acuerdo exclusivo, respaldo institucional ni despliegue finalizado.',
+      websiteUrl: 'http://www.coopakal.com',
+      websiteDisplay: 'coopakal.com',
+    },
     scb: {
       name: 'Société de Cap Bon',
       classification: 'Usuario de campo · Contexto operativo',

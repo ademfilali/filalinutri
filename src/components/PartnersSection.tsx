@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { PARTNER_ASSETS } from '../data/assets';
 import type { Phase7Bundle } from '../i18n/phase7/types';
 
@@ -28,8 +29,8 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
 
         {/* 3-Category Institutional Grid */}
         <div className="mt-10 grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-12">
-          {/* Category A — Open / None disclosed */}
-          <article className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-4">
+          {/* Category A — Technology & Institutional Partners (ESAM · University of Carthage) */}
+          <article className="flex flex-col bg-white p-6 sm:p-8 lg:col-span-4">
             <div>
               <h3 className="font-display text-sm font-bold text-[#0A2558]">
                 {copy.catATitle}
@@ -38,18 +39,63 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                 {copy.catASub}
               </p>
             </div>
-            <div className="mt-8 border border-dashed border-slate-300 bg-[#FAFAF8] p-5">
-              <p className="text-xs leading-relaxed text-slate-600">
-                {copy.catAEmpty}
-              </p>
-              <p className="mt-2 font-mono-data text-[10px] tracking-[0.08em] text-slate-400 uppercase rtl:tracking-normal">
-                {copy.openSlotLabel}
-              </p>
+
+            <div className="mt-6 flex flex-1 flex-col border border-slate-200 bg-[#FAFAF8]">
+              {/* Typographic institutional identity plaque (no fabricated emblem) */}
+              <div className="flex min-h-[168px] flex-col items-center justify-center border-b border-slate-200 bg-white px-6 py-6 text-center sm:min-h-[192px]">
+                <div className="flex flex-col items-center">
+                  <span
+                    className="font-editorial text-3xl font-semibold tracking-[0.16em] text-[#0A2558] sm:text-[2rem]"
+                    dir="ltr"
+                  >
+                    {copy.esam.monogram}
+                  </span>
+                  <span className="mt-3 h-px w-12 bg-[#D4A359]" aria-hidden="true" />
+                  <span className="mt-3 font-mono-data text-[10px] tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                    {copy.esam.affiliationShort}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                    {copy.esam.classification}
+                  </span>
+                  <span className="font-mono-data text-[10px] text-slate-500">
+                    {copy.esam.country}
+                  </span>
+                </div>
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
+                  {copy.esam.name}
+                </h4>
+                <p className="mt-1.5 text-xs font-medium text-[#0A2558]">
+                  {copy.affiliationLabel}: {copy.esam.affiliation}
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                  {copy.esam.description}
+                </p>
+                <div className="mt-3 pb-3">
+                  <a
+                    href={copy.esam.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#9A6B2F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
+                  >
+                    <span>{copy.websiteLabel}:</span>
+                    <span dir="ltr">{copy.esam.websiteDisplay}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                  </a>
+                </div>
+                <p className="mt-auto border-t border-slate-200 pt-2.5 text-[11px] leading-relaxed text-slate-500">
+                  {copy.esam.scopeNote}
+                </p>
+              </div>
             </div>
           </article>
 
-          {/* Category B — Open / Reserved */}
-          <article className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-4">
+          {/* Category B — Agricultural Companies & Operational Partners (COOPAKAL SARL) */}
+          <article className="flex flex-col bg-white p-6 sm:p-8 lg:col-span-4">
             <div>
               <h3 className="font-display text-sm font-bold text-[#0A2558]">
                 {copy.catBTitle}
@@ -58,18 +104,67 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                 {copy.catBSub}
               </p>
             </div>
-            <div className="mt-8 border border-dashed border-slate-300 bg-[#FAFAF8] p-5">
-              <p className="text-xs leading-relaxed text-slate-600">
-                {copy.catBEmpty}
-              </p>
-              <p className="mt-2 font-mono-data text-[10px] tracking-[0.08em] text-slate-400 uppercase rtl:tracking-normal">
-                {copy.openSlotLabel}
-              </p>
+
+            <div className="mt-6 flex flex-1 flex-col border border-slate-200 bg-[#FAFAF8]">
+              {/* Typographic cooperative identity plaque (no fabricated emblem) */}
+              <div className="flex min-h-[168px] flex-col items-center justify-center border-b border-slate-200 bg-white px-6 py-6 text-center sm:min-h-[192px]">
+                <div className="flex flex-col items-center">
+                  <span
+                    className="font-editorial text-2xl font-semibold tracking-[0.14em] text-[#0A2558] sm:text-[1.75rem]"
+                    dir="ltr"
+                  >
+                    {copy.coopakal.monogram}
+                  </span>
+                  <span className="mt-3 h-px w-12 bg-[#D4A359]" aria-hidden="true" />
+                  <span className="mt-3 font-mono-data text-[10px] tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                    {copy.coopakal.country}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                    {copy.coopakal.classification}
+                  </span>
+                </div>
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
+                  {copy.coopakal.name}
+                </h4>
+                <p className="mt-1.5 text-xs font-medium text-[#0A2558]">
+                  {copy.coopakal.fullName}
+                </p>
+                <p className="mt-2 inline-flex items-start gap-1.5 text-[11px] leading-snug text-slate-500">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A6B2F]" aria-hidden="true" />
+                  <span>
+                    <span className="sr-only">{copy.locationLabel}: </span>
+                    {copy.coopakal.location}
+                  </span>
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                  {copy.coopakal.description}
+                </p>
+                <div className="mt-3 pb-3">
+                  <a
+                    href={copy.coopakal.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#9A6B2F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
+                  >
+                    <span>{copy.websiteLabel}:</span>
+                    <span dir="ltr">{copy.coopakal.websiteDisplay}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                  </a>
+                </div>
+                <p className="mt-auto border-t border-slate-200 pt-2.5 text-[11px] leading-relaxed text-slate-500">
+                  {copy.coopakal.scopeNote}
+                </p>
+              </div>
             </div>
           </article>
 
           {/* Category C — Field Users (Société de Cap Bon, unaltered official crest logo) */}
-          <article className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-4">
+          <article className="flex flex-col bg-white p-6 sm:p-8 lg:col-span-4">
             <div>
               <h3 className="font-display text-sm font-bold text-[#0A2558]">
                 {copy.catCTitle}
@@ -79,8 +174,8 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
               </p>
             </div>
 
-            <div className="mt-6 border border-slate-200 bg-[#FAFAF8]">
-              <div className="flex items-center justify-center border-b border-slate-200 bg-white px-6 py-6">
+            <div className="mt-6 flex flex-1 flex-col border border-slate-200 bg-[#FAFAF8]">
+              <div className="flex min-h-[168px] items-center justify-center border-b border-slate-200 bg-white px-6 py-6 sm:min-h-[192px]">
                 <img
                   src={PARTNER_ASSETS.scbLogo}
                   alt={copy.scb.logoAlt}
@@ -88,7 +183,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                   className="max-h-36 w-auto object-contain"
                 />
               </div>
-              <div className="p-5">
+              <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
                     {copy.scb.classification}
@@ -97,13 +192,13 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                     {copy.scb.country}
                   </span>
                 </div>
-                <h4 className="mt-2 font-editorial text-2xl font-semibold text-[#0F172A]">
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
                   {copy.scb.name}
                 </h4>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
                   {copy.scb.description}
                 </p>
-                <p className="mt-3 border-t border-slate-200 pt-2.5 text-[11px] leading-relaxed text-slate-500">
+                <p className="mt-auto border-t border-slate-200 pt-2.5 text-[11px] leading-relaxed text-slate-500">
                   {copy.scb.scopeNote}
                 </p>
               </div>
