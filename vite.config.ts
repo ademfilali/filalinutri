@@ -27,54 +27,37 @@ export default defineConfig(() => {
           const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
+            const collectFiles = (dir: string): string[] => {
+              const entries: string[] = [];
+              for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                  entries.push(...collectFiles(full));
+                } else {
+                  entries.push(full);
+                }
+              }
+              return entries;
+            };
+            const sourceRoots = [
+              ...collectFiles(path.resolve(rootDir, 'src')).filter(
+                (file) => /\.(ts|tsx|css)$/i.test(file)
+              ),
+              path.resolve(rootDir, 'index.html'),
+            ].filter((file) => fs.existsSync(file));
+            const referenceText = sourceRoots
+              .map((file) => fs.readFileSync(file, 'utf8'))
+              .join('\n');
 
-          // Generate production sitemap.xml and robots.txt Sitemap directive ONLY when
-          // VITE_SITE_URL is explicitly configured (so no unowned domain is ever emitted).
-          const siteUrl = (process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
-          if (fs.existsSync(distDir) && /^https?:\/\//i.test(siteUrl)) {
-            const langs = ['en', 'fr', 'es', 'ar', 'zh'];
-            const pages = [
-              'about',
-              'platform',
-              'livestock',
-              'nutrition',
-              'crops-forage',
-              'science-technology',
-              'international',
-              'founder',
-              'contact',
-            ];
-            const urls: string[] = [
-              `  <url>\n    <loc>${siteUrl}/</loc>\n    <priority>1.0</priority>\n  </url>`,
-            ];
-            for (const l of langs) {
-              urls.push(
-                `  <url>\n    <loc>${siteUrl}/${l}</loc>\n    <priority>0.9</priority>\n  </url>`
-              );
-              for (const p of pages) {
-                urls.push(
-                  `  <url>\n    <loc>${siteUrl}/${l}/${p}</loc>\n    <priority>0.8</priority>\n  </url>`
-                );
+            for (const assetFile of collectFiles(srcAssets)) {
+              const relFromRoot = path.relative(rootDir, assetFile).replace(/\\/g, '/');
+              const baseName = path.basename(assetFile);
+              if (referenceText.includes(relFromRoot) || referenceText.includes(baseName)) {
+                const target = path.join(distAssets, path.relative(srcAssets, assetFile));
+                fs.mkdirSync(path.dirname(target), {recursive: true});
+                fs.copyFileSync(assetFile, target);
               }
             }
-            const sitemapContent =
-              `<?xml version="1.0" encoding="UTF-8"?>\n` +
-              `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-              `${urls.join('\n')}\n` +
-              `</urlset>\n`;
-            fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapContent, 'utf8');
-
-            const robotsPath = path.join(distDir, 'robots.txt');
-            const baseRobots = fs.existsSync(robotsPath)
-              ? fs.readFileSync(robotsPath, 'utf8').trimEnd()
-              : 'User-agent: *\nAllow: /';
-            fs.writeFileSync(
-              robotsPath,
-              `${baseRobots}\nSitemap: ${siteUrl}/sitemap.xml\n`,
-              'utf8'
-            );
           }
         },
       },

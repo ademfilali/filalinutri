@@ -3,72 +3,174 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { LocaleBootFallback, PageLoadingFallback } from './components/LoadingShell';
+import { RouteProvider } from './components/RouteContext';
 import {
+  HREFLANG_CODES,
   LANGUAGES,
-  TRANSLATIONS,
-  buildHashUrl,
+  OG_LOCALES,
+  ResolvedLocaleBundle,
+  VALID_LANGUAGES,
+  buildAbsoluteUrl,
+  buildRoutePath,
+  getCachedLocaleBundle,
+  getEnglishFallbackBundle,
   getSavedLanguage,
-  parseHashRoute,
+  loadLocaleBundle,
+  parseLocationRoute,
   saveLanguage,
 } from './i18n';
-import { PHASE5_COPY } from './i18n/phase5';
-import { PHASE7_COPY } from './i18n/phase7';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { CropsForagePage } from './pages/CropsForagePage';
-import { FounderPage } from './pages/FounderPage';
-import { HomePage } from './pages/HomePage';
-import { InternationalPage } from './pages/InternationalPage';
-import { LivestockPage } from './pages/LivestockPage';
-import { NutritionPage } from './pages/NutritionPage';
-import { PlatformPage } from './pages/PlatformPage';
-import { ScienceTechPage } from './pages/ScienceTechPage';
+import { ensureScriptFont } from './lib/fontLoader';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { LanguageCode, PageId } from './types';
 
-export default function App() {
-  const initialRoute = parseHashRoute();
-  const [lang, setLang] = useState<LanguageCode>(() => initialRoute?.lang ?? getSavedLanguage());
-  const [currentPage, setCurrentPage] = useState<PageId>(() => initialRoute?.page ?? 'home');
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const PlatformPage = lazy(() => import('./pages/PlatformPage').then((m) => ({ default: m.PlatformPage })));
+const LivestockPage = lazy(() => import('./pages/LivestockPage').then((m) => ({ default: m.LivestockPage })));
+const NutritionPage = lazy(() => import('./pages/NutritionPage').then((m) => ({ default: m.NutritionPage })));
+const CropsForagePage = lazy(() => import('./pages/CropsForagePage').then((m) => ({ default: m.CropsForagePage })));
+const ScienceTechPage = lazy(() => import('./pages/ScienceTechPage').then((m) => ({ default: m.ScienceTechPage })));
+const InternationalPage = lazy(() => import('./pages/InternationalPage').then((m) => ({ default: m.InternationalPage })));
+const FounderPage = lazy(() => import('./pages/FounderPage').then((m) => ({ default: m.FounderPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 
-  const t = TRANSLATIONS[lang];
-  const phase5 = PHASE5_COPY[lang];
-  const phase7 = PHASE7_COPY[lang];
+function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function resolveInitialRoute() {
+  const saved = getSavedLanguage();
+  return parseLocationRoute(window.location.pathname, window.location.hash, saved);
+}
+
+export default function App() {
+  const [initialRoute] = useState(resolveInitialRoute);
+  const [requestedLang, setRequestedLang] = useState<LanguageCode>(initialRoute.lang);
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    initialRoute.kind === 'page' ? initialRoute.page : 'home'
+  );
+  const [notFoundPath, setNotFoundPath] = useState<string | null>(() =>
+    initialRoute.kind === 'not-found' ? initialRoute.pathname : null
+  );
+  const [activeBundle, setActiveBundle] = useState<ResolvedLocaleBundle | null>(() =>
+    getCachedLocaleBundle(initialRoute.lang)
+  );
+  const [failedLang, setFailedLang] = useState<LanguageCode | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
+
+  const localeRequestRef = useRef(0);
+
+  // Upgrade legacy hash URLs (`/#/fr/founder`, `/#/platform`) or page-only paths cleanly on boot
+  useEffect(() => {
+    if (initialRoute.kind === 'page' && initialRoute.replacePath) {
+      window.history.replaceState(null, '', initialRoute.replacePath);
+    }
+  }, [initialRoute]);
+
+  // Dynamically load active locale bundle (core + phase5 + phase7) with race-condition guard
+  useEffect(() => {
+    ensureScriptFont(requestedLang);
+    const cached = getCachedLocaleBundle(requestedLang);
+    if (cached) {
+      localeRequestRef.current += 1;
+      setActiveBundle(cached);
+      setFailedLang(null);
+      saveLanguage(requestedLang);
+      return;
+    }
+
+    const reqId = ++localeRequestRef.current;
+    let cancelled = false;
+
+    loadLocaleBundle(requestedLang)
+      .then((bundle) => {
+        if (cancelled || reqId !== localeRequestRef.current) return;
+        setActiveBundle(bundle);
+        setFailedLang(null);
+        saveLanguage(requestedLang);
+      })
+      .catch(() => {
+        if (cancelled || reqId !== localeRequestRef.current) return;
+        // Fall back safely to English on cold start, or retain the currently active valid locale
+        setActiveBundle((prev) => prev ?? getEnglishFallbackBundle());
+        setFailedLang(requestedLang);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [requestedLang, reloadNonce]);
+
+  const lang = activeBundle?.lang ?? requestedLang;
   const langMeta = LANGUAGES[lang];
 
-  // Sync HTML lang, RTL/LTR direction, and SEO metadata per page and language
+  // Sync HTML lang, RTL/LTR direction, robots, canonical, hreflang cluster, and social metadata
   useEffect(() => {
-    document.documentElement.lang = langMeta.htmlLang;
-    document.documentElement.dir = langMeta.dir;
-    saveLanguage(lang);
+    if (!activeBundle) {
+      document.documentElement.lang = LANGUAGES[requestedLang].htmlLang;
+      document.documentElement.dir = LANGUAGES[requestedLang].dir;
+      return;
+    }
 
-    const pageSeo = t.meta.pages[currentPage];
-    document.title = pageSeo.title;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', pageSeo.description);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', pageSeo.title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', pageSeo.description);
-
-    const twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.setAttribute('content', pageSeo.title);
-
-    const twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.setAttribute('content', pageSeo.description);
+    const resolvedMeta = LANGUAGES[activeBundle.lang];
+    document.documentElement.lang = resolvedMeta.htmlLang;
+    document.documentElement.dir = resolvedMeta.dir;
 
     const configuredSiteUrl = (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
     const existingCanonical = document.querySelector('link[rel="canonical"]');
     const existingOgUrl = document.querySelector('meta[property="og:url"]');
+    const existingAlternates = document.querySelectorAll('link[rel="alternate"][data-filalinutri-hreflang]');
+    const existingOgAltLocales = document.querySelectorAll('meta[property="og:locale:alternate"]');
+
+    if (notFoundPath) {
+      const notFoundTitle = `404 — Page Not Found | ${activeBundle.t.meta.siteName}`;
+      document.title = notFoundTitle;
+      upsertMeta('name', 'robots', 'noindex, nofollow');
+      upsertMeta('property', 'og:title', notFoundTitle);
+      upsertMeta('name', 'twitter:title', notFoundTitle);
+      if (existingCanonical) existingCanonical.remove();
+      if (existingOgUrl) existingOgUrl.remove();
+      existingAlternates.forEach((n) => n.remove());
+      existingOgAltLocales.forEach((n) => n.remove());
+      return;
+    }
+
+    const pageSeo = activeBundle.t.meta.pages[currentPage];
+    document.title = pageSeo.title;
+    upsertMeta('name', 'robots', 'index, follow');
+    upsertMeta('name', 'description', pageSeo.description);
+    upsertMeta('property', 'og:title', pageSeo.title);
+    upsertMeta('property', 'og:description', pageSeo.description);
+    upsertMeta('property', 'og:locale', OG_LOCALES[activeBundle.lang]);
+    upsertMeta('name', 'twitter:title', pageSeo.title);
+    upsertMeta('name', 'twitter:description', pageSeo.description);
+
+    // Keep alternate og:locale tags accurate
+    existingOgAltLocales.forEach((n) => n.remove());
+    for (const code of VALID_LANGUAGES) {
+      if (code === activeBundle.lang) continue;
+      const meta = document.createElement('meta');
+      meta.setAttribute('property', 'og:locale:alternate');
+      meta.setAttribute('content', OG_LOCALES[code]);
+      document.head.appendChild(meta);
+    }
+
+    // Rebuild canonical + reciprocal hreflang cluster + x-default when VITE_SITE_URL is configured
+    existingAlternates.forEach((n) => n.remove());
 
     if (configuredSiteUrl) {
-      const pagePath = currentPage === 'home' ? lang : `${lang}/${currentPage}`;
-      const canonicalHref = `${configuredSiteUrl}/${pagePath}`;
+      const canonicalHref = buildAbsoluteUrl(configuredSiteUrl, activeBundle.lang, currentPage);
       if (existingCanonical) {
         existingCanonical.setAttribute('href', canonicalHref);
       } else {
@@ -85,45 +187,111 @@ export default function App() {
         meta.setAttribute('content', canonicalHref);
         document.head.appendChild(meta);
       }
+
+      const ogImageHref = `${configuredSiteUrl}/assets/media/dairy-barn-ventilation-aisle.jpg`;
+      upsertMeta('property', 'og:image', ogImageHref);
+      upsertMeta('name', 'twitter:image', ogImageHref);
+
+      for (const code of VALID_LANGUAGES) {
+        const alt = document.createElement('link');
+        alt.setAttribute('rel', 'alternate');
+        alt.setAttribute('hreflang', HREFLANG_CODES[code]);
+        alt.setAttribute('href', buildAbsoluteUrl(configuredSiteUrl, code, currentPage));
+        alt.setAttribute('data-filalinutri-hreflang', code);
+        document.head.appendChild(alt);
+      }
+
+      const xDefault = document.createElement('link');
+      xDefault.setAttribute('rel', 'alternate');
+      xDefault.setAttribute('hreflang', 'x-default');
+      xDefault.setAttribute('href', buildAbsoluteUrl(configuredSiteUrl, 'en', currentPage));
+      xDefault.setAttribute('data-filalinutri-hreflang', 'x-default');
+      document.head.appendChild(xDefault);
     } else {
       if (existingCanonical) existingCanonical.remove();
       if (existingOgUrl) existingOgUrl.remove();
     }
-  }, [lang, currentPage, langMeta, t]);
+  }, [activeBundle, requestedLang, currentPage, notFoundPath]);
 
-  // Listen to browser back/forward hash changes
+  // Listen to browser back/forward history changes (and legacy pasted hash routes)
   useEffect(() => {
-    const onHashChange = () => {
-      const parsed = parseHashRoute();
-      if (parsed) {
-        setLang(parsed.lang);
+    const syncFromLocation = () => {
+      const parsed = parseLocationRoute(
+        window.location.pathname,
+        window.location.hash,
+        getSavedLanguage()
+      );
+      if (parsed.kind === 'page') {
+        if (parsed.replacePath) {
+          window.history.replaceState(null, '', parsed.replacePath);
+        }
+        setNotFoundPath(null);
+        setRequestedLang(parsed.lang);
         setCurrentPage(parsed.page);
-        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        setRequestedLang(parsed.lang);
+        setNotFoundPath(parsed.pathname);
       }
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
-  const navigate = (page: PageId) => {
-    setCurrentPage(page);
-    const nextHash = buildHashUrl(lang, page);
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const navigate = useCallback(
+    (page: PageId) => {
+      setNotFoundPath(null);
+      setCurrentPage(page);
+      const nextPath = buildRoutePath(requestedLang, page);
+      if (window.location.pathname !== nextPath || window.location.hash) {
+        window.history.pushState(null, '', nextPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [requestedLang]
+  );
 
-  const changeLanguage = (nextLang: LanguageCode) => {
-    setLang(nextLang);
-    saveLanguage(nextLang);
-    const nextHash = buildHashUrl(nextLang, currentPage);
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    }
-  };
+  const changeLanguage = useCallback(
+    (nextLang: LanguageCode) => {
+      ensureScriptFont(nextLang);
+      setRequestedLang(nextLang);
+      setFailedLang(null);
+      saveLanguage(nextLang);
+      const targetPage = notFoundPath ? 'home' : currentPage;
+      if (notFoundPath) {
+        setNotFoundPath(null);
+        setCurrentPage('home');
+      }
+      const nextPath = buildRoutePath(nextLang, targetPage);
+      if (window.location.pathname !== nextPath || window.location.hash) {
+        window.history.pushState(null, '', nextPath);
+      }
+    },
+    [currentPage, notFoundPath]
+  );
+
+  const retryLocale = useCallback(() => {
+    setFailedLang(null);
+    setReloadNonce((n) => n + 1);
+  }, []);
+
+  // Avoid flashing English before an initial non-English locale chunk resolves
+  if (!activeBundle) {
+    return <LocaleBootFallback dir={LANGUAGES[requestedLang].dir} />;
+  }
+
+  const { t, phase5, phase7 } = activeBundle;
 
   const renderPage = () => {
+    if (notFoundPath) {
+      return <NotFoundPage lang={lang} requestedPath={notFoundPath} />;
+    }
+
     switch (currentPage) {
       case 'home':
         return <HomePage t={t} phase5={phase5} phase7={phase7} onNavigate={navigate} />;
@@ -146,31 +314,63 @@ export default function App() {
       case 'contact':
         return <ContactPage t={t} />;
       default:
-        return <HomePage t={t} phase5={phase5} phase7={phase7} onNavigate={navigate} />;
+        return <NotFoundPage lang={lang} requestedPath={window.location.pathname} />;
     }
   };
 
   return (
-    <div dir={langMeta.dir} className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#0F172A]">
-      <Header
-        lang={lang}
-        currentPage={currentPage}
-        t={t}
-        overHero={currentPage === 'home'}
-        onNavigate={navigate}
-        onChangeLanguage={changeLanguage}
-      />
+    <ErrorBoundary variant="page">
+      <RouteProvider lang={lang} onNavigate={navigate}>
+        <div dir={langMeta.dir} className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#0F172A]">
+          <Header
+            lang={lang}
+            currentPage={currentPage}
+            t={t}
+            overHero={!notFoundPath && currentPage === 'home'}
+            onNavigate={navigate}
+            onChangeLanguage={changeLanguage}
+          />
 
-      <main className="flex-1" id="main-content">
-        {renderPage()}
-      </main>
+          {failedLang && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="border-b border-[#C9B182]/40 bg-[#061430] px-4 py-2.5 text-center text-xs text-slate-200"
+            >
+              <span>
+                Unable to load {LANGUAGES[failedLang].nativeName}. Showing {langMeta.nativeName}.
+              </span>{' '}
+              <button
+                type="button"
+                onClick={retryLocale}
+                className="ms-2 font-semibold text-[#C9B182] underline underline-offset-2 hover:text-[#DFCBA4]"
+              >
+                Retry
+              </button>
+            </div>
+          )}
 
-      <Footer
-        lang={lang}
-        t={t}
-        onNavigate={navigate}
-        onChangeLanguage={changeLanguage}
-      />
-    </div>
+          <main className="flex-1" id="main-content">
+            <ErrorBoundary
+              variant="page"
+              resetKey={notFoundPath ?? currentPage}
+              onGoHome={() => navigate('home')}
+            >
+              <Suspense fallback={<PageLoadingFallback />}>
+                {renderPage()}
+              </Suspense>
+            </ErrorBoundary>
+          </main>
+
+          <Footer
+            lang={lang}
+            currentPage={notFoundPath ? 'home' : currentPage}
+            t={t}
+            onNavigate={navigate}
+            onChangeLanguage={changeLanguage}
+          />
+        </div>
+      </RouteProvider>
+    </ErrorBoundary>
   );
 }

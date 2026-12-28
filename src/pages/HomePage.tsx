@@ -1,17 +1,24 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { ArrowRight, ExternalLink, Mail, MessageSquare } from 'lucide-react';
 import { ApproachScreeningRoom } from '../components/ApproachScreeningRoom';
+import { DeferredMount } from '../components/DeferredMount';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { HeroSection } from '../components/HeroSection';
 import { IntegratedSystemSection } from '../components/IntegratedSystemSection';
+import { VisualizationFallback } from '../components/LoadingShell';
 import { PartnersSection } from '../components/PartnersSection';
 import { ScientificFoundationSection } from '../components/ScientificFoundationSection';
 import { SpeciesAtlasSection } from '../components/SpeciesAtlasSection';
-import { WorldOutlookMap } from '../components/WorldOutlookMap';
 import { FIELD_PHOTOS, FOUNDER_3D_MEDIA, VERIFIED_CONTACT, toWebpUrl } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase5Bundle } from '../i18n/phase5';
 import type { Phase7Bundle } from '../i18n/phase7/types';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
+
+const WorldOutlookMap = lazy(() =>
+  import('../components/WorldOutlookMap').then((m) => ({ default: m.WorldOutlookMap }))
+);
 
 interface HomePageProps {
   t: TranslationBundle;
@@ -56,14 +63,14 @@ export const HomePage: React.FC<HomePageProps> = ({ t, phase5, phase7, onNavigat
                 {t.home.platformSection.subtitle}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('platform')}
+            <InternalLink
+              to="platform"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[42px] items-center gap-2 border border-[#0A2558] px-4 py-2 text-sm font-semibold text-[#0A2558] transition-colors hover:bg-[#0A2558] hover:text-white whitespace-nowrap shrink-0"
             >
               <span>{t.common.explorePlatform}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </button>
+            </InternalLink>
           </div>
 
           <div className="mt-10 grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-12">
@@ -90,14 +97,14 @@ export const HomePage: React.FC<HomePageProps> = ({ t, phase5, phase7, onNavigat
                         </p>
                       </div>
                       <div className="mt-6 border-t border-slate-200 pt-4">
-                        <button
-                          type="button"
-                          onClick={() => onNavigate(card.page)}
+                        <InternalLink
+                          to={card.page}
+                          onNavigate={onNavigate}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2558] hover:underline underline-offset-4"
                         >
                           <span>{t.common.learnMore}</span>
                           <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
-                        </button>
+                        </InternalLink>
                       </div>
                     </div>
                     <div
@@ -156,12 +163,18 @@ export const HomePage: React.FC<HomePageProps> = ({ t, phase5, phase7, onNavigat
           </div>
 
           <div className="mt-10">
-            <WorldOutlookMap
-              regions={t.home.internationalSection.regions}
-              note={t.home.internationalSection.note}
-              mapCopy={t.home.internationalSection.agroclimaticMap}
-              atlasCopy={phase5.atlas}
-            />
+            <DeferredMount fallback={<VisualizationFallback variant="map" />}>
+              <ErrorBoundary variant="section">
+                <Suspense fallback={<VisualizationFallback variant="map" />}>
+                  <WorldOutlookMap
+                    regions={t.home.internationalSection.regions}
+                    note={t.home.internationalSection.note}
+                    mapCopy={t.home.internationalSection.agroclimaticMap}
+                    atlasCopy={phase5.atlas}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            </DeferredMount>
           </div>
         </div>
       </section>
@@ -246,14 +259,14 @@ export const HomePage: React.FC<HomePageProps> = ({ t, phase5, phase7, onNavigat
                   </a>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('founder')}
+                <InternalLink
+                  to="founder"
+                  onNavigate={onNavigate}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A2558] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                 >
                   <span>{t.home.founderSection.fullProfileCta}</span>
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                </button>
+                </InternalLink>
               </div>
             </div>
           </div>
@@ -273,14 +286,14 @@ export const HomePage: React.FC<HomePageProps> = ({ t, phase5, phase7, onNavigat
             {t.home.finalCta.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <InternalLink
+              to="contact"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center gap-2 border border-[#C9B182] bg-[#C9B182] px-6 py-3 text-sm font-semibold text-[#061430] transition-colors hover:border-[#DFCBA4] hover:bg-[#DFCBA4]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>{t.home.finalCta.primaryBtn}</span>
-            </button>
+            </InternalLink>
             <a
               href={VERIFIED_CONTACT.whatsappUrl}
               target="_blank"

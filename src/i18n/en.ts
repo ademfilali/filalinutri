@@ -8,7 +8,7 @@ export const en: TranslationBundle = {
     supportingMessage: 'Scientific Knowledge. Intelligent Technology. Better Agricultural Decisions.',
     pages: {
       home: {
-        title: 'FILALINUTRI — Engineering Intelligence for Sustainable Agriculture',
+        title: 'FILALINUTRI — Intelligence for Sustainable Agriculture',
         description:
           'FilaliNutri is an international agricultural technology platform connecting livestock management, scientific animal nutrition, crops & forage, and farm intelligence.',
       },
@@ -18,17 +18,17 @@ export const en: TranslationBundle = {
           'Learn how FilaliNutri bridges field agricultural engineering, animal nutrition science, One Health, and farm decision support.',
       },
       platform: {
-        title: 'Platform — Integrated Agricultural Management System | FILALINUTRI',
+        title: 'Platform — Integrated Farm Management | FILALINUTRI',
         description:
           'Explore FilaliNutri modules: Livestock Management, Animal Nutrition, Crops & Forage, Farm Intelligence, and Inventory & Financial Analysis.',
       },
       livestock: {
-        title: 'Livestock Management — Multi-Species Herd & Health Systems | FILALINUTRI',
+        title: 'Livestock Management — Multi-Species Systems | FILALINUTRI',
         description:
           'Structured herd records, reproduction monitoring, biosurveillance, and traceability across cattle, sheep, goats, equines, camels, rabbits, and poultry.',
       },
       nutrition: {
-        title: 'Animal Nutrition — INRAE & Net Energy Ration Intelligence | FILALINUTRI',
+        title: 'Animal Nutrition — INRAE & Net Energy | FILALINUTRI',
         description:
           'Scientific ration formulation integrating French INRAE methodologies and the American Net Energy system across diverse feed resources.',
       },
@@ -43,9 +43,9 @@ export const en: TranslationBundle = {
           'Institutional overview of nutritional calculation frameworks, climatic stress modeling, offline-first architecture, and future IoT possibilities.',
       },
       international: {
-        title: 'International Vision — Africa, MENA & GCC, Europe, Americas, China & Australia | FILALINUTRI',
+        title: 'International Vision — Global AgriTech Scope | FILALINUTRI',
         description:
-          'Advancing science-based agricultural decision support across North Africa, Sub-Saharan Africa, MENA (incl. GCC), and additional target countries including Europe, North America, China, and Australia.',
+          'Science-based agricultural decision support across North & Sub-Saharan Africa, MENA (incl. GCC), Europe, North America, China, and Australia.',
       },
       founder: {
         title: 'Adem Filali — Agricultural Engineer & Founder | FILALINUTRI',

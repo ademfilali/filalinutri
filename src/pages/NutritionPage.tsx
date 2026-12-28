@@ -4,6 +4,7 @@ import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { BEEF_MEDIA, FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase7Bundle } from '../i18n/phase7/types';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
 
 interface NutritionPageProps {
@@ -220,13 +221,13 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
           </div>
 
           <div className="mt-10">
-            <button
-              type="button"
-              onClick={() => onNavigate('science-technology')}
+            <InternalLink
+              to="science-technology"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
             >
               {t.nav.science}
-            </button>
+            </InternalLink>
           </div>
         </div>
       </section>

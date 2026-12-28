@@ -5,6 +5,7 @@ import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { FIELD_PHOTOS, FIELD_VIDEOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase7Bundle } from '../i18n/phase7/types';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
 
 interface LivestockPageProps {
@@ -86,7 +87,7 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, phase7, onNavig
                   controls
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster={FIELD_PHOTOS.livestockPasture}
                   className="aspect-video w-full bg-[#061430] object-contain"
                 >
@@ -163,21 +164,21 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, phase7, onNavig
           </div>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('nutrition')}
+            <InternalLink
+              to="nutrition"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center gap-2 border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
             >
               <span>{t.nav.nutrition}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            </InternalLink>
+            <InternalLink
+              to="contact"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0A2558] hover:text-[#0A2558]"
             >
               {t.common.requestDemo}
-            </button>
+            </InternalLink>
           </div>
         </div>
       </section>

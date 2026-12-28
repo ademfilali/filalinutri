@@ -3,6 +3,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import { FIELD_PHOTOS, toWebpUrl } from '../data/assets';
 import type { Phase5Bundle, RegionalScenarioId } from '../i18n/phase5';
 import type { PageId } from '../types';
+import { InternalLink } from './InternalLink';
 
 interface IntegratedSystemSectionProps {
   copy: Phase5Bundle['integratedSystem'];
@@ -116,14 +117,14 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
               {copy.subtitle}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('crops-forage')}
+          <InternalLink
+            to="crops-forage"
+            onNavigate={onNavigate}
             className="inline-flex min-h-[42px] items-center gap-2 border border-[#0A2558] px-4 py-2 text-sm font-semibold text-[#0A2558] transition-colors hover:bg-[#0A2558] hover:text-white whitespace-nowrap shrink-0"
           >
             <span>{copy.cta}</span>
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-          </button>
+          </InternalLink>
         </div>
 
         {/* Cartographic-Grade Dark Architecture Blueprint */}

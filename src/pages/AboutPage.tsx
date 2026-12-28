@@ -4,6 +4,7 @@ import { ImageFrame } from '../components/ImageFrame';
 import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
 
 interface AboutPageProps {
@@ -98,21 +99,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ t, onNavigate }) => {
           </div>
 
           <div className="mt-12 flex flex-wrap gap-4 border-t border-slate-200 pt-8">
-            <button
-              type="button"
-              onClick={() => onNavigate('platform')}
+            <InternalLink
+              to="platform"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center gap-2 border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
             >
               <span>{t.common.explorePlatform}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('founder')}
+            </InternalLink>
+            <InternalLink
+              to="founder"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0A2558] hover:text-[#0A2558]"
             >
               {t.nav.founder}
-            </button>
+            </InternalLink>
           </div>
         </div>
       </section>

@@ -8,9 +8,9 @@ export const es: TranslationBundle = {
     supportingMessage: 'Conocimiento Científico. Tecnología Inteligente. Mejores Decisiones Agrícolas.',
     pages: {
       home: {
-        title: 'FILALINUTRI — Ingeniería de Inteligencia para una Agricultura Sostenible',
+        title: 'FILALINUTRI — Inteligencia para Agricultura Sostenible',
         description:
-          'FilaliNutri es una plataforma internacional de tecnología agrícola que conecta gestión ganadera, nutrición animal científica, cultivos y forrajes e inteligencia agrícola.',
+          'Plataforma internacional de tecnología agrícola que conecta gestión ganadera, nutrición animal científica, cultivos y forrajes e inteligencia agrícola.',
       },
       about: {
         title: 'Sobre FILALINUTRI — Visión e Ingeniería Agronómica',
@@ -43,7 +43,7 @@ export const es: TranslationBundle = {
           'Descripción institucional de metodologías nutricionales, parámetros climáticos, arquitectura offline-first y posibilidades futuras de IoT.',
       },
       international: {
-        title: 'Visión Internacional — África, MENA y CCG, Europa, América, China y Australia | FILALINUTRI',
+        title: 'Visión Internacional — Alcance Global | FILALINUTRI',
         description:
           'Impulsando la toma de decisiones agrícolas basada en ciencia en África del Norte, África Subsahariana, MENA (incl. CCG), Europa, Norteamérica, China y Australia.',
       },

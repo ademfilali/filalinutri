@@ -4,6 +4,7 @@ import { ImageFrame } from '../components/ImageFrame';
 import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
 
 interface PlatformPageProps {
@@ -112,14 +113,14 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
                       <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs text-slate-500">{mod.roadmapNote}</p>
                         {mod.pageTarget && (
-                          <button
-                            type="button"
-                            onClick={() => onNavigate(mod.pageTarget!)}
+                          <InternalLink
+                            to={mod.pageTarget}
+                            onNavigate={onNavigate}
                             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2558] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                           >
                             <span>{t.common.learnMore}</span>
                             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                          </button>
+                          </InternalLink>
                         )}
                       </div>
                     </div>

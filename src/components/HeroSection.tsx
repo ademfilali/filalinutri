@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { HERO_MEDIA } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import { PageId } from '../types';
+import { InternalLink } from './InternalLink';
 
 interface HeroSectionProps {
   t: TranslationBundle;
@@ -134,22 +135,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, onNavigate }) => {
           </p>
 
           <div className="hero-reveal hero-reveal-4 mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
-            <button
-              type="button"
-              onClick={() => onNavigate('platform')}
+            <InternalLink
+              to="platform"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#0A2558] transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto whitespace-nowrap shrink-0"
             >
               <span>{t.home.hero.primaryCta}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </button>
+            </InternalLink>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
+            <InternalLink
+              to="about"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[46px] w-full items-center justify-center rounded-md border border-white/40 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-[2px] transition-colors duration-200 hover:border-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto whitespace-nowrap shrink-0"
             >
               {t.home.hero.secondaryCta}
-            </button>
+            </InternalLink>
           </div>
         </div>
 

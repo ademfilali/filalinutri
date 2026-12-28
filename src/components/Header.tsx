@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Globe, Menu, X } from 'lucide-react';
-import { LANGUAGES, TranslationBundle, VALID_LANGUAGES } from '../i18n';
+import { LANGUAGES, TranslationBundle, VALID_LANGUAGES, buildRoutePath } from '../i18n';
+import { shouldInterceptClick } from '../lib/routing';
 import { LanguageCode, PageId } from '../types';
 import { BrandMark } from './BrandMark';
+import { InternalLink } from './InternalLink';
 
 interface HeaderProps {
   lang: LanguageCode;
@@ -59,10 +61,9 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
-  const handleLinkClick = (page: PageId) => {
+  const closeMenus = () => {
     setOpenDropdown(null);
     setMobileOpen(false);
-    onNavigate(page);
   };
 
   const isPlatformActive = ['platform', 'livestock', 'nutrition', 'crops-forage'].includes(currentPage);
@@ -80,20 +81,22 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Brand Wordmark + AF Logo */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('home')}
+        <InternalLink
+          to="home"
+          onNavigate={onNavigate}
+          onAfterNavigate={closeMenus}
           className="flex items-center focus-visible:rounded-md"
           aria-label="FILALINUTRI Home"
         >
           <BrandMark variant={isTransparent ? 'dark' : 'light'} />
-        </button>
+        </InternalLink>
 
         {/* Zone 2: Concise Single-Line Desktop Navigation */}
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home')}
+          <InternalLink
+            to="home"
+            onNavigate={onNavigate}
+            onAfterNavigate={closeMenus}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'home'
@@ -105,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {t.nav.home}
-          </button>
+          </InternalLink>
 
           {/* Platform Dropdown */}
           <div className="relative">
@@ -141,10 +144,11 @@ export const Header: React.FC<HeaderProps> = ({
                     { id: 'crops-forage', label: t.nav.cropsForage },
                   ] as { id: PageId; label: string }[]
                 ).map((item) => (
-                  <button
+                  <InternalLink
                     key={item.id}
-                    type="button"
-                    onClick={() => handleLinkClick(item.id)}
+                    to={item.id}
+                    onNavigate={onNavigate}
+                    onAfterNavigate={closeMenus}
                     className={`flex w-full items-center px-4 py-2.5 text-start text-sm transition-colors ${
                       currentPage === item.id
                         ? 'bg-slate-50 font-semibold text-[#0A2558]'
@@ -152,15 +156,16 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </InternalLink>
                 ))}
               </div>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('science-technology')}
+          <InternalLink
+            to="science-technology"
+            onNavigate={onNavigate}
+            onAfterNavigate={closeMenus}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'science-technology'
@@ -172,11 +177,12 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {t.nav.science}
-          </button>
+          </InternalLink>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('international')}
+          <InternalLink
+            to="international"
+            onNavigate={onNavigate}
+            onAfterNavigate={closeMenus}
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'international'
@@ -188,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {t.nav.international}
-          </button>
+          </InternalLink>
 
           {/* Company Dropdown */}
           <div className="relative">
@@ -223,10 +229,11 @@ export const Header: React.FC<HeaderProps> = ({
                     { id: 'contact', label: t.nav.contact },
                   ] as { id: PageId; label: string }[]
                 ).map((item) => (
-                  <button
+                  <InternalLink
                     key={item.id}
-                    type="button"
-                    onClick={() => handleLinkClick(item.id)}
+                    to={item.id}
+                    onNavigate={onNavigate}
+                    onAfterNavigate={closeMenus}
                     className={`flex w-full items-center px-4 py-2.5 text-start text-sm transition-colors ${
                       currentPage === item.id
                         ? 'bg-slate-50 font-semibold text-[#0A2558]'
@@ -234,7 +241,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </InternalLink>
                 ))}
               </div>
             )}
@@ -262,10 +269,13 @@ export const Header: React.FC<HeaderProps> = ({
             {openDropdown === 'lang' && (
               <div className="absolute end-0 top-full mt-2 w-44 rounded-lg border border-slate-200 bg-white py-1.5 shadow-lg">
                 {VALID_LANGUAGES.map((code) => (
-                  <button
+                  <a
                     key={code}
-                    type="button"
-                    onClick={() => {
+                    href={buildRoutePath(code, currentPage)}
+                    hrefLang={LANGUAGES[code].htmlLang}
+                    onClick={(e) => {
+                      if (!shouldInterceptClick(e)) return;
+                      e.preventDefault();
                       onChangeLanguage(code);
                       setOpenDropdown(null);
                     }}
@@ -277,15 +287,16 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <span>{LANGUAGES[code].nativeName}</span>
                     <span className="font-mono-data text-[11px] uppercase text-slate-400">{code}</span>
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('contact')}
+          <InternalLink
+            to="contact"
+            onNavigate={onNavigate}
+            onAfterNavigate={closeMenus}
             className={`hidden sm:inline-flex h-10 items-center justify-center rounded-md px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               isTransparent
                 ? 'bg-white text-[#0A2558] hover:bg-slate-100'
@@ -293,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {t.nav.requestDemo}
-          </button>
+          </InternalLink>
 
           <button
             type="button"
@@ -329,10 +340,11 @@ export const Header: React.FC<HeaderProps> = ({
                 { id: 'contact', label: t.nav.contact },
               ] as { id: PageId; label: string }[]
             ).map((item) => (
-              <button
+              <InternalLink
                 key={item.id}
-                type="button"
-                onClick={() => handleLinkClick(item.id)}
+                to={item.id}
+                onNavigate={onNavigate}
+                onAfterNavigate={closeMenus}
                 className={`flex min-h-[44px] w-full items-center rounded-md px-3 text-start text-sm font-medium transition-colors ${
                   currentPage === item.id
                     ? 'bg-[#0A2558]/5 font-semibold text-[#0A2558]'
@@ -340,18 +352,19 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               >
                 {item.label}
-              </button>
+              </InternalLink>
             ))}
           </nav>
 
           <div className="mt-4 border-t border-slate-200 pt-4">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('contact')}
+            <InternalLink
+              to="contact"
+              onNavigate={onNavigate}
+              onAfterNavigate={closeMenus}
               className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0A2558] px-4 text-sm font-semibold text-white"
             >
               {t.nav.requestDemo}
-            </button>
+            </InternalLink>
           </div>
         </div>
       )}

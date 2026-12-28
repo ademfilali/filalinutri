@@ -24,6 +24,7 @@ export const BRAND_ASSETS = {
 
 export const PARTNER_ASSETS = {
   scbLogo: assetPath('assets/aistudio/Logo_de_SCB_1a56dd71.png'),
+  scbLogoWebp: assetPath('assets/aistudio/Logo_de_SCB_1a56dd71.webp'),
 };
 
 export const HERO_MEDIA = {

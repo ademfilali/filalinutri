@@ -8,9 +8,9 @@ export const fr: TranslationBundle = {
     supportingMessage: 'Connaissances Scientifiques. Technologie Intelligente. Meilleures Décisions Agricoles.',
     pages: {
       home: {
-        title: 'FILALINUTRI — Technologie Agricole & Gestion Intelligente des Exploitations',
+        title: 'FILALINUTRI — Technologie & Gestion Agricole Intelligente',
         description:
-          'FilaliNutri est une plateforme internationale de technologie agricole reliant gestion du troupeau, nutrition animale scientifique, cultures fourragères et intelligence agricole.',
+          'Plateforme internationale de technologie agricole reliant gestion du troupeau, nutrition animale scientifique, cultures fourragères et analyse agricole.',
       },
       about: {
         title: 'À propos de FILALINUTRI — Vision & Ingénierie Agronomique',
@@ -43,9 +43,9 @@ export const fr: TranslationBundle = {
           'Présentation institutionnelle des modèles nutritionnels, paramètres climatiques, architecture offline-first et perspectives IoT.',
       },
       international: {
-        title: 'Vision Internationale — Afrique, MENA & CCG, Europe, Amériques, Chine & Australie | FILALINUTRI',
+        title: 'Vision Internationale — Portée Mondiale | FILALINUTRI',
         description:
-          'Déployer l’aide à la décision agricole fondée sur la science en Afrique du Nord, Afrique subsaharienne, MENA (incl. CCG) ainsi qu’en Europe, Amérique du Nord, Chine et Australie.',
+          'Aide à la décision agricole fondée sur la science : Afrique du Nord, Afrique subsaharienne, MENA (CCG), Europe, Amérique du Nord, Chine et Australie.',
       },
       founder: {
         title: 'Adem Filali — Ingénieur Agronome & Fondateur | FILALINUTRI',

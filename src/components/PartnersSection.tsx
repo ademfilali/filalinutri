@@ -190,12 +190,15 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
 
             <div className="mt-6 flex flex-1 flex-col border border-slate-200 bg-[#FAFAF8]">
               <div className="flex min-h-[168px] items-center justify-center border-b border-slate-200 bg-white px-6 py-6 sm:min-h-[192px]">
-                <img
-                  src={PARTNER_ASSETS.scbLogo}
-                  alt={copy.scb.logoAlt}
-                  referrerPolicy="no-referrer"
-                  className="max-h-36 w-auto object-contain"
-                />
+                <picture>
+                  <source srcSet={PARTNER_ASSETS.scbLogoWebp} type="image/webp" />
+                  <img
+                    src={PARTNER_ASSETS.scbLogo}
+                    alt={copy.scb.logoAlt}
+                    referrerPolicy="no-referrer"
+                    className="max-h-36 w-auto object-contain"
+                  />
+                </picture>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">

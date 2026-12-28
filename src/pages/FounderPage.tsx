@@ -5,6 +5,7 @@ import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { BRAND_ASSETS, FIELD_PHOTOS, FOUNDER_3D_MEDIA, VERIFIED_CONTACT } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase7Bundle } from '../i18n/phase7/types';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
 
 interface FounderPageProps {
@@ -81,14 +82,14 @@ export const FounderPage: React.FC<FounderPageProps> = ({ t, phase7, onNavigate 
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                <InternalLink
+                  to="contact"
+                  onNavigate={onNavigate}
                   className="inline-flex min-h-[44px] items-center gap-2 border border-[#C9B182] bg-[#C9B182] px-5 py-2.5 text-sm font-semibold text-[#061430] transition-colors hover:border-[#DFCBA4] hover:bg-[#DFCBA4]"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>{t.common.contactFounder}</span>
-                </button>
+                </InternalLink>
                 <a
                   href={VERIFIED_CONTACT.whatsappUrl}
                   target="_blank"
@@ -235,19 +236,15 @@ export const FounderPage: React.FC<FounderPageProps> = ({ t, phase7, onNavigate 
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-slate-200 pt-6">
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('home');
-                window.setTimeout(() => {
-                  document.getElementById('institutional-network')?.scrollIntoView({ behavior: 'smooth' });
-                }, 150);
-              }}
+            <InternalLink
+              to="home"
+              hash="institutional-network"
+              onNavigate={onNavigate}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A2558] underline-offset-4 hover:underline"
             >
               <span>{phase7.founderPhoto.seePartnersLink}</span>
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </button>
+            </InternalLink>
 
             <div className="flex items-center gap-3">
               <img

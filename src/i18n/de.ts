@@ -23,17 +23,17 @@ export const de: TranslationBundle = {
           'Entdecken Sie die Module von FilaliNutri: Herdenmanagement, Tierernährung, Pflanzen- & Futterbau, Betriebsintelligenz sowie Bestands- & Finanzanalyse.',
       },
       livestock: {
-        title: 'Herdenmanagement — Tierartenübergreifende Bestands- & Gesundheitssysteme | FILALINUTRI',
+        title: 'Herdenmanagement — Multi-Spezies-Systeme | FILALINUTRI',
         description:
           'Strukturierte Bestandsregister, Reproduktionsüberwachung, Biosurveillance und Rückverfolgbarkeit für Rinder, Schafe, Ziegen, Equiden, Kamele, Kaninchen und Geflügel.',
       },
       nutrition: {
-        title: 'Tierernährung — INRAE- & Nettoenergie-Rationsintelligenz | FILALINUTRI',
+        title: 'Tierernährung — INRAE & Nettoenergie | FILALINUTRI',
         description:
           'Wissenschaftliche Rationsberechnung auf Basis der französischen INRAE-Methodik und des amerikanischen Nettoenergie-Systems für vielfältige Futtermittel.',
       },
       'crops-forage': {
-        title: 'Pflanzen- & Futterbau — Von der Agronomie in die Ration | FILALINUTRI',
+        title: 'Pflanzen- & Futterbau — Agronomie & Ration | FILALINUTRI',
         description:
           'Direkte Verknüpfung von Weizen, Gerste, Hafer, Luzerne, Silagekonservierung und Weideplanung mit der nährstofflichen Bedarfsdeckung im Stall.',
       },
@@ -43,9 +43,9 @@ export const de: TranslationBundle = {
           'Institutioneller Überblick über Bewertungsrahmen der Tierernährung, Hitzestress-Modellierung, Offline-first-Architektur und zukünftige IoT-Integrationen.',
       },
       international: {
-        title: 'Internationale Ausrichtung — Afrika, MENA & GCC, Europa, Amerika, China & Australien | FILALINUTRI',
+        title: 'Internationale Ausrichtung — Weltweit | FILALINUTRI',
         description:
-          'Wissenschaftsbasierte landwirtschaftliche Entscheidungsunterstützung für Nordafrika, Subsahara-Afrika, MENA (inkl. GCC) sowie zusätzliche Zielmärkte in Europa, Nordamerika, China und Australien.',
+          'Wissenschaftsbasierte Entscheidungsunterstützung für Nord- & Subsahara-Afrika, MENA (inkl. GCC), Europa, Nordamerika, China und Australien.',
       },
       founder: {
         title: 'Adem Filali — Agraringenieur & Gründer | FILALINUTRI',

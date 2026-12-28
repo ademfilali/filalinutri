@@ -1,12 +1,18 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Cloud, Cpu, Database } from 'lucide-react';
 import { AcademicNetworkSection } from '../components/AcademicNetworkSection';
+import { ErrorBoundary } from '../components/ErrorBoundary';
+import { VisualizationFallback } from '../components/LoadingShell';
 import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
-import { ScientificWorkbench } from '../components/ScientificWorkbench';
 import { FIELD_PHOTOS, toWebpUrl } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase7Bundle } from '../i18n/phase7/types';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
+
+const ScientificWorkbench = lazy(() =>
+  import('../components/ScientificWorkbench').then((m) => ({ default: m.ScientificWorkbench }))
+);
 
 interface ScienceTechPageProps {
   t: TranslationBundle;
@@ -55,7 +61,11 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
       </section>
 
       {/* Flagship Scientific Intelligence Workbench */}
-      <ScientificWorkbench workbench={phase7.workbench} ipNotice={phase7.ipNotice} />
+      <ErrorBoundary variant="section">
+        <Suspense fallback={<VisualizationFallback variant="workbench" />}>
+          <ScientificWorkbench workbench={phase7.workbench} ipNotice={phase7.ipNotice} />
+        </Suspense>
+      </ErrorBoundary>
 
       <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -131,13 +141,13 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
           </div>
 
           <div className="mt-8">
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <InternalLink
+              to="contact"
+              onNavigate={onNavigate}
               className="inline-flex min-h-[44px] items-center border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
             >
               {t.common.requestDemo}
-            </button>
+            </InternalLink>
           </div>
         </div>
       </section>

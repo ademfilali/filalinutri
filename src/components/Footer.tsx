@@ -1,11 +1,14 @@
 import React from 'react';
 import { VERIFIED_CONTACT } from '../data/assets';
-import { LANGUAGES, TranslationBundle, VALID_LANGUAGES } from '../i18n';
+import { LANGUAGES, TranslationBundle, VALID_LANGUAGES, buildRoutePath } from '../i18n';
+import { shouldInterceptClick } from '../lib/routing';
 import { LanguageCode, PageId } from '../types';
 import { BrandMark } from './BrandMark';
+import { InternalLink } from './InternalLink';
 
 interface FooterProps {
   lang: LanguageCode;
+  currentPage: PageId;
   t: TranslationBundle;
   onNavigate: (page: PageId) => void;
   onChangeLanguage: (lang: LanguageCode) => void;
@@ -13,6 +16,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
+  currentPage,
   t,
   onNavigate,
   onChangeLanguage,
@@ -23,14 +27,14 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
+            <InternalLink
+              to="home"
+              onNavigate={onNavigate}
               aria-label="FILALINUTRI Home"
               className="inline-flex items-center focus-visible:rounded-md"
             >
               <BrandMark variant="dark" size="sm" />
-            </button>
+            </InternalLink>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {t.footer.positioning}
             </p>
@@ -55,13 +59,13 @@ export const Footer: React.FC<FooterProps> = ({
                 ] as { id: PageId; label: string }[]
               ).map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
+                  <InternalLink
+                    to={item.id}
+                    onNavigate={onNavigate}
                     className="text-start text-slate-300 transition-colors hover:text-white"
                   >
                     {item.label}
-                  </button>
+                  </InternalLink>
                 </li>
               ))}
             </ul>
@@ -83,13 +87,13 @@ export const Footer: React.FC<FooterProps> = ({
                 ] as { id: PageId; label: string }[]
               ).map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
+                  <InternalLink
+                    to={item.id}
+                    onNavigate={onNavigate}
                     className="text-start text-slate-300 transition-colors hover:text-white"
                   >
                     {item.label}
-                  </button>
+                  </InternalLink>
                 </li>
               ))}
             </ul>
@@ -156,10 +160,15 @@ export const Footer: React.FC<FooterProps> = ({
             </h3>
             <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
               {VALID_LANGUAGES.map((code) => (
-                <button
+                <a
                   key={code}
-                  type="button"
-                  onClick={() => onChangeLanguage(code)}
+                  href={buildRoutePath(code, currentPage)}
+                  hrefLang={LANGUAGES[code].htmlLang}
+                  onClick={(e) => {
+                    if (!shouldInterceptClick(e)) return;
+                    e.preventDefault();
+                    onChangeLanguage(code);
+                  }}
                   className={`transition-colors ${
                     lang === code
                       ? 'font-semibold text-white underline underline-offset-4'
@@ -167,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({
                   }`}
                 >
                   {LANGUAGES[code].nativeName}
-                </button>
+                </a>
               ))}
             </div>
           </div>

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import type { Phase5Bundle } from '../i18n/phase5';
 import type { Phase7Bundle } from '../i18n/phase7/types';
 import type { PageId } from '../types';
+import { InternalLink } from './InternalLink';
 
 interface ScientificFoundationSectionProps {
   copy: Phase5Bundle['scienceFoundation'];
@@ -206,14 +207,14 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
 
           {scienceCta && onNavigate && (
             <div className="shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('science-technology')}
+              <InternalLink
+                to="science-technology"
+                onNavigate={onNavigate}
                 className="inline-flex min-h-[44px] items-center gap-2 border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
               >
                 <span>{scienceCta.label}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-              </button>
+              </InternalLink>
               <p className="mt-1.5 max-w-xs text-[11px] leading-snug text-slate-500">
                 {scienceCta.hint}
               </p>

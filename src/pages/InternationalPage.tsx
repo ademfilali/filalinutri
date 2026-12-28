@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { ImageFrame } from '../components/ImageFrame';
+import { VisualizationFallback } from '../components/LoadingShell';
 import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
-import { WorldOutlookMap } from '../components/WorldOutlookMap';
 import { FIELD_PHOTOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
 import type { Phase5Bundle } from '../i18n/phase5';
+import { InternalLink } from '../components/InternalLink';
 import { PageId } from '../types';
+
+const WorldOutlookMap = lazy(() =>
+  import('../components/WorldOutlookMap').then((m) => ({ default: m.WorldOutlookMap }))
+);
 
 interface InternationalPageProps {
   t: TranslationBundle;
@@ -36,12 +42,16 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
 
       <section className="border-b border-slate-800 bg-[#061430] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <WorldOutlookMap
-            regions={t.home.internationalSection.regions}
-            note={t.home.internationalSection.note}
-            mapCopy={t.home.internationalSection.agroclimaticMap}
-            atlasCopy={phase5.atlas}
-          />
+          <ErrorBoundary variant="section">
+            <Suspense fallback={<VisualizationFallback variant="map" />}>
+              <WorldOutlookMap
+                regions={t.home.internationalSection.regions}
+                note={t.home.internationalSection.note}
+                mapCopy={t.home.internationalSection.agroclimaticMap}
+                atlasCopy={phase5.atlas}
+              />
+            </Suspense>
+          </ErrorBoundary>
         </div>
       </section>
 
@@ -86,13 +96,13 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
                 </p>
               </div>
               <div className="mt-8">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                <InternalLink
+                  to="contact"
+                  onNavigate={onNavigate}
                   className="inline-flex min-h-[44px] items-center border border-[#0A2558] bg-[#0A2558] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#133475]"
                 >
                   {t.common.contactUs}
-                </button>
+                </InternalLink>
               </div>
             </div>
 

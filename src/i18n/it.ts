@@ -8,9 +8,9 @@ export const it: TranslationBundle = {
     supportingMessage: 'Conoscenza scientifica. Tecnologia intelligente. Decisioni agricole migliori.',
     pages: {
       home: {
-        title: 'FILALINUTRI — Ingegneria e intelligenza per un’agricoltura sostenibile',
+        title: 'FILALINUTRI — Intelligenza per l’Agricoltura Sostenibile',
         description:
-          'FilaliNutri è una piattaforma internazionale di tecnologia agricola che connette gestione zootecnica, nutrizione animale scientifica, colture e foraggi e intelligenza aziendale.',
+          'Piattaforma internazionale di tecnologia agricola che connette gestione zootecnica, nutrizione scientifica, colture e foraggi e intelligenza aziendale.',
       },
       about: {
         title: 'Chi è FILALINUTRI — Visione e identità di ingegneria agraria',
@@ -18,17 +18,17 @@ export const it: TranslationBundle = {
           'Scopri come FilaliNutri unisce ingegneria agraria sul campo, scienza della nutrizione animale, One Health e supporto decisionale aziendale.',
       },
       platform: {
-        title: 'Piattaforma — Sistema integrato di gestione agricola | FILALINUTRI',
+        title: 'Piattaforma — Gestione Agricola Integrata | FILALINUTRI',
         description:
           'Esplora i moduli FilaliNutri: Gestione Zootecnica, Nutrizione Animale, Colture & Foraggi, Intelligenza Aziendale e Analisi Scorte & Finanza.',
       },
       livestock: {
-        title: 'Gestione Zootecnica — Registri e biosorveglianza multispecie | FILALINUTRI',
+        title: 'Gestione Zootecnica — Sistemi Multispecie | FILALINUTRI',
         description:
           'Registri aziendali strutturati, monitoraggio riproduttivo, biosorveglianza e tracciabilità per bovini, ovini, caprini, equini, camelidi, conigli e avicoli.',
       },
       nutrition: {
-        title: 'Nutrizione Animale — Formulazione razioni INRAE ed Energia Netta | FILALINUTRI',
+        title: 'Nutrizione Animale — INRAE ed Energia Netta | FILALINUTRI',
         description:
           'Formulazione scientifica delle razioni basata sulle metodologie francesi INRAE e sul sistema americano dell’Energia Netta per diverse risorse alimentari.',
       },
@@ -43,7 +43,7 @@ export const it: TranslationBundle = {
           'Panoramica istituzionale su modelli di valutazione nutrizionale, stress climatico, architettura offline-first e future integrazioni IoT.',
       },
       international: {
-        title: 'Visione Internazionale — Africa, MENA & GCC, Europa, Americhe, Cina & Australia | FILALINUTRI',
+        title: 'Visione Internazionale — Portata Globale | FILALINUTRI',
         description:
           'Supporto decisionale basato sulla scienza per Nord Africa, Africa subsahariana, MENA (incl. GCC) e ulteriori paesi target in Europa, Nord America, Cina e Australia.',
       },
