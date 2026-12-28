@@ -270,6 +270,13 @@ export const phase7De: Phase7Bundle = {
     contextNote: 'Agraringenieur · Tier- & Futterproduktion · Vom Feld zur Software',
     seePartnersLink: 'Institutionelles Netzwerk & Praxiseinsätze ansehen',
   },
+  founder3dPortrait: {
+    alt: '3D-Drahtgitterporträt von Adem Filali im Laborkittel und mit Stallstiefeln',
+    caption: 'Konzeptionelle 3D-Ingenieurdarstellung als Ergänzung zur authentischen Feldfotografie.',
+    note: 'Eine visuelle Interpretation, die agraringenieurwissenschaftliche Expertise mit digitaler Systemmodellierung verbindet — ergänzend zur authentischen Gründerfotografie, nicht als Ersatz.',
+  },
+  livestockDairyPortraitCaption:
+    'Rotbunte Milchkuh mit individueller Ohrmarkenkennzeichnung (0155) in einem überdachten Stall.',
   nutritionNotice: 'Ausschließlich illustrative Referenzbandbreiten aus öffentlicher Literatur – keine proprietären Berechnungen, validierten Betriebsergebnisse oder allgemeingültigen Empfehlungen.',
   scienceCta: {
     label: 'Wissenschaftliche Analyse-Workbench öffnen',

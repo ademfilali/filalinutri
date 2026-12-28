@@ -270,6 +270,13 @@ export const phase7It: Phase7Bundle = {
     contextNote: 'Ingegnere agronomo · Produzione animale e foraggera · Dal campo al software',
     seePartnersLink: 'Consulta Rete istituzionale e applicazioni sul campo',
   },
+  founder3dPortrait: {
+    alt: 'Ritratto 3D wireframe di Adem Filali con camice tecnico e stivali da allevamento',
+    caption: 'Rappresentazione concettuale 3D di ingegneria a complemento della fotografia reale.',
+    note: 'Un’interpretazione visiva che collega l’ingegneria agronomica alla modellazione digitale dei sistemi — presentata insieme alla fotografia autentica del fondatore, mai in sua sostituzione.',
+  },
+  livestockDairyPortraitCaption:
+    'Vacca da latte pezzata rossa con identificazione auricolare individuale (0155) in stalla coperta.',
   nutritionNotice: 'Esclusivamente intervalli illustrativi tratti dalla letteratura pubblica — non calcoli proprietari, risultati aziendali validati o prescrizioni universali.',
   scienceCta: {
     label: 'Apri il Workbench di intelligenza scientifica',

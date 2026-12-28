@@ -284,6 +284,13 @@ export const phase7Fr: Phase7Bundle = {
     contextNote: 'Ingénieur agronome · Production animale et fourragère · Du terrain au logiciel',
     seePartnersLink: 'Consulter le Réseau institutionnel et déploiements terrain',
   },
+  founder3dPortrait: {
+    alt: 'Portrait filaire 3D d’ingénierie représentant Adem Filali en blouse et bottes de terrain',
+    caption: 'Représentation conceptuelle 3D en complément de la photographie de terrain authentique.',
+    note: 'Une interprétation visuelle reliant l’ingénierie agronomique à la modélisation numérique — présentée en complément, sans jamais remplacer le portrait photographique authentique du fondateur.',
+  },
+  livestockDairyPortraitCaption:
+    'Vache laitière pie rouge portant une boucle d’identification individuelle (0155) sous bâtiment couvert.',
   nutritionNotice:
     'Plages illustratives issues de la littérature publique uniquement — ni calculs propriétaires, ni résultats d’élevage validés, ni prescriptions universelles.',
   scienceCta: {

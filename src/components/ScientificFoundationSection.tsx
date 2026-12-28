@@ -22,10 +22,10 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="font-mono-data text-xs tracking-[0.12em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+          <p className="editorial-kicker-light">
             {copy.kicker}
           </p>
-          <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+          <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
             {copy.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -41,10 +41,10 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
         <div className="mt-8 grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-2">
           {/* INRAE 2018 */}
           <article className="bg-[#FAFAF8] p-6 sm:p-8">
-            <p className="font-mono-data text-[11px] text-[#9A6B2F]">
+            <p className="font-mono-data text-[11px] text-[#7B633A]">
               {copy.inraeMeta}
             </p>
-            <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#0A2558]">
+            <h3 className="mt-2 font-editorial text-2xl font-medium text-[#0A2558]">
               {copy.inraeTitle}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -59,7 +59,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
                   key={unit}
                   className="font-mono-data text-xs text-[#0F172A]"
                 >
-                  <span className="me-1.5 text-[#9A6B2F]" aria-hidden="true">·</span>
+                  <span className="me-1.5 text-[#7B633A]" aria-hidden="true">·</span>
                   {unit}
                 </li>
               ))}
@@ -68,10 +68,10 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
 
           {/* NASEM 2021 */}
           <article className="bg-[#FAFAF8] p-6 sm:p-8">
-            <p className="font-mono-data text-[11px] text-[#9A6B2F]">
+            <p className="font-mono-data text-[11px] text-[#7B633A]">
               {copy.neMeta}
             </p>
-            <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#0A2558]">
+            <h3 className="mt-2 font-editorial text-2xl font-medium text-[#0A2558]">
               {copy.neTitle}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -86,7 +86,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
                   key={unit}
                   className="font-mono-data text-xs text-[#0F172A]"
                 >
-                  <span className="me-1.5 text-[#9A6B2F]" aria-hidden="true">·</span>
+                  <span className="me-1.5 text-[#7B633A]" aria-hidden="true">·</span>
                   {unit}
                 </li>
               ))}
@@ -96,13 +96,13 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
 
         {/* 4-Layer Nutritional Modeling Architecture */}
         <div className="mt-12">
-          <h3 className="font-mono-data text-xs tracking-[0.12em] text-slate-500 uppercase rtl:tracking-normal">
+          <h3 className="font-display text-xs font-medium tracking-[0.04em] text-slate-600 rtl:tracking-normal">
             {copy.architectureHeading}
           </h3>
           <div className="mt-4 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
             {copy.architectureLayers.map((layer) => (
               <div key={layer.index} className="bg-white p-5 sm:p-6">
-                <span className="font-mono-data text-xs text-[#9A6B2F] tabular-nums">
+                <span className="font-mono-data text-xs text-[#7B633A] tabular-nums">
                   {layer.index}
                 </span>
                 <h4 className="mt-1.5 font-display text-sm font-bold text-[#0F172A]">
@@ -125,10 +125,10 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
         <div className="mt-12 border border-[#0A2558]/20 bg-[#061430] p-6 text-white sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <p className="editorial-kicker-dark">
                 {copy.hendersonKicker}
               </p>
-              <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#FAFAF8] sm:text-3xl [text-wrap:balance]">
+              <h3 className="mt-2.5 font-editorial text-2xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-3xl [text-wrap:balance]">
                 {copy.hendersonTitle}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
@@ -140,7 +140,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
             </div>
 
             <div className="lg:col-span-7">
-              <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <p className="editorial-kicker-dark">
                 {copy.hendersonPrinciplesHeading}
               </p>
               <div className="mt-4 grid gap-px border border-white/15 bg-white/10 sm:grid-cols-2">
@@ -150,7 +150,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
                     className="flex flex-col justify-between bg-[#040D20] p-5"
                   >
                     <div>
-                      <span className="font-mono-data text-[11px] text-[#D4A359] tabular-nums">
+                      <span className="font-mono-data text-[11px] text-[#C9B182] tabular-nums">
                         {principle.index}
                       </span>
                       <h4 className="mt-1.5 font-display text-sm font-semibold text-[#FAFAF8]">
@@ -169,7 +169,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
 
         {/* Cross-Cutting Scientific Constraints */}
         <div className="mt-10">
-          <h3 className="font-mono-data text-xs tracking-[0.12em] text-slate-500 uppercase rtl:tracking-normal">
+          <h3 className="font-display text-xs font-medium tracking-[0.04em] text-slate-600 rtl:tracking-normal">
             {copy.dimensionsHeading}
           </h3>
           <div className="mt-4 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
@@ -190,7 +190,7 @@ export const ScientificFoundationSection: React.FC<ScientificFoundationSectionPr
         <div className="mt-10 border-t border-slate-200 pt-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl space-y-1.5">
             {ipNotice && (
-              <p className="font-mono-data text-[10px] tracking-[0.1em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+              <p className="font-display text-[11px] font-medium tracking-[0.04em] text-[#7B633A] rtl:tracking-normal">
                 {ipNotice.heading}
               </p>
             )}

@@ -284,6 +284,13 @@ export const phase7Es: Phase7Bundle = {
     contextNote: 'Ingeniero Agrónomo · Producción Animal y Forrajera · Del campo al software',
     seePartnersLink: 'Ver Red Institucional e Implementaciones en Campo',
   },
+  founder3dPortrait: {
+    alt: 'Retrato 3D de malla alámbrica de Adem Filali con bata técnica y botas de campo',
+    caption: 'Representación conceptual 3D de ingeniería que complementa la fotografía real.',
+    note: 'Una interpretación visual que une la ingeniería agronómica con el modelado digital, presentada junto a la fotografía auténtica del fundador y nunca en su lugar.',
+  },
+  livestockDairyPortraitCaption:
+    'Vaca lechera berrenda roja con identificación auricular individual (0155) en establo cubierto.',
   nutritionNotice:
     'Rangos ilustrativos de literatura pública únicamente — no cálculos propietarios, resultados reales ni prescripciones universales.',
   scienceCta: {

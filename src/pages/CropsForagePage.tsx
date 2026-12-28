@@ -30,10 +30,10 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
         <PageHeroBackdrop src={FIELD_PHOTOS.tractorTillage} positionClass="object-center" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.cropsPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.cropsPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -48,7 +48,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+              <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
                 {t.cropsPage.bridgeTitle}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -89,11 +89,11 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
                 className="flex flex-col justify-between bg-white p-6"
               >
                 <div>
-                  <p className="font-mono-data text-[10px] font-semibold tracking-[0.1em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.03em] text-[#7B633A] rtl:tracking-normal">
                     {t.cropsPage.categoryTags[res.category]}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
-                    <h3 className="font-editorial text-xl font-semibold text-[#0A2558]">
+                    <h3 className="font-editorial text-xl font-medium text-[#0A2558]">
                       {res.name}
                     </h3>
                     <span className="font-mono-data text-[11px] italic text-slate-500">
@@ -117,7 +117,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
       <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.cropsPage.balanceTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -127,7 +127,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
 
           <div className="mt-10 grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-2">
             <article className="bg-[#FAFAF8] p-6 sm:p-8">
-              <h3 className="font-editorial text-2xl font-semibold text-[#0A2558]">
+              <h3 className="font-editorial text-2xl font-medium text-[#0A2558]">
                 {t.cropsPage.proteinEnergyCard.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -144,7 +144,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
             </article>
 
             <article className="bg-[#FAFAF8] p-6 sm:p-8">
-              <h3 className="font-editorial text-2xl font-semibold text-[#0A2558]">
+              <h3 className="font-editorial text-2xl font-medium text-[#0A2558]">
                 {t.cropsPage.mineralCorrectionCard.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -153,7 +153,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
               <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm text-slate-700">
                 {t.cropsPage.mineralCorrectionCard.points.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-2.5 h-px w-3 shrink-0 bg-[#9A6B2F]" aria-hidden="true" />
+                    <span className="mt-2.5 h-px w-3 shrink-0 bg-[#7B633A]" aria-hidden="true" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -167,7 +167,7 @@ export const CropsForagePage: React.FC<CropsForagePageProps> = ({ t, onNavigate 
       <section className="bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.cropsPage.galleryTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">

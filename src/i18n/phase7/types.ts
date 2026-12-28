@@ -160,6 +160,12 @@ export interface Phase7Bundle {
     contextNote: string;
     seePartnersLink: string;
   };
+  founder3dPortrait: {
+    alt: string;
+    caption: string;
+    note: string;
+  };
+  livestockDairyPortraitCaption: string;
   nutritionNotice: string;
   scienceCta: {
     label: string;

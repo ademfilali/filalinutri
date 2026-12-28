@@ -16,10 +16,10 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
-          <p className="font-mono-data text-xs tracking-[0.14em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+          <p className="editorial-kicker-light">
             {copy.kicker}
           </p>
-          <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+          <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
             {copy.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -45,13 +45,13 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
               <div className="flex min-h-[168px] flex-col items-center justify-center border-b border-slate-200 bg-white px-6 py-6 text-center sm:min-h-[192px]">
                 <div className="flex flex-col items-center">
                   <span
-                    className="font-editorial text-3xl font-semibold tracking-[0.16em] text-[#0A2558] sm:text-[2rem]"
+                    className="font-editorial text-3xl font-medium tracking-[0.14em] text-[#0A2558] sm:text-[2rem]"
                     dir="ltr"
                   >
                     {copy.esam.monogram}
                   </span>
-                  <span className="mt-3 h-px w-12 bg-[#D4A359]" aria-hidden="true" />
-                  <span className="mt-3 font-mono-data text-[10px] tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                  <span className="mt-3 h-px w-12 bg-[#C9B182]" aria-hidden="true" />
+                  <span className="mt-3 font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {copy.esam.affiliationShort}
                   </span>
                 </div>
@@ -59,15 +59,29 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <span className="font-display text-[11px] font-medium tracking-[0.03em] text-[#7B633A] rtl:tracking-normal">
                     {copy.esam.classification}
                   </span>
                   <span className="font-mono-data text-[10px] text-slate-500">
                     {copy.esam.country}
                   </span>
                 </div>
-                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
-                  {copy.esam.name}
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-medium text-[#0F172A]">
+                  {copy.esam.name.includes('马特尔高等农业学院') ? (
+                    <>
+                      <span className="inline-block whitespace-nowrap">马特尔高等农业学院</span>
+                      {copy.esam.name.replace('马特尔高等农业学院', '').trim() ? (
+                        <>
+                          {' '}
+                          <span className="inline-block whitespace-nowrap">
+                            {copy.esam.name.replace('马特尔高等农业学院', '').trim()}
+                          </span>
+                        </>
+                      ) : null}
+                    </>
+                  ) : (
+                    copy.esam.name
+                  )}
                 </h4>
                 <p className="mt-1.5 text-xs font-medium text-[#0A2558]">
                   {copy.affiliationLabel}: {copy.esam.affiliation}
@@ -80,7 +94,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                     href={copy.esam.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#9A6B2F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
+                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#7B633A] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
                   >
                     <span>{copy.websiteLabel}:</span>
                     <span dir="ltr">{copy.esam.websiteDisplay}</span>
@@ -110,13 +124,13 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
               <div className="flex min-h-[168px] flex-col items-center justify-center border-b border-slate-200 bg-white px-6 py-6 text-center sm:min-h-[192px]">
                 <div className="flex flex-col items-center">
                   <span
-                    className="font-editorial text-2xl font-semibold tracking-[0.14em] text-[#0A2558] sm:text-[1.75rem]"
+                    className="font-editorial text-2xl font-medium tracking-[0.12em] text-[#0A2558] sm:text-[1.75rem]"
                     dir="ltr"
                   >
                     {copy.coopakal.monogram}
                   </span>
-                  <span className="mt-3 h-px w-12 bg-[#D4A359]" aria-hidden="true" />
-                  <span className="mt-3 font-mono-data text-[10px] tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                  <span className="mt-3 h-px w-12 bg-[#C9B182]" aria-hidden="true" />
+                  <span className="mt-3 font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {copy.coopakal.country}
                   </span>
                 </div>
@@ -124,18 +138,18 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <span className="font-display text-[11px] font-medium tracking-[0.03em] text-[#7B633A] rtl:tracking-normal">
                     {copy.coopakal.classification}
                   </span>
                 </div>
-                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-medium text-[#0F172A]">
                   {copy.coopakal.name}
                 </h4>
                 <p className="mt-1.5 text-xs font-medium text-[#0A2558]">
                   {copy.coopakal.fullName}
                 </p>
                 <p className="mt-2 inline-flex items-start gap-1.5 text-[11px] leading-snug text-slate-500">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A6B2F]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7B633A]" aria-hidden="true" />
                   <span>
                     <span className="sr-only">{copy.locationLabel}: </span>
                     {copy.coopakal.location}
@@ -149,7 +163,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
                     href={copy.coopakal.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#9A6B2F] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
+                    className="inline-flex items-center gap-1 font-mono-data text-[11px] font-medium text-[#0A2558] underline-offset-4 transition-colors hover:text-[#7B633A] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2558]"
                   >
                     <span>{copy.websiteLabel}:</span>
                     <span dir="ltr">{copy.coopakal.websiteDisplay}</span>
@@ -185,14 +199,14 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ copy }) => {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-data text-[10px] tracking-[0.08em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <span className="font-display text-[11px] font-medium tracking-[0.03em] text-[#7B633A] rtl:tracking-normal">
                     {copy.scb.classification}
                   </span>
                   <span className="font-mono-data text-[10px] text-slate-500">
                     {copy.scb.country}
                   </span>
                 </div>
-                <h4 className="mt-2 font-editorial text-2xl leading-tight font-semibold text-[#0F172A]">
+                <h4 className="mt-2 font-editorial text-2xl leading-tight font-medium text-[#0F172A]">
                   {copy.scb.name}
                 </h4>
                 <p className="mt-2.5 text-xs leading-relaxed text-slate-600">

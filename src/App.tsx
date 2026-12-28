@@ -132,7 +132,7 @@ export default function App() {
       case 'platform':
         return <PlatformPage t={t} onNavigate={navigate} />;
       case 'livestock':
-        return <LivestockPage t={t} onNavigate={navigate} />;
+        return <LivestockPage t={t} phase7={phase7} onNavigate={navigate} />;
       case 'nutrition':
         return <NutritionPage t={t} phase7={phase7} onNavigate={navigate} />;
       case 'crops-forage':

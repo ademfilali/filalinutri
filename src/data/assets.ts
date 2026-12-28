@@ -74,9 +74,14 @@ export const BEEF_MEDIA = {
   },
 };
 
+export const FOUNDER_3D_MEDIA = {
+  webp: assetPath('assets/aistudio/image_2d862a49.webp'),
+  png: assetPath('assets/aistudio/image_2d862a49.png'),
+};
+
 export const FIELD_PHOTOS = {
-  // Primary luminous open-sided dairy facility with ventilation fans & multi-breed herd
-  heroBarnAlley: assetPath('assets/aistudio/IMG-20250214-WA0018_12c91d37.jpg'),
+  // Primary luminous open-sided dairy facility with ventilation fans & multi-breed herd (4032x3024 source)
+  heroBarnAlley: assetPath('assets/media/dairy-barn-ventilation-aisle.jpg'),
   // Secondary symmetrical cathedral-roof dairy barn alley
   dairyBarnCorridor: assetPath('assets/aistudio/IMG-20250818-WA0012_a41e6f43.jpg'),
   // 3D wireframe cattle geometry for biological modeling & farm intelligence
@@ -86,7 +91,10 @@ export const FIELD_PHOTOS = {
   founderCorporate: assetPath('assets/aistudio/IMG_20251201_131253_0e713c9a.jpg'),
   founderBarnLabCoat: assetPath('assets/aistudio/IMG-20250818-WA0013_c0e4283a.jpg'),
   founderFreestallInspection: assetPath('assets/aistudio/IMG_20250728_230038_aa616b47.jpg'),
+  // Conceptual 3D wireframe engineering portrait complementing authentic founder photography
+  founderDigitalTwin: assetPath('assets/aistudio/image_2d862a49.png'),
   // Livestock management, pasture, veterinary & traceability precision
+  dairyCowPortrait: assetPath('assets/media/dairy-cow-ear-tag-portrait.jpg'),
   livestockPasture: assetPath('assets/aistudio/IMG_20251123_170441_d1bcc2e4.jpg'),
   ultrasoundScan: assetPath('assets/aistudio/IMG-20250718-WA0072_1dd036e6.jpg'),
   calfTraceability: assetPath('assets/aistudio/1797520527772_31afa7b7.jpg'),
@@ -98,7 +106,8 @@ export const FIELD_PHOTOS = {
   equinesPaddock: assetPath('assets/aistudio/1797520527964_d5088192.jpg'),
   dairyForageFeeding: assetPath('assets/aistudio/Screenshot_20250806_215504_8ef5ed86.jpg'),
   cottonseedFeed: assetPath('assets/aistudio/IMG-20250214-WA0010_44927bec.jpg'),
-  silageMacro: assetPath('assets/aistudio/IMG_20260226_105134_f7c5e2a8.jpg'),
+  // Native 4:3 overhead maize silage particle macro (4032x3024 source)
+  silageMacro: assetPath('assets/media/maize-silage-particle-macro.jpg'),
   // Agronomy, forage plains, brassica break crops & precision plantation
   tractorTillage: assetPath('assets/aistudio/1797520527297_b1284e9e.jpg'),
   mechanizedBaling: assetPath('assets/aistudio/FB_IMG_1724285257811_4dce2bd5.jpg'),

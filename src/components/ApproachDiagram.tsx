@@ -81,7 +81,7 @@ export const ApproachDiagram: React.FC<ApproachDiagramProps> = ({
             cy="232"
             r="56"
             fill="#0A2558"
-            stroke="#9A6B2F"
+            stroke="#7B633A"
             strokeWidth="2"
           />
           <text
@@ -131,14 +131,14 @@ export const ApproachDiagram: React.FC<ApproachDiagramProps> = ({
                   cy="0"
                   r="40"
                   fill={isSelected ? '#0A2558' : '#FAFAF8'}
-                  stroke={isSelected ? '#9A6B2F' : '#94A3B8'}
+                  stroke={isSelected ? '#7B633A' : '#94A3B8'}
                   strokeWidth={isSelected ? '2.2' : '1.2'}
                 />
                 <text
                   x="0"
                   y="-6"
                   textAnchor="middle"
-                  fill={isSelected ? '#E2E8F0' : '#9A6B2F'}
+                  fill={isSelected ? '#E2E8F0' : '#7B633A'}
                   fontSize="10"
                   fontWeight="600"
                 >
@@ -178,7 +178,7 @@ export const ApproachDiagram: React.FC<ApproachDiagramProps> = ({
             >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-base font-semibold text-[#0F172A]">
-                  <span className="font-mono-data text-xs text-[#9A6B2F] me-2.5">{node.index}.</span>
+                  <span className="font-mono-data text-xs text-[#7B633A] me-2.5">{node.index}.</span>
                   {node.title}
                 </h3>
               </div>
@@ -193,7 +193,7 @@ export const ApproachDiagram: React.FC<ApproachDiagramProps> = ({
                       <span className="mt-0.5 block text-slate-700">{node.inputs}</span>
                     </div>
                     <div className="rounded bg-slate-50 px-3 py-2 border border-slate-100">
-                      <span className="block font-mono-data text-[11px] text-[#9A6B2F]">
+                      <span className="block font-mono-data text-[11px] text-[#7B633A]">
                         {outputsLabel}
                       </span>
                       <span className="mt-0.5 block text-slate-700">{node.outputs}</span>

@@ -28,10 +28,10 @@ export const AcademicNetworkSection: React.FC<AcademicNetworkSectionProps> = ({ 
         {/* Header + Region Filter */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-light">
               {copy.kicker}
             </p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+            <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
               {copy.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -71,7 +71,7 @@ export const AcademicNetworkSection: React.FC<AcademicNetworkSectionProps> = ({ 
             >
               <div>
                 <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                  <span className="font-mono-data text-[10px] tracking-[0.1em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <span className="font-display text-[11px] font-medium tracking-[0.04em] text-[#7B633A] rtl:tracking-normal">
                     {inst.countryLabel}
                   </span>
                   <span className="font-mono-data text-[10px] text-slate-500">
@@ -79,7 +79,7 @@ export const AcademicNetworkSection: React.FC<AcademicNetworkSectionProps> = ({ 
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-editorial text-2xl font-semibold leading-snug text-[#0A2558]">
+                <h3 className="mt-4 font-editorial text-2xl font-medium leading-snug text-[#0A2558]">
                   {inst.name}
                 </h3>
                 <p className="mt-1 text-xs font-semibold text-slate-700">
@@ -87,7 +87,7 @@ export const AcademicNetworkSection: React.FC<AcademicNetworkSectionProps> = ({ 
                 </p>
 
                 <div className="mt-4 border-t border-slate-100 pt-3">
-                  <p className="font-mono-data text-[10px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.03em] text-slate-500 rtl:tracking-normal">
                     {copy.departmentLabel}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -113,13 +113,13 @@ export const AcademicNetworkSection: React.FC<AcademicNetworkSectionProps> = ({ 
 
         {/* 4-Way Relationship Classification */}
         <div className="mt-12">
-          <p className="font-mono-data text-xs tracking-[0.12em] text-slate-500 uppercase rtl:tracking-normal">
+          <p className="font-display text-xs font-medium tracking-[0.04em] text-slate-600 rtl:tracking-normal">
             {copy.distinctionHeading}
           </p>
           <div className="mt-4 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
             {copy.distinctions.map((item) => (
               <div key={item.code} className="bg-white p-5">
-                <span className="font-mono-data text-xs font-semibold text-[#9A6B2F] tabular-nums">
+                <span className="font-mono-data text-xs font-semibold text-[#7B633A] tabular-nums">
                   {item.code}
                 </span>
                 <h4 className="mt-1.5 font-display text-sm font-bold text-[#0F172A]">

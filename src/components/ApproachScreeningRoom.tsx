@@ -394,10 +394,10 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
       {/* Top Editorial Header */}
       <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
-          <p className="font-mono-data text-xs tracking-[0.16em] text-[#D4A359] uppercase rtl:tracking-normal">
+          <p className="editorial-kicker-dark">
             {approach.kicker}
           </p>
-          <h2 className="mt-3 font-editorial text-3xl font-semibold tracking-tight text-[#FAFAF8] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] rtl:leading-[1.2] rtl:tracking-normal">
+          <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] rtl:leading-[1.2] rtl:tracking-normal">
             {approach.title}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -405,11 +405,11 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col items-start gap-1.5 border-s border-[#D4A359]/40 ps-4 lg:items-end lg:border-s-0 lg:border-e lg:ps-0 lg:pe-4 lg:text-end">
-          <span className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] tabular-nums rtl:tracking-normal">
+        <div className="flex shrink-0 flex-col items-start gap-1.5 border-s border-[#C9B182]/40 ps-4 lg:items-end lg:border-s-0 lg:border-e lg:ps-0 lg:pe-4 lg:text-end">
+          <span className="font-mono-data text-xs tracking-[0.1em] text-[#C9B182] tabular-nums rtl:tracking-normal">
             {activeNode.index} / {String(nodes.length).padStart(2, '0')}
           </span>
-          <span className="font-mono-data text-[11px] tracking-[0.06em] text-slate-300 rtl:tracking-normal">
+          <span className="font-display text-xs tracking-[0.02em] text-slate-300 rtl:tracking-normal">
             {sr.roomNote}
           </span>
         </div>
@@ -428,7 +428,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
             <span className="text-xs leading-relaxed text-slate-200 sm:text-sm">
               {sr.captions[mediaConfig.primary]}
             </span>
-            <span className="shrink-0 font-mono-data text-[10px] tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <span className="shrink-0 font-mono-data text-[10px] tracking-[0.08em] text-[#C9B182] uppercase rtl:tracking-normal">
               {activeNode.index} · {sr.photoTag}
             </span>
           </figcaption>
@@ -455,7 +455,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#040D20] px-3.5 py-2.5 sm:px-4 sm:py-3">
             <div className="min-w-0">
-              <span className="block font-mono-data text-[10px] tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <span className="block font-mono-data text-[10px] tracking-[0.08em] text-[#C9B182] uppercase rtl:tracking-normal">
                 {sr.videoTag}
               </span>
               <figcaption
@@ -470,7 +470,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
               onClick={handleTogglePlayback}
               aria-label={isPlaying ? sr.pauseVideo : sr.playVideo}
               aria-pressed={isPlaying}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 bg-[#061430] text-[#FAFAF8] transition-colors hover:border-[#D4A359] hover:text-[#D4A359] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A359]"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 bg-[#061430] text-[#FAFAF8] transition-colors hover:border-[#C9B182] hover:text-[#C9B182] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B182]"
             >
               {isPlaying ? (
                 <Pause className="h-4 w-4" aria-hidden="true" />
@@ -504,15 +504,15 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
               tabIndex={isActive ? 0 : -1}
               onClick={() => handleSelectTab(index)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
-              className={`group relative flex flex-col items-start gap-1.5 border-b px-4 py-4 text-start transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D4A359] lg:border-b-0 lg:border-t-2 lg:px-5 lg:py-5 ${
+              className={`group relative flex flex-col items-start gap-1.5 border-b px-4 py-4 text-start transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#C9B182] lg:border-b-0 lg:border-t-2 lg:px-5 lg:py-5 ${
                 isActive
-                  ? 'border-[#D4A359] bg-white/[0.04] text-[#FAFAF8]'
+                  ? 'border-[#C9B182] bg-white/[0.04] text-[#FAFAF8]'
                   : 'border-white/10 bg-transparent text-slate-300 hover:bg-white/[0.02] hover:text-[#FAFAF8] lg:border-t-transparent'
               }`}
             >
               <span
                 className={`font-mono-data text-xs tabular-nums transition-colors ${
-                  isActive ? 'text-[#D4A359]' : 'text-slate-400 group-hover:text-slate-200'
+                  isActive ? 'text-[#C9B182]' : 'text-slate-400 group-hover:text-slate-200'
                 }`}
               >
                 {node.index}
@@ -541,7 +541,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
                 alt={sr.captions[mediaConfig.detailA]}
                 aspectClass={detailAAspect}
               />
-              <figcaption className="border-t border-[#D4A359]/25 bg-[#040D20] px-3.5 py-3 text-xs leading-relaxed text-slate-200">
+              <figcaption className="border-t border-[#C9B182]/25 bg-[#040D20] px-3.5 py-3 text-xs leading-relaxed text-slate-200">
                 {sr.captions[mediaConfig.detailA]}
               </figcaption>
             </figure>
@@ -552,7 +552,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
                 alt={sr.captions[mediaConfig.detailB]}
                 aspectClass={detailBAspect}
               />
-              <figcaption className="border-t border-[#D4A359]/25 bg-[#040D20] px-3.5 py-3 text-xs leading-relaxed text-slate-200">
+              <figcaption className="border-t border-[#C9B182]/25 bg-[#040D20] px-3.5 py-3 text-xs leading-relaxed text-slate-200">
                 {sr.captions[mediaConfig.detailB]}
               </figcaption>
             </figure>
@@ -561,10 +561,10 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
           {/* Active Discipline Thesis & Inputs / Connected Disciplines / Outputs */}
           <div className="flex flex-col gap-7 border-t border-white/10 pt-6 lg:col-span-6 lg:border-t-0 lg:border-s lg:pt-0 lg:ps-8">
             <div>
-              <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] tabular-nums rtl:tracking-normal">
+              <p className="font-mono-data text-xs tracking-[0.08em] text-[#C9B182] tabular-nums rtl:tracking-normal">
                 {activeNode.index} · {approach.coreLabel}
               </p>
-              <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#FAFAF8] sm:text-3xl rtl:leading-[1.2] rtl:tracking-normal">
+              <h3 className="mt-2 font-editorial text-2xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-3xl rtl:leading-[1.2] rtl:tracking-normal">
                 {activeNode.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -574,7 +574,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
 
             <div className="grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
               <div className="space-y-2">
-                <p className="font-mono-data text-[11px] tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.05em] text-[#C9B182] uppercase rtl:tracking-normal">
                   {approach.inputsLabel}
                 </p>
                 <p className="text-sm leading-relaxed text-slate-200">
@@ -583,7 +583,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
               </div>
 
               <div className="space-y-2 border-t border-white/10 pt-5 sm:border-t-0 sm:border-s sm:pt-0 sm:ps-5">
-                <p className="font-mono-data text-[11px] tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.05em] text-[#C9B182] uppercase rtl:tracking-normal">
                   {sr.connectedLabel}
                 </p>
                 <div className="flex flex-col items-start gap-2.5">
@@ -592,16 +592,16 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
                       key={id}
                       type="button"
                       onClick={() => handleSelectTab(index, true)}
-                      className="inline-flex min-h-[28px] items-center gap-1.5 text-start text-sm text-slate-200 transition-colors hover:text-[#D4A359] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A359]"
+                      className="inline-flex min-h-[28px] items-center gap-1.5 text-start text-sm text-slate-200 transition-colors hover:text-[#C9B182] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B182]"
                     >
-                      <span className="font-mono-data text-[11px] text-[#D4A359] tabular-nums">
+                      <span className="font-mono-data text-[11px] text-[#C9B182] tabular-nums">
                         {node.index}
                       </span>
                       <span className="underline decoration-white/25 underline-offset-4">
                         {node.title}
                       </span>
                       <ArrowRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#D4A359] rtl:rotate-180"
+                        className="h-3.5 w-3.5 shrink-0 text-[#C9B182] rtl:rotate-180"
                         aria-hidden="true"
                       />
                     </button>
@@ -610,7 +610,7 @@ export const ApproachScreeningRoom: React.FC<ApproachScreeningRoomProps> = ({ ap
               </div>
 
               <div className="space-y-2 border-t border-white/10 pt-5 sm:border-t-0 sm:border-s sm:pt-0 sm:ps-5">
-                <p className="font-mono-data text-[11px] tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.05em] text-[#C9B182] uppercase rtl:tracking-normal">
                   {approach.outputsLabel}
                 </p>
                 <p className="text-sm leading-relaxed text-slate-200">

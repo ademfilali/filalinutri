@@ -64,10 +64,10 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
         {/* Editorial Section Header */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.12em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-light">
               {copy.kicker}
             </p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+            <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
               {copy.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -106,7 +106,7 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
               {/* Unboxed Quiet Caption Metadata inside scrim */}
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
                 <div className="text-white">
-                  <p className="font-mono-data text-[11px] text-[#D4A359] tabular-nums">
+                  <p className="font-mono-data text-[11px] text-[#C9B182] tabular-nums">
                     {active.index} · <span className="italic">{active.latin}</span> ·{' '}
                     <span className="text-slate-200">
                       {activeMedia.isAuthentic ? copy.authenticPhotoTag : copy.editorialVisualTag}
@@ -132,9 +132,9 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
                           type="button"
                           aria-pressed={isCurrent}
                           onClick={() => setCattleView(view)}
-                          className={`px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A359] ${
+                          className={`px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B182] ${
                             isCurrent
-                              ? 'bg-[#D4A359] text-[#061430] font-semibold'
+                              ? 'bg-[#C9B182] text-[#061430] font-semibold'
                               : 'text-slate-200 hover:text-white'
                           }`}
                         >
@@ -152,11 +152,11 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
             <div className="space-y-5">
               <div className="border-b border-slate-200 pb-4">
-                <p className="font-mono-data text-[11px] text-[#9A6B2F]">
+                <p className="font-mono-data text-[11px] text-[#7B633A]">
                   {copy.orientationLabel} · {active.orientation}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-editorial text-3xl font-semibold text-[#0F172A]">
+                  <h3 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A]">
                     {active.name}
                   </h3>
                   <span className="font-mono-data text-xs italic text-slate-500">
@@ -198,7 +198,7 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
                   <ul className="mt-2 space-y-1.5 text-xs leading-snug text-slate-700">
                     {active.parameters.map((param) => (
                       <li key={param} className="flex items-start gap-2">
-                        <span className="mt-2 h-px w-2.5 shrink-0 bg-[#9A6B2F]" aria-hidden="true" />
+                        <span className="mt-2 h-px w-2.5 shrink-0 bg-[#7B633A]" aria-hidden="true" />
                         <span>{param}</span>
                       </li>
                     ))}
@@ -275,7 +275,7 @@ export const SpeciesAtlasSection: React.FC<SpeciesAtlasSectionProps> = ({ copy }
                 <div className="px-2.5 py-2">
                   <span
                     className={`block font-mono-data text-[10px] tabular-nums ${
-                      isSelected ? 'text-[#D4A359]' : 'text-slate-500'
+                      isSelected ? 'text-[#C9B182]' : 'text-slate-500'
                     }`}
                   >
                     {entry.index}

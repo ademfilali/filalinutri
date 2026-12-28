@@ -23,10 +23,10 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <p className="editorial-kicker-dark">
                 {t.sciencePage.kicker}
               </p>
-              <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+              <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
                 {t.sciencePage.title}
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -65,10 +65,10 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
                 key={chapter.index}
                 className="bg-white p-6 sm:p-8"
               >
-                <span className="font-mono-data text-xs font-semibold text-[#9A6B2F] tabular-nums">
+                <span className="font-mono-data text-xs font-semibold text-[#7B633A] tabular-nums">
                   {chapter.index}
                 </span>
-                <h2 className="mt-2 font-editorial text-2xl font-semibold text-[#0F172A]">
+                <h2 className="mt-2 font-editorial text-2xl font-medium text-[#0F172A]">
                   {chapter.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -94,7 +94,7 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
       <section className="border-b border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.sciencePage.modelingTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -102,7 +102,7 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
             </p>
           </div>
 
-          <h2 className="mt-14 font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+          <h2 className="mt-14 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
             {t.sciencePage.architectureTitle}
           </h2>
 
@@ -117,7 +117,7 @@ export const ScienceTechPage: React.FC<ScienceTechPageProps> = ({ t, phase7, onN
               </p>
             </div>
             <div className="bg-[#FAFAF8] p-6 sm:p-8">
-              <div className="flex items-center gap-3 text-[#9A6B2F]">
+              <div className="flex items-center gap-3 text-[#7B633A]">
                 <Cloud className="h-5 w-5" aria-hidden="true" />
               </div>
               <p className="mt-4 text-base leading-relaxed text-slate-700">

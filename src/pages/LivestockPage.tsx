@@ -4,14 +4,16 @@ import { ImageFrame } from '../components/ImageFrame';
 import { PageHeroBackdrop } from '../components/PageHeroBackdrop';
 import { FIELD_PHOTOS, FIELD_VIDEOS } from '../data/assets';
 import { TranslationBundle } from '../i18n';
+import type { Phase7Bundle } from '../i18n/phase7/types';
 import { PageId } from '../types';
 
 interface LivestockPageProps {
   t: TranslationBundle;
+  phase7: Phase7Bundle;
   onNavigate: (page: PageId) => void;
 }
 
-export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) => {
+export const LivestockPage: React.FC<LivestockPageProps> = ({ t, phase7, onNavigate }) => {
   return (
     <div>
       {/* Dark Institutional Header */}
@@ -19,10 +21,10 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
         <PageHeroBackdrop src={FIELD_PHOTOS.dairyBarnCorridor} positionClass="object-center" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.livestockPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.livestockPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -38,10 +40,10 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
             {t.livestockPage.workflows.map((wf) => (
               <div key={wf.number} className="bg-white p-6 sm:p-7 flex flex-col justify-between">
                 <div>
-                  <span className="font-mono-data text-xs font-semibold text-[#9A6B2F] tabular-nums">
+                  <span className="font-mono-data text-xs font-semibold text-[#7B633A] tabular-nums">
                     {wf.number}
                   </span>
-                  <h2 className="mt-2 font-editorial text-2xl font-semibold text-[#0F172A]">
+                  <h2 className="mt-2 font-editorial text-2xl font-medium text-[#0F172A]">
                     {wf.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -67,10 +69,10 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <p className="font-mono-data text-xs tracking-[0.12em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+              <p className="editorial-kicker-light">
                 {t.livestockPage.kicker}
               </p>
-              <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+              <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
                 {t.livestockPage.videoTitle}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -102,16 +104,30 @@ export const LivestockPage: React.FC<LivestockPageProps> = ({ t, onNavigate }) =
       {/* Pasture & Clinical Observation Gallery */}
       <section className="bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
-              {t.livestockPage.clinicalTitle}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              {t.livestockPage.clinicalBody}
-            </p>
+          <div className="grid border border-slate-200 bg-white lg:grid-cols-12">
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
+              <p className="editorial-kicker-light">
+                {t.livestockPage.kicker}
+              </p>
+              <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+                {t.livestockPage.clinicalTitle}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {t.livestockPage.clinicalBody}
+              </p>
+            </div>
+            <div className="border-t border-slate-200 bg-[#FAFAF8] lg:col-span-7 lg:border-t-0 lg:border-s">
+              <ImageFrame
+                src={FIELD_PHOTOS.dairyCowPortrait}
+                alt={phase7.livestockDairyPortraitCaption}
+                caption={phase7.livestockDairyPortraitCaption}
+                aspectClass="aspect-[4/3]"
+                imgClassName="object-cover object-[50%_28%]"
+              />
+            </div>
           </div>
 
-          <div className="mt-10 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2">
+          <div className="mt-px grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2">
             <div className="bg-white">
               <ImageFrame
                 src={FIELD_PHOTOS.livestockPasture}

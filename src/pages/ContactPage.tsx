@@ -85,10 +85,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
         <PageHeroBackdrop src={FIELD_PHOTOS.calfHousingFacility} positionClass="object-center" intensity="subtle" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.contactPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.contactPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -103,7 +103,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
           <div className="grid gap-px border border-slate-200 bg-slate-200 lg:grid-cols-12">
             {/* Direct Contact Channels */}
             <div className="lg:col-span-5 bg-white p-6 sm:p-8">
-              <h2 className="font-editorial text-2xl font-semibold text-[#0F172A]">
+              <h2 className="font-editorial text-2xl font-medium text-[#0F172A]">
                 {t.contactPage.directChannelsTitle}
               </h2>
               <p className="mt-1 text-sm font-medium text-[#0A2558]">
@@ -112,7 +112,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
 
               <dl className="mt-6 space-y-5 border-t border-slate-200 pt-5 text-sm">
                 <div>
-                  <dt className="font-mono-data text-[11px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <dt className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {t.contactPage.emailLabel}
                   </dt>
                   <dd className="mt-1">
@@ -127,7 +127,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
                 </div>
 
                 <div>
-                  <dt className="font-mono-data text-[11px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <dt className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {t.contactPage.whatsappLabel}
                   </dt>
                   <dd className="mt-1.5 flex flex-wrap items-center gap-3">
@@ -147,7 +147,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
                 </div>
 
                 <div>
-                  <dt className="font-mono-data text-[11px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <dt className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {t.contactPage.wechatLabel}
                   </dt>
                   <dd className="mt-1 space-y-1">
@@ -161,7 +161,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
                 </div>
 
                 <div>
-                  <dt className="font-mono-data text-[11px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <dt className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {t.contactPage.linkedinLabel}
                   </dt>
                   <dd className="mt-1">
@@ -178,7 +178,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
                 </div>
 
                 <div>
-                  <dt className="font-mono-data text-[11px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                  <dt className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-500 rtl:tracking-normal">
                     {t.contactPage.portfolioLabel}
                   </dt>
                   <dd className="mt-1.5 flex flex-wrap gap-3 text-xs">
@@ -208,7 +208,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ t }) => {
             {/* Structured Inquiry Form (Zero-Cost Email / WhatsApp / Clipboard Dispatch) */}
             <div className="lg:col-span-7 bg-white p-6 sm:p-8">
               <form onSubmit={handleMailto} noValidate>
-                <h2 className="font-editorial text-2xl font-semibold text-[#0F172A]">
+                <h2 className="font-editorial text-2xl font-medium text-[#0F172A]">
                   {t.contactPage.formTitle}
                 </h2>
                 <p className="mt-2 border-y border-slate-200 bg-[#FAFAF8] px-4 py-3 text-xs leading-relaxed text-slate-600">

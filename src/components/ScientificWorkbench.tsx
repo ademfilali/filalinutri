@@ -257,9 +257,9 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
   const activePoint = series[hoveredMonth] ?? series[6];
 
   // SVG Radar geometry
-  const RCX = 165;
+  const RCX = 185;
   const RCY = 148;
-  const RMAX = 94;
+  const RMAX = 78;
 
   const radarPoint = (axisIndex: number, value: number) => {
     const angle = -Math.PI / 2 + (axisIndex * 2 * Math.PI) / 6;
@@ -285,7 +285,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
       case 'reference':
         return 'text-slate-200';
       case 'estimated':
-        return 'text-[#D4A359]';
+        return 'text-[#C9B182]';
       case 'output':
         return 'text-[#FAFAF8]';
     }
@@ -294,7 +294,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
   const levelBadgeClass = (level: MatrixLevel) => {
     switch (level) {
       case 'critical':
-        return 'text-[#D4A359] font-semibold';
+        return 'text-[#C9B182] font-semibold';
       case 'high':
         return 'text-[#7DD3FC] font-medium';
       case 'moderate':
@@ -313,10 +313,10 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
         {/* Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {workbench.kicker}
             </p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#FAFAF8] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+            <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
               {workbench.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-300">
@@ -324,9 +324,9 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
             </p>
           </div>
 
-          <div className="max-w-sm border border-[#D4A359]/35 bg-[#040D20] px-4 py-3">
+          <div className="max-w-sm border border-[#C9B182]/35 bg-[#040D20] px-4 py-3">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A359]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#C9B182]" aria-hidden="true" />
               <p className="text-[11px] leading-relaxed text-slate-200">
                 {workbench.illustrativeBanner}
               </p>
@@ -338,7 +338,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
         <div className="mt-10 grid gap-px border border-white/15 bg-white/10 lg:grid-cols-12">
           {/* Species selector */}
           <div className="bg-[#040D20] p-5 lg:col-span-7">
-            <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+            <p className="font-display text-[11px] font-medium tracking-[0.05em] text-slate-400 uppercase rtl:tracking-normal">
               {workbench.speciesLabel}
             </p>
             <div
@@ -357,7 +357,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                     onClick={() => setSpecies(id)}
                     className={`min-h-[40px] px-3 py-2 text-start text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-[#D4A359] font-semibold text-[#061430]'
+                        ? 'bg-[#C9B182] font-semibold text-[#061430]'
                         : 'bg-[#061430] text-slate-300 hover:bg-[#0A2558] hover:text-white'
                     }`}
                   >
@@ -370,7 +370,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
 
           {/* Climate regime selector */}
           <div className="bg-[#040D20] p-5 lg:col-span-5">
-            <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+            <p className="font-display text-[11px] font-medium tracking-[0.05em] text-slate-400 uppercase rtl:tracking-normal">
               {workbench.climateLabel}
             </p>
             <div
@@ -407,7 +407,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
           <div className="bg-[#040D20] p-5 sm:p-7 lg:col-span-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h3 className="font-editorial text-xl font-semibold text-[#FAFAF8] sm:text-2xl">
+                <h3 className="font-editorial text-xl font-medium tracking-[-0.01em] text-[#FAFAF8] sm:text-2xl">
                   {workbench.temporalTitle}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -420,7 +420,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                   {workbench.temporalRangeLegend}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-px w-3 bg-[#D4A359]" aria-hidden="true" />
+                  <span className="h-px w-3 bg-[#C9B182]" aria-hidden="true" />
                   {workbench.temporalBaselineLegend}
                 </span>
               </div>
@@ -441,7 +441,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                       y1={yPos(tick)}
                       x2={W - PAD.right}
                       y2={yPos(tick)}
-                      stroke={tick === 100 ? 'rgba(212,163,89,0.55)' : 'rgba(255,255,255,0.08)'}
+                      stroke={tick === 100 ? 'rgba(201,177,130,0.55)' : 'rgba(255,255,255,0.08)'}
                       strokeWidth={tick === 100 ? 1.2 : 1}
                       strokeDasharray={tick === 100 ? '4 4' : undefined}
                     />
@@ -468,7 +468,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                   y1={PAD.top}
                   x2={xPos(hoveredMonth)}
                   y2={H - PAD.bottom}
-                  stroke="rgba(212,163,89,0.65)"
+                  stroke="rgba(201,177,130,0.65)"
                   strokeWidth={1}
                   strokeDasharray="3 3"
                 />
@@ -498,7 +498,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                         cx={xPos(i)}
                         cy={yPos(pt.mid)}
                         r={isActive ? 4.5 : 2.5}
-                        fill={isActive ? '#D4A359' : '#7DD3FC'}
+                        fill={isActive ? '#C9B182' : '#7DD3FC'}
                         stroke="#040D20"
                         strokeWidth={1.5}
                       />
@@ -507,7 +507,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                         y={H - 12}
                         textAnchor="middle"
                         className={`font-mono-data text-[10px] ${
-                          isActive ? 'fill-[#D4A359] font-semibold' : 'fill-slate-400'
+                          isActive ? 'fill-[#C9B182] font-semibold' : 'fill-slate-400'
                         }`}
                       >
                         {pt.monthLabel}
@@ -551,7 +551,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                 <span
                   className={`mt-0.5 block font-mono-data text-xs font-semibold ${
                     activePoint.thermalClass === 'elevated'
-                      ? 'text-[#D4A359]'
+                      ? 'text-[#C9B182]'
                       : activePoint.thermalClass === 'moderate'
                       ? 'text-[#7DD3FC]'
                       : 'text-slate-200'
@@ -567,7 +567,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
           {/* 6-Axis Radar Profile */}
           <div className="flex flex-col justify-between bg-[#040D20] p-5 sm:p-7 lg:col-span-4">
             <div>
-              <h3 className="font-editorial text-xl font-semibold text-[#FAFAF8] sm:text-2xl">
+              <h3 className="font-editorial text-xl font-medium tracking-[-0.01em] text-[#FAFAF8] sm:text-2xl">
                 {workbench.radarTitle}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -577,8 +577,8 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
 
             <div className="my-4" dir="ltr">
               <svg
-                viewBox="0 0 330 296"
-                className="mx-auto w-full max-w-[310px]"
+                viewBox="0 0 370 296"
+                className="mx-auto w-full max-w-[360px]"
                 role="img"
                 aria-label={workbench.radarTitle}
               >
@@ -595,7 +595,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                 {/* Axes */}
                 {workbench.radarAxes.map((label, i) => {
                   const outer = radarPoint(i, 100);
-                  const textPt = radarPoint(i, 121);
+                  const textPt = radarPoint(i, 124);
                   return (
                     <g key={label}>
                       <line
@@ -628,7 +628,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                 <polygon
                   points={toPoly(radarData.refValues)}
                   fill="rgba(255,255,255,0.06)"
-                  stroke="rgba(212,163,89,0.7)"
+                  stroke="rgba(201,177,130,0.7)"
                   strokeWidth={1.5}
                   strokeDasharray="3 3"
                 />
@@ -645,7 +645,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
             <div className="space-y-2 border-t border-white/10 pt-3">
               <div className="flex items-center justify-between font-mono-data text-[10px] text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-px w-3 border-t border-dashed border-[#D4A359]" aria-hidden="true" />
+                  <span className="h-px w-3 border-t border-dashed border-[#C9B182]" aria-hidden="true" />
                   {workbench.radarRefLegend}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -670,13 +670,13 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
         {/* Cross-Species Sensitivity Matrix + 4-Column Data Provenance Separation */}
         <div className="mt-px grid gap-px border-x border-b border-white/15 bg-white/10 lg:grid-cols-12">
           {/* Matrix */}
-          <div className="bg-[#040D20] p-5 sm:p-7 lg:col-span-6">
-            <h3 className="font-editorial text-xl font-semibold text-[#FAFAF8]">
+          <div className="min-w-0 max-w-full bg-[#040D20] p-5 sm:p-7 lg:col-span-6">
+            <h3 className="font-editorial text-xl font-medium tracking-[-0.01em] text-[#FAFAF8]">
               {workbench.matrixTitle}
             </h3>
             <p className="mt-1 text-xs text-slate-400">{workbench.matrixSubtitle}</p>
 
-            <div className="mt-4 overflow-x-auto">
+            <div className="mt-4 max-w-full overflow-x-auto">
               <table className="w-full border-collapse text-start text-xs">
                 <thead>
                   <tr className="border-b border-white/15 text-[10px] font-mono-data text-slate-400 uppercase">
@@ -699,7 +699,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                           isSelected ? 'bg-[#0A2558]/70' : 'hover:bg-white/[0.04]'
                         }`}
                       >
-                        <td className={`py-2.5 pe-3 font-medium ${isSelected ? 'text-[#D4A359]' : 'text-slate-200'}`}>
+                        <td className={`py-2.5 pe-3 font-medium ${isSelected ? 'text-[#C9B182]' : 'text-slate-200'}`}>
                           {row.label}
                         </td>
                         {row.levels.map((lv, ci) => (
@@ -717,15 +717,15 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
           </div>
 
           {/* 4-Column Data Provenance Protocol */}
-          <div className="bg-[#040D20] p-5 sm:p-7 lg:col-span-6">
+          <div className="min-w-0 max-w-full bg-[#040D20] p-5 sm:p-7 lg:col-span-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-editorial text-xl font-semibold text-[#FAFAF8]">
+                <h3 className="font-editorial text-xl font-medium tracking-[-0.01em] text-[#FAFAF8]">
                   {workbench.provenanceTitle}
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">{workbench.provenanceNote}</p>
               </div>
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[#D4A359]" aria-hidden="true" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#C9B182]" aria-hidden="true" />
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-4">
@@ -742,7 +742,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                         : 'bg-[#061430] text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    <span className={`block font-mono-data text-[9px] uppercase ${isActive ? 'text-[#D4A359]' : 'text-slate-500'}`}>
+                    <span className={`block font-mono-data text-[9px] uppercase ${isActive ? 'text-[#C9B182]' : 'text-slate-500'}`}>
                       {workbench.layers[id].tag}
                     </span>
                     <span className="mt-0.5 block leading-tight">{workbench.layers[id].label}</span>
@@ -767,7 +767,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
                         {item.tag}
                       </span>
                       {highlighted && (
-                        <span className="h-1.5 w-1.5 bg-[#D4A359]" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 bg-[#C9B182]" aria-hidden="true" />
                       )}
                     </div>
                     <h4 className="mt-1 font-display text-sm font-semibold text-[#FAFAF8]">
@@ -792,7 +792,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
         {/* French & American Methodological Traditions Bridge */}
         <div className="mt-px grid gap-px border-x border-b border-white/15 bg-white/10 lg:grid-cols-12">
           <div className="bg-[#040D20] p-5 sm:p-6 lg:col-span-4">
-            <h3 className="font-editorial text-xl font-semibold text-[#FAFAF8]">
+            <h3 className="font-editorial text-xl font-medium tracking-[-0.01em] text-[#FAFAF8]">
               {workbench.traditionsBridge.heading}
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
@@ -800,7 +800,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
             </p>
           </div>
           <div className="bg-[#061430] p-5 sm:p-6 lg:col-span-4">
-            <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="font-mono-data text-[10px] tracking-[0.06em] text-[#C9B182] uppercase rtl:tracking-normal">
               INRAE · FR
             </p>
             <h4 className="mt-1.5 font-display text-sm font-semibold text-[#FAFAF8]">
@@ -811,7 +811,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
             </p>
           </div>
           <div className="bg-[#061430] p-5 sm:p-6 lg:col-span-4">
-            <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#7DD3FC] uppercase rtl:tracking-normal">
+            <p className="font-mono-data text-[10px] tracking-[0.06em] text-[#7DD3FC] uppercase rtl:tracking-normal">
               NASEM / NRC · US
             </p>
             <h4 className="mt-1.5 font-display text-sm font-semibold text-[#FAFAF8]">
@@ -825,7 +825,7 @@ export const ScientificWorkbench: React.FC<ScientificWorkbenchProps> = ({
 
         {/* IP Protection Footer Notice */}
         <div className="mt-6 flex flex-col gap-2 border-t border-white/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono-data text-[11px] tracking-[0.08em] text-[#D4A359] uppercase rtl:tracking-normal">
+          <p className="font-display text-[11px] font-medium tracking-[0.04em] text-[#C9B182] uppercase rtl:tracking-normal">
             {ipNotice.heading}
           </p>
           <p className="max-w-3xl text-xs leading-relaxed text-slate-400">

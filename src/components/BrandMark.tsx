@@ -11,23 +11,23 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'light', size = 
   const markSrc = isDarkSurface ? BRAND_ASSETS.filaliMarkDark : BRAND_ASSETS.filaliMarkLight;
 
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
+    <span
+      dir="ltr"
+      className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none"
+    >
       <img
         src={markSrc}
-        alt="FILALINUTRI logo"
+        alt=""
+        aria-hidden="true"
         referrerPolicy="no-referrer"
         className={`w-auto shrink-0 object-contain transition-opacity duration-200 ${
-          size === 'sm' ? 'h-7' : 'h-8'
-        } ${
-          isDarkSurface
-            ? 'drop-shadow-[0_1px_10px_rgba(56,189,248,0.22)]'
-            : ''
+          size === 'sm' ? 'h-[26px]' : 'h-[30px]'
         }`}
       />
       <span
-        className={`font-display font-bold tracking-[0.14em] uppercase ${
-          size === 'sm' ? 'text-sm' : 'text-[15px]'
-        } ${isDarkSurface ? 'text-white' : 'text-[#0A2558]'}`}
+        className={`font-display font-semibold tracking-[0.12em] uppercase ${
+          size === 'sm' ? 'text-[13px]' : 'text-[14px]'
+        } ${isDarkSurface ? 'text-[#FAFAF8]' : 'text-[#0A2558]'}`}
       >
         FILALINUTRI
       </span>

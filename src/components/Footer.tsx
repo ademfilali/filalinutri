@@ -26,6 +26,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
+              aria-label="FILALINUTRI Home"
               className="inline-flex items-center focus-visible:rounded-md"
             >
               <BrandMark variant="dark" size="sm" />
@@ -40,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Company Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-xs font-semibold tracking-wider text-white uppercase">
+            <h3 className="font-display text-xs font-medium tracking-[0.06em] text-white uppercase rtl:tracking-normal">
               {t.footer.navigationTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -68,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Platform & Science Links */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-xs font-semibold tracking-wider text-white uppercase">
+            <h3 className="font-display text-xs font-medium tracking-[0.06em] text-white uppercase rtl:tracking-normal">
               {t.footer.solutionsTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -96,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Contact & Languages */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-xs font-semibold tracking-wider text-white uppercase">
+            <h3 className="font-display text-xs font-medium tracking-[0.06em] text-white uppercase rtl:tracking-normal">
               {t.footer.connectTitle}
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
@@ -150,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
             </ul>
 
-            <h3 className="mt-6 font-display text-xs font-semibold tracking-wider text-white uppercase">
+            <h3 className="mt-6 font-display text-xs font-medium tracking-[0.06em] text-white uppercase rtl:tracking-normal">
               {t.footer.languagesTitle}
             </h3>
             <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1.5 text-xs">

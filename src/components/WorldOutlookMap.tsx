@@ -339,7 +339,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
         {/* Top Atlas Header Bar */}
         <div className="flex flex-col gap-3 border-b border-white/10 bg-[#061430] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="min-w-0">
-            <p className="font-mono-data text-xs tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {mapCopy.headerTitle}
             </p>
             <p className="mt-0.5 font-mono-data text-[11px] text-slate-400">
@@ -361,9 +361,9 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setLayerMode(tab.id)}
-                  className={`px-3 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D4A359] ${
+                  className={`px-3 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C9B182] ${
                     active
-                      ? 'bg-[#D4A359] text-[#061430] font-semibold'
+                      ? 'bg-[#C9B182] text-[#061430] font-semibold'
                       : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                   }`}
                 >
@@ -453,7 +453,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                           <path
                             key={tf.key}
                             d={tf.d}
-                            fill="#D4A359"
+                            fill="#C9B182"
                             fillOpacity="0.22"
                             stroke="none"
                           />
@@ -512,7 +512,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                   <path
                     d={cartography.coreBorderMesh}
                     fill="none"
-                    stroke="#D4A359"
+                    stroke="#C9B182"
                     strokeWidth={layerMode === 'markets' ? '1.6' : '1.25'}
                     strokeLinejoin="round"
                     pointerEvents="none"
@@ -546,14 +546,14 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                               y1={ann.y}
                               x2={tx - 3}
                               y2={ty}
-                              stroke="#D4A359"
+                              stroke="#C9B182"
                               strokeWidth="0.9"
                             />
                             <circle
                               cx={ann.x}
                               cy={ann.y}
                               r="2.8"
-                              fill="#D4A359"
+                              fill="#C9B182"
                               stroke="#061430"
                               strokeWidth="0.9"
                             />
@@ -589,7 +589,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
             <div className="space-y-4">
               {/* Live Beck et al. (2023) Pixel Probe */}
               <div className="border border-white/10 bg-[#040D20] px-3.5 py-3">
-                <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.04em] text-[#C9B182] uppercase rtl:tracking-normal">
                   {atlasCopy.probeHeading}
                 </p>
                 {probe ? (
@@ -619,11 +619,11 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                     style={{ backgroundColor: activeZoneMeta.color }}
                     aria-hidden="true"
                   />
-                  <span className="font-mono-data text-[11px] text-[#D4A359]">
+                  <span className="font-mono-data text-[11px] text-[#C9B182]">
                     {activeZoneMeta.koppenCode}
                   </span>
                 </div>
-                <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#FAFAF8] rtl:leading-[1.2] rtl:tracking-normal">
+                <h3 className="mt-2 font-editorial text-2xl font-medium tracking-[-0.012em] text-[#FAFAF8] rtl:leading-[1.2] rtl:tracking-normal">
                   {activeZoneCopy.name}
                 </h3>
                 <p className="mt-1 font-mono-data text-[10px] text-slate-400">
@@ -635,7 +635,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
 
               <div className="space-y-3.5">
                 <div>
-                  <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-400 uppercase rtl:tracking-normal">
                     {mapCopy.characteristicsLabel}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-200">
@@ -644,7 +644,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                 </div>
 
                 <div className="border-t border-white/10 pt-3.5">
-                  <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-400 uppercase rtl:tracking-normal">
                     {mapCopy.applicationsLabel}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-200">
@@ -653,7 +653,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                 </div>
 
                 <div className="border-t border-white/10 pt-3.5">
-                  <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-400 uppercase rtl:tracking-normal">
                     {mapCopy.regionsLabel}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-300">
@@ -667,7 +667,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
             <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-[11px] text-slate-300">
               <div className="flex items-start gap-2.5">
                 <span
-                  className="mt-0.5 inline-block h-3 w-5 shrink-0 border border-[#D4A359] bg-[#D4A359]/25"
+                  className="mt-0.5 inline-block h-3 w-5 shrink-0 border border-[#C9B182] bg-[#C9B182]/25"
                   aria-hidden="true"
                 />
                 <span>
@@ -712,7 +712,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                 onMouseEnter={() => setHoveredZone(zone.id)}
                 onMouseLeave={() => setHoveredZone(null)}
                 onClick={() => setSelectedZone(zone.id)}
-                className={`flex min-h-[56px] items-start gap-3 border-b border-white/10 px-4 py-3 text-start transition-colors sm:border-e focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D4A359] ${
+                className={`flex min-h-[56px] items-start gap-3 border-b border-white/10 px-4 py-3 text-start transition-colors sm:border-e focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#C9B182] ${
                   isActive
                     ? 'bg-white/[0.07] text-white'
                     : 'bg-transparent text-slate-300 hover:bg-white/[0.03]'
@@ -724,7 +724,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
                   aria-hidden="true"
                 />
                 <span className="min-w-0">
-                  <span className="block font-mono-data text-[10px] text-[#D4A359]">
+                  <span className="block font-mono-data text-[10px] text-[#C9B182]">
                     {zone.koppenCode}
                   </span>
                   <span className="block text-xs font-medium leading-snug">
@@ -739,7 +739,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
         {/* Scientific Source, Grouping & Regional Honesty Footer */}
         <div className="space-y-2 border-t border-white/10 bg-[#061430] px-4 py-4 sm:px-6">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
-            <p className="font-mono-data text-[11px] font-medium text-[#D4A359]">
+            <p className="font-mono-data text-[11px] font-medium text-[#C9B182]">
               {atlasCopy.methodologyHeading}
             </p>
             <p className="font-mono-data text-[10px] text-slate-400">
@@ -758,7 +758,7 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
       {/* Priority & Additional Market Corridors Strip */}
       <div>
         <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+          <p className="editorial-kicker-dark">
             {mapCopy.corridorHeading}
           </p>
           <p className="text-xs text-slate-400">
@@ -769,13 +769,13 @@ export const WorldOutlookMap: React.FC<WorldOutlookMapProps> = ({
           {regions.map((reg, idx) => (
             <div
               key={reg.name}
-              className="flex flex-col border-t border-[#D4A359]/45 bg-[#0A1D42]/65 px-4 py-4"
+              className="flex flex-col border-t border-[#C9B182]/45 bg-[#0A1D42]/65 px-4 py-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display text-sm font-semibold text-white">
                   {reg.name}
                 </h3>
-                <span className="font-mono-data text-[11px] text-[#D4A359] tabular-nums">
+                <span className="font-mono-data text-[11px] text-[#C9B182] tabular-nums">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>

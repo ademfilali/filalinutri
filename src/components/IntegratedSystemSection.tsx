@@ -62,23 +62,23 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
         role="tab"
         aria-selected={isActive}
         onClick={() => setActiveStageIdx(idx)}
-        className={`group flex h-full w-full flex-col justify-between border p-3.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A359] ${
+        className={`group flex h-full w-full flex-col justify-between border p-3.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B182] ${
           isActive
-            ? 'border-[#D4A359] bg-[#0F2A5C] text-white'
+            ? 'border-[#C9B182] bg-[#0F2A5C] text-white'
             : isConnectedNeighbor || isFeedbackPeer
-              ? 'border-[#D4A359]/45 bg-[#0A1E44] text-slate-100 hover:border-[#D4A359]/80'
+              ? 'border-[#C9B182]/45 bg-[#0A1E44] text-slate-100 hover:border-[#C9B182]/80'
               : 'border-white/15 bg-[#040D20] text-slate-200 hover:border-white/35 hover:bg-[#081938]'
         }`}
       >
         <div className="flex items-baseline justify-between gap-2">
           <span
             className={`font-mono-data text-[11px] tabular-nums ${
-              isActive ? 'text-[#D4A359]' : 'text-[#D4A359]/80'
+              isActive ? 'text-[#C9B182]' : 'text-[#C9B182]/80'
             }`}
           >
             {stage.index}
           </span>
-          <span className="font-mono-data text-[9px] tracking-[0.1em] text-slate-400 uppercase truncate rtl:tracking-normal">
+          <span className="font-mono-data text-[9px] tracking-[0.06em] text-slate-400 uppercase truncate rtl:tracking-normal">
             {stage.layerTag}
           </span>
         </div>
@@ -106,10 +106,10 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
         {/* Header */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.12em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-light">
               {copy.kicker}
             </p>
-            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1] [text-wrap:balance]">
+            <h2 className="mt-2.5 font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.08] [text-wrap:balance]">
               {copy.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -131,7 +131,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
           {/* Blueprint Top Chrome */}
           <div className="flex flex-col gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
-              <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <p className="editorial-kicker-dark">
                 {copy.chainHeading}
               </p>
               <p className="mt-1 text-xs text-slate-400">{copy.topologyCaption}</p>
@@ -144,7 +144,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
               </span>
               <span className="inline-flex items-center gap-2">
                 <span
-                  className="h-0 w-6 border-t border-dashed border-[#D4A359]"
+                  className="h-0 w-6 border-t border-dashed border-[#C9B182]"
                   aria-hidden="true"
                 />
                 <span>{copy.feedbackFlowLegend}</span>
@@ -195,7 +195,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                       markerHeight="6"
                       orient="auto"
                     >
-                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#D4A359" />
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#C9B182" />
                     </marker>
                     <marker
                       id="fn-arrow-fb"
@@ -206,7 +206,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                       markerHeight="5.5"
                       orient="auto"
                     >
-                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#D4A359" />
+                      <path d="M 0 1 L 7 4 L 0 7 z" fill="#C9B182" />
                     </marker>
                     <marker
                       id="fn-arrow-env"
@@ -236,7 +236,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                         y1={64}
                         x2={x2}
                         y2={64}
-                        stroke={isHot ? '#D4A359' : '#94A3B8'}
+                        stroke={isHot ? '#C9B182' : '#94A3B8'}
                         strokeOpacity={isHot ? 0.95 : 0.65}
                         strokeWidth={isHot ? 1.8 : 1.25}
                         markerEnd={isHot ? 'url(#fn-arrow-fwd-active)' : 'url(#fn-arrow-fwd)'}
@@ -251,7 +251,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                       <path
                         d="M 980 108 L 980 142 L 240 142 L 240 172"
                         fill="none"
-                        stroke={isHot ? '#D4A359' : '#94A3B8'}
+                        stroke={isHot ? '#C9B182' : '#94A3B8'}
                         strokeOpacity={isHot ? 0.95 : 0.55}
                         strokeWidth={isHot ? 1.8 : 1.25}
                         markerEnd={isHot ? 'url(#fn-arrow-fwd-active)' : 'url(#fn-arrow-fwd)'}
@@ -271,7 +271,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                         y1={216}
                         x2={x2}
                         y2={216}
-                        stroke={isHot ? '#D4A359' : '#94A3B8'}
+                        stroke={isHot ? '#C9B182' : '#94A3B8'}
                         strokeOpacity={isHot ? 0.95 : 0.65}
                         strokeWidth={isHot ? 1.8 : 1.25}
                         markerEnd={isHot ? 'url(#fn-arrow-fwd-active)' : 'url(#fn-arrow-fwd)'}
@@ -305,7 +305,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                   <path
                     d="M 530 260 Q 400 278 270 260"
                     fill="none"
-                    stroke="#D4A359"
+                    stroke="#C9B182"
                     strokeOpacity={activeFeedbackCodes.has('FB-1') ? 1 : 0.55}
                     strokeWidth={activeFeedbackCodes.has('FB-1') ? 1.8 : 1.2}
                     strokeDasharray="4 4"
@@ -315,7 +315,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     x="400"
                     y="273"
                     textAnchor="middle"
-                    fill="#D4A359"
+                    fill="#C9B182"
                     fontSize="9"
                     fontFamily="IBM Plex Mono, monospace"
                   >
@@ -326,7 +326,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                   <path
                     d="M 940 20 Q 840 2 740 20"
                     fill="none"
-                    stroke="#D4A359"
+                    stroke="#C9B182"
                     strokeOpacity={activeFeedbackCodes.has('FB-2') ? 1 : 0.55}
                     strokeWidth={activeFeedbackCodes.has('FB-2') ? 1.8 : 1.2}
                     strokeDasharray="4 4"
@@ -336,7 +336,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     x="840"
                     y="14"
                     textAnchor="middle"
-                    fill="#D4A359"
+                    fill="#C9B182"
                     fontSize="9"
                     fontFamily="IBM Plex Mono, monospace"
                   >
@@ -347,7 +347,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                   <path
                     d="M 1004 216 L 1068 216 L 1068 128 L 420 128 L 420 109"
                     fill="none"
-                    stroke="#D4A359"
+                    stroke="#C9B182"
                     strokeOpacity={activeFeedbackCodes.has('FB-3') ? 1 : 0.45}
                     strokeWidth={activeFeedbackCodes.has('FB-3') ? 1.8 : 1.15}
                     strokeDasharray="5 4"
@@ -357,7 +357,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     x="700"
                     y="123"
                     textAnchor="middle"
-                    fill="#D4A359"
+                    fill="#C9B182"
                     fontSize="9"
                     fontFamily="IBM Plex Mono, monospace"
                   >
@@ -414,10 +414,10 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
             <div className="grid gap-8 lg:grid-cols-12">
               {/* Narrative & Scope */}
               <div className="lg:col-span-5">
-                <p className="font-mono-data text-[11px] tracking-[0.12em] text-[#D4A359] uppercase tabular-nums rtl:tracking-normal">
+                <p className="font-mono-data text-[11px] tracking-[0.06em] text-[#C9B182] uppercase tabular-nums rtl:tracking-normal">
                   {activeStage.index} · {activeStage.layerTag}
                 </p>
-                <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#FAFAF8] sm:text-3xl [text-wrap:balance]">
+                <h3 className="mt-2 font-editorial text-2xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-3xl [text-wrap:balance]">
                   {activeStage.title}
                 </h3>
                 <p className="mt-3 text-sm font-medium leading-relaxed text-slate-200">
@@ -427,7 +427,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                   {activeStage.detail}
                 </p>
                 {activeStage.feedbackNote && (
-                  <p className="mt-4 border-t border-white/10 pt-3.5 text-xs leading-relaxed text-[#E7C992]">
+                  <p className="mt-4 border-t border-white/10 pt-3.5 text-xs leading-relaxed text-[#DFCBA4]">
                     {activeStage.feedbackNote}
                   </p>
                 )}
@@ -437,7 +437,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
               <div className="space-y-5 lg:col-span-7">
                 <div className="grid gap-px border border-white/15 bg-white/10 sm:grid-cols-2">
                   <div className="bg-[#061430] p-4 sm:p-5">
-                    <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+                    <p className="font-display text-[11px] font-medium tracking-[0.05em] text-slate-400 uppercase rtl:tracking-normal">
                       {copy.inputsLabel}
                     </p>
                     <p className="mt-2.5 flex items-start gap-2 text-xs leading-relaxed text-slate-200">
@@ -446,11 +446,11 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     </p>
                   </div>
                   <div className="bg-[#061430] p-4 sm:p-5">
-                    <p className="font-mono-data text-[10px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+                    <p className="font-display text-[11px] font-medium tracking-[0.05em] text-slate-400 uppercase rtl:tracking-normal">
                       {copy.outputsLabel}
                     </p>
                     <p className="mt-2.5 flex items-start gap-2 text-xs leading-relaxed text-slate-200">
-                      <span className="mt-2 h-px w-2 shrink-0 bg-[#D4A359]" aria-hidden="true" />
+                      <span className="mt-2 h-px w-2 shrink-0 bg-[#C9B182]" aria-hidden="true" />
                       <span>{activeStage.outputs}</span>
                     </p>
                   </div>
@@ -458,7 +458,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
 
                 {/* Sub-Components (8 species at Stage 05, provenance at Stage 04, etc.) */}
                 <div className="border-t border-white/10 pt-4">
-                  <p className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+                  <p className="font-display text-[11px] font-medium tracking-[0.05em] text-[#C9B182] uppercase rtl:tracking-normal">
                     {copy.subComponentsLabel}
                   </p>
                   <ul className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -479,8 +479,8 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
           {/* Closed-Loop Feedback Calibration Strip */}
           <div className="border-t border-white/15">
             <div className="flex items-center gap-2 border-b border-white/10 px-5 py-2.5 sm:px-7">
-              <RotateCcw className="h-3.5 w-3.5 text-[#D4A359]" aria-hidden="true" />
-              <span className="font-mono-data text-[10px] tracking-[0.12em] text-[#D4A359] uppercase rtl:tracking-normal">
+              <RotateCcw className="h-3.5 w-3.5 text-[#C9B182]" aria-hidden="true" />
+              <span className="font-display text-[11px] font-medium tracking-[0.05em] text-[#C9B182] uppercase rtl:tracking-normal">
                 {copy.feedbackLoopsHeading}
               </span>
             </div>
@@ -501,7 +501,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     <div className="flex w-full items-center justify-between gap-2">
                       <span
                         dir="ltr"
-                        className="font-mono-data text-[11px] font-semibold text-[#D4A359] tabular-nums"
+                        className="font-mono-data text-[11px] font-semibold text-[#C9B182] tabular-nums"
                       >
                         {fb.code} · {fb.from} → {fb.to}
                       </span>
@@ -519,7 +519,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
         {/* Regional Agroclimatic Scenario Switcher (7 scenarios incl. Australia) */}
         <div className="mt-14">
           <div className="max-w-2xl">
-            <h3 className="font-editorial text-2xl font-semibold text-[#0F172A] sm:text-3xl">
+            <h3 className="font-editorial text-2xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-3xl">
               {copy.scenarioHeading}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -559,10 +559,10 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
               <div className="space-y-5">
                 <div className="border-b border-slate-200 pb-4">
-                  <p className="font-mono-data text-[11px] text-[#9A6B2F]">
+                  <p className="font-mono-data text-[11px] text-[#7B633A]">
                     {copy.climateLabel} · {activeScenario.climateCodes}
                   </p>
-                  <h4 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0F172A]">
+                  <h4 className="mt-1.5 font-editorial text-2xl font-medium text-[#0F172A]">
                     {activeScenario.region}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -578,7 +578,7 @@ export const IntegratedSystemSection: React.FC<IntegratedSystemSectionProps> = (
                     <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
                       {activeScenario.cropsAndForages.map((crop) => (
                         <li key={crop} className="flex items-start gap-2">
-                          <span className="mt-2.5 h-px w-2.5 shrink-0 bg-[#9A6B2F]" aria-hidden="true" />
+                          <span className="mt-2.5 h-px w-2.5 shrink-0 bg-[#7B633A]" aria-hidden="true" />
                           <span>{crop}</span>
                         </li>
                       ))}

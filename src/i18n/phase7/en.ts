@@ -284,6 +284,13 @@ export const phase7En: Phase7Bundle = {
     contextNote: 'Agricultural Engineer · Animal & Forage Production · Field-to-Software Practice',
     seePartnersLink: 'View Institutional Network & Field Implementations',
   },
+  founder3dPortrait: {
+    alt: '3D wireframe engineering portrait of Adem Filali wearing a laboratory coat and farm boots',
+    caption: 'Conceptual 3D engineering representation complementing authentic field photography.',
+    note: 'A visual interpretation linking agricultural engineering expertise with digital systems modeling—presented alongside, never in place of, authentic founder photography.',
+  },
+  livestockDairyPortraitCaption:
+    'Red-and-white dairy cow with individual ear-tag identification (0155) inside a covered barn.',
   nutritionNotice:
     'Illustrative public literature reference ranges only — not proprietary calculations, validated farm outputs, or universal prescriptions.',
   scienceCta: {

@@ -32,10 +32,10 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
         <PageHeroBackdrop src={FIELD_PHOTOS.dairyForageFeeding} positionClass="object-center" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.nutritionPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.nutritionPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -49,7 +49,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
       <section className="border-b border-slate-200 bg-[#FAFAF8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.nutritionPage.explorerTitle}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -61,7 +61,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
             {/* Controls Column */}
             <div className="lg:col-span-5 space-y-6 bg-white p-6 sm:p-7">
               <div>
-                <p className="font-mono-data text-[11px] font-semibold tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-600 rtl:tracking-normal">
                   {t.nutritionPage.selectFramework}
                 </p>
                 <div className="mt-3 grid gap-px border border-slate-200 bg-slate-200">
@@ -79,7 +79,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
                       <span className="block font-display text-sm font-semibold">{fw.label}</span>
                       <span
                         className={`mt-0.5 block text-xs ${
-                          fw.id === selectedFrameworkId ? 'text-[#D4A359]' : 'text-slate-500'
+                          fw.id === selectedFrameworkId ? 'text-[#C9B182]' : 'text-slate-500'
                         }`}
                       >
                         {fw.origin}
@@ -90,7 +90,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
               </div>
 
               <div>
-                <p className="font-mono-data text-[11px] font-semibold tracking-[0.1em] text-slate-500 uppercase rtl:tracking-normal">
+                <p className="font-display text-[11px] font-medium tracking-[0.04em] text-slate-600 rtl:tracking-normal">
                   {t.nutritionPage.selectCategory}
                 </p>
                 <div className="mt-3 grid gap-px border border-slate-200 bg-slate-200">
@@ -116,10 +116,10 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
             <div className="lg:col-span-7 flex flex-col justify-between bg-white p-6 sm:p-8">
               <div>
                 <div className="border-b border-slate-200 pb-4">
-                  <span className="font-mono-data text-[11px] tracking-[0.1em] text-[#9A6B2F] uppercase rtl:tracking-normal">
+                  <span className="font-display text-[11px] font-medium tracking-[0.04em] text-[#7B633A] rtl:tracking-normal">
                     {activeFramework.origin}
                   </span>
-                  <h3 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0F172A] sm:text-3xl">
+                  <h3 className="mt-1.5 font-editorial text-2xl font-medium text-[#0F172A] sm:text-3xl">
                     {activeCategory.label}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -127,13 +127,13 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
                   </p>
                 </div>
 
-                <p className="mt-4 border border-[#9A6B2F]/35 bg-[#FAFAF8] px-3.5 py-2.5 text-[11px] font-medium leading-relaxed text-[#0F172A]">
+                <p className="mt-4 border border-[#7B633A]/35 bg-[#FAFAF8] px-3.5 py-2.5 text-[11px] font-medium leading-relaxed text-[#0F172A]">
                   {phase7.nutritionNotice}
                 </p>
 
                 <div className="mt-6 grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2">
                   <div className="bg-[#FAFAF8] p-4 sm:p-5">
-                    <span className="block font-mono-data text-[10px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                    <span className="block font-display text-[11px] font-medium tracking-[0.03em] text-slate-500 rtl:tracking-normal">
                       {activeFramework.intakeUnit}
                     </span>
                     <span className="mt-1.5 block font-mono-data text-base font-semibold text-[#0A2558] tabular-nums">
@@ -141,7 +141,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
                     </span>
                   </div>
                   <div className="bg-[#FAFAF8] p-4 sm:p-5">
-                    <span className="block font-mono-data text-[10px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                    <span className="block font-display text-[11px] font-medium tracking-[0.03em] text-slate-500 rtl:tracking-normal">
                       {t.nutritionPage.forageInclusionLabel}
                     </span>
                     <span className="mt-1.5 block font-mono-data text-base font-semibold text-[#0A2558] tabular-nums">
@@ -149,7 +149,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
                     </span>
                   </div>
                   <div className="bg-[#FAFAF8] p-4 sm:p-5 sm:col-span-2">
-                    <span className="block font-mono-data text-[10px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                    <span className="block font-display text-[11px] font-medium tracking-[0.03em] text-slate-500 rtl:tracking-normal">
                       {activeFramework.energyUnit}
                     </span>
                     <span className="mt-1.5 block font-mono-data text-sm font-semibold text-[#0F172A] tabular-nums">
@@ -157,7 +157,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
                     </span>
                   </div>
                   <div className="bg-[#FAFAF8] p-4 sm:p-5 sm:col-span-2">
-                    <span className="block font-mono-data text-[10px] tracking-[0.08em] text-slate-500 uppercase rtl:tracking-normal">
+                    <span className="block font-display text-[11px] font-medium tracking-[0.03em] text-slate-500 rtl:tracking-normal">
                       {activeFramework.proteinUnit}
                     </span>
                     <span className="mt-1.5 block font-mono-data text-sm font-semibold text-[#0F172A] tabular-nums">
@@ -183,7 +183,7 @@ export const NutritionPage: React.FC<NutritionPageProps> = ({ t, phase7, onNavig
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
               {t.nutritionPage.feedAnalysisTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">

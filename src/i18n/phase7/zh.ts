@@ -263,6 +263,12 @@ export const phase7Zh: Phase7Bundle = {
     contextNote: '农业工程师 · 动物与粗饲料生产 · 田间到软件的工程实践',
     seePartnersLink: '查看机构网络与田间应用',
   },
+  founder3dPortrait: {
+    alt: 'Adem Filali 身穿实验服与胶靴的三维线框工程形象',
+    caption: '与真实田间摄影互补的三维工程概念形象。',
+    note: '将农业工程专业背景与数字系统建模相结合的视觉呈现——与创始人真实摄影肖像并列展示，不替代真实照片。',
+  },
+  livestockDairyPortraitCaption: '圈舍内佩戴个体耳标（0155）的红白花奶牛近景。',
   nutritionNotice: '仅供说明的公开文献参考区间——非专有计算结果、非实测牧场输出，亦非通用处方。',
   scienceCta: {
     label: '打开科学智能分析工作台',

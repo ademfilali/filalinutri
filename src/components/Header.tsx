@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'home'
-                  ? 'border-[#D4A359] text-white'
+                  ? 'border-[#C9B182] text-white'
                   : 'border-transparent text-white/85 hover:text-white'
                 : currentPage === 'home'
                   ? 'border-[#0A2558] text-[#0A2558]'
@@ -116,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
                 isTransparent
                   ? isPlatformActive
-                    ? 'border-[#D4A359] text-white'
+                    ? 'border-[#C9B182] text-white'
                     : 'border-transparent text-white/85 hover:text-white'
                   : isPlatformActive
                     ? 'border-[#0A2558] text-[#0A2558]'
@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'science-technology'
-                  ? 'border-[#D4A359] text-white'
+                  ? 'border-[#C9B182] text-white'
                   : 'border-transparent text-white/85 hover:text-white'
                 : currentPage === 'science-technology'
                   ? 'border-[#0A2558] text-[#0A2558]'
@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({
             className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
               isTransparent
                 ? currentPage === 'international'
-                  ? 'border-[#D4A359] text-white'
+                  ? 'border-[#C9B182] text-white'
                   : 'border-transparent text-white/85 hover:text-white'
                 : currentPage === 'international'
                   ? 'border-[#0A2558] text-[#0A2558]'
@@ -199,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-sm font-medium transition-colors py-1 border-b-2 ${
                 isTransparent
                   ? isCompanyActive
-                    ? 'border-[#D4A359] text-white'
+                    ? 'border-[#C9B182] text-white'
                     : 'border-transparent text-white/85 hover:text-white'
                   : isCompanyActive
                     ? 'border-[#0A2558] text-[#0A2558]'
@@ -255,7 +255,7 @@ export const Header: React.FC<HeaderProps> = ({
                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0A2558]'
               }`}
             >
-              <Globe className={`h-3.5 w-3.5 ${isTransparent ? 'text-[#D4A359]' : 'text-[#0A2558]'}`} aria-hidden="true" />
+              <Globe className={`h-3.5 w-3.5 ${isTransparent ? 'text-[#C9B182]' : 'text-[#0A2558]'}`} aria-hidden="true" />
               <span>{LANGUAGES[lang].nativeName}</span>
               <ChevronDown className={`h-3 w-3 ${isTransparent ? 'text-white/70' : 'text-slate-400'}`} aria-hidden="true" />
             </button>

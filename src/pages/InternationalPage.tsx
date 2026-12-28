@@ -21,10 +21,10 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
         <PageHeroBackdrop src={FIELD_PHOTOS.aerialPlantation} positionClass="object-center" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.internationalPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.internationalPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -51,10 +51,10 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
             {t.internationalPage.corridors.map((cor, idx) => (
               <article key={cor.region} className="flex flex-col justify-between bg-white p-6 sm:p-7">
                 <div>
-                  <span className="font-mono-data text-[11px] text-[#9A6B2F] tabular-nums">
+                  <span className="font-mono-data text-[11px] text-[#7B633A] tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0A2558]">
+                  <h2 className="mt-1.5 font-editorial text-2xl font-medium text-[#0A2558]">
                     {cor.region}
                   </h2>
                   <p className="mt-3 text-xs font-medium leading-relaxed text-slate-500">
@@ -75,7 +75,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({ t, phase5,
           <div className="grid border border-slate-200 bg-[#FAFAF8] lg:grid-cols-12">
             <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
               <div>
-                <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] sm:text-4xl [text-wrap:balance]">
+                <h2 className="font-editorial text-3xl font-medium tracking-[-0.012em] text-[#0F172A] sm:text-4xl [text-wrap:balance]">
                   {t.internationalPage.positioningTitle}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">

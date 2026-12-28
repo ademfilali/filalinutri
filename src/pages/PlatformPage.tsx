@@ -13,7 +13,7 @@ interface PlatformPageProps {
 
 export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => {
   const modulePhotos: Record<string, string> = {
-    livestock: FIELD_PHOTOS.livestockPasture,
+    livestock: FIELD_PHOTOS.dairyCowPortrait,
     nutrition: FIELD_PHOTOS.dairyForageFeeding,
     crops: FIELD_PHOTOS.tractorTillage,
     intelligence: FIELD_PHOTOS.digitalTwinStanding,
@@ -27,10 +27,10 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
         <PageHeroBackdrop src={FIELD_PHOTOS.heroBarnAlley} positionClass="object-center" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono-data text-xs tracking-[0.14em] text-[#D4A359] uppercase rtl:tracking-normal">
+            <p className="editorial-kicker-dark">
               {t.platformPage.kicker}
             </p>
-            <h1 className="mt-2 font-editorial text-4xl font-semibold tracking-tight text-[#FAFAF8] sm:text-5xl [text-wrap:balance]">
+            <h1 className="mt-2.5 font-editorial text-4xl font-medium tracking-[-0.012em] text-[#FAFAF8] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.07] [text-wrap:balance]">
               {t.platformPage.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
@@ -40,12 +40,12 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
 
           {/* Development Status Legend */}
           <div className="mt-10 border-t border-white/15 pt-6">
-            <p className="font-mono-data text-[11px] tracking-[0.12em] text-slate-400 uppercase rtl:tracking-normal">
+            <p className="font-display text-[11px] font-medium tracking-[0.06em] text-slate-400 uppercase rtl:tracking-normal">
               {t.platformPage.statusLegendTitle}
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8 text-sm">
               <div className="flex items-center gap-2 text-[#FAFAF8] font-medium">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D4A359]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C9B182]" aria-hidden="true" />
                 <span>{t.platformPage.statusLegendOperational}</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300 font-medium">
@@ -77,7 +77,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
                           <span aria-hidden="true" className="text-slate-300">·</span>
                           <span
                             className={`inline-flex items-center gap-1.5 font-semibold ${
-                              isOp ? 'text-[#0A2558]' : 'text-[#9A6B2F]'
+                              isOp ? 'text-[#0A2558]' : 'text-[#7B633A]'
                             }`}
                           >
                             {isOp ? (
@@ -89,7 +89,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
                           </span>
                         </div>
 
-                        <h2 className="mt-3 font-editorial text-2xl font-semibold text-[#0F172A] sm:text-3xl">
+                        <h2 className="mt-3 font-editorial text-2xl font-medium text-[#0F172A] sm:text-3xl">
                           {mod.title}
                         </h2>
                         <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -102,7 +102,7 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
                               key={cap}
                               className="flex items-start gap-2.5 bg-[#FAFAF8] p-3.5 text-xs leading-relaxed text-slate-700"
                             >
-                              <span className="mt-2 h-px w-2.5 shrink-0 bg-[#9A6B2F]" aria-hidden="true" />
+                              <span className="mt-2 h-px w-2.5 shrink-0 bg-[#7B633A]" aria-hidden="true" />
                               <span>{cap}</span>
                             </li>
                           ))}
@@ -129,6 +129,11 @@ export const PlatformPage: React.FC<PlatformPageProps> = ({ t, onNavigate }) => 
                         src={modulePhotos[mod.id]}
                         alt={mod.title}
                         aspectClass="aspect-[16/11] lg:h-full"
+                        imgClassName={
+                          mod.id === 'livestock'
+                            ? 'object-cover object-[50%_28%]'
+                            : 'object-cover object-center'
+                        }
                         className="h-full"
                       />
                     </div>
