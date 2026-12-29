@@ -65,14 +65,13 @@ function main(): void {
   const notFoundHtml = renderNotFoundHtml(templateHtml, siteUrl);
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
-  // 4. Emit dist/sitemap.xml and idempotent single Sitemap directive in dist/robots.txt when VITE_SITE_URL is configured
-  const robotsPath = path.join(distDir, 'robots.txt');
-  const existingRobots = fs.existsSync(robotsPath)
-    ? fs.readFileSync(robotsPath, 'utf8')
-    : 'User-agent: *\nAllow: /';
-  fs.writeFileSync(robotsPath, buildRobotsTxt(existingRobots, siteUrl), 'utf8');
-
   if (siteUrl) {
+    const robotsPath = path.join(distDir, 'robots.txt');
+    const existingRobots = fs.existsSync(robotsPath)
+      ? fs.readFileSync(robotsPath, 'utf8')
+      : 'User-agent: *\nAllow: /';
+    fs.writeFileSync(robotsPath, buildRobotsTxt(existingRobots, siteUrl), 'utf8');
+
     const sitemapXml = buildSitemapXml(siteUrl);
     fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
     console.log(
@@ -80,7 +79,7 @@ function main(): void {
     );
   } else {
     console.log(
-      `[seo] Generated ${generatedShells} localized HTML shells, dist/index.html, dist/404.html, and dist/robots.txt (VITE_SITE_URL not set; sitemap.xml skipped).`
+      `[seo] Generated ${generatedShells} localized HTML shells, dist/index.html, and dist/404.html (VITE_SITE_URL not set; kept public/sitemap.xml and public/robots.txt).`
     );
   }
 }
